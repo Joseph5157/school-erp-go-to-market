@@ -5,7 +5,7 @@
 // always comes first. Wording comes from `features` in src/data/home.ts.
 import Photo from './Photo.astro';
 import ProductShot from './ProductShot.astro';
-import { admissionPhoto, shots, type Feature } from '../../data/home';
+import { admissionPhoto, missingAttendance, shots, type Feature } from '../../data/home';
 
 interface Props {
   feature: Feature;
@@ -33,4 +33,16 @@ const { feature: f } = Astro.props;
       {f.scene === 'register' && <ProductShot shot={shots.register} />}
     </div>
   </div>
+  {f.scene === 'register' && (
+    <div class="wrap v2-missing">
+      <ProductShot shot={shots.missing} />
+      <div>
+        <h3>{missingAttendance.heading}</h3>
+        <dl>
+          {missingAttendance.terms.map((t) => <div><dt>{t.term}</dt><dd>{t.text}</dd></div>)}
+        </dl>
+        <p>{missingAttendance.text}</p>
+      </div>
+    </div>
+  )}
 </section>

@@ -26,7 +26,7 @@ const shotCaption = 'Screenshot of Everclass ERP in a demo school. All names and
 // Real screenshots ----------------------------------------------------------
 // Captured on 30 December 2026 from a local copy of school-erp main b4ef388 with
 // its fictional demo school. Every name and figure is fictional demo data.
-// These replace the 5 November set; owner approval of the new set is pending.
+// These replace the 5 November set; owner approved the homepage screens 2026-12-30.
 export type Shot = {
   src: string;
   width: number;
@@ -43,11 +43,22 @@ export const shots = {
     src: '/images/product/overview-desktop.webp',
     width: 1600,
     height: 1000,
-    narrow: { src: '/images/product/overview-phone.webp', width: 640, height: 590 },
-    alt: 'Everclass ERP administrator overview for a demo school, with tabs for Today, Attendance, Academics and Parents. The Attendance tab shows 93.7% attendance this month, a four-week heatmap and attendance by day of the week.',
+    narrow: { src: '/images/product/attendance-today-phone.webp', width: 716, height: 956 },
+    // Two different screens share this text, so it describes both.
+    alt: 'Everclass ERP attendance overview for a demo school. Wide screens show attendance this month, a four-week heatmap and attendance by day of the week. Phones show today’s present and absent count and the classes not taken yet.',
     caption: shotCaption,
     frame: 'browser',
     bar: 'School overview',
+  },
+  missing: {
+    src: '/images/product/missing-attendance.webp',
+    width: 1720,
+    height: 1640,
+    narrow: { src: '/images/product/missing-attendance-phone.webp', width: 716, height: 1328 },
+    alt: 'Missing attendance report in Everclass ERP for 30 December 2026. Grade 10 A is a draft waiting for its class teacher. Grade 5 B and Grade 7 A are not taken, each with a link to take the register.',
+    caption: shotCaption,
+    frame: 'browser',
+    bar: 'Attendance reports',
   },
   register: {
     src: '/images/product/attendance-register.webp',
@@ -90,107 +101,6 @@ export const teamPhoto: Photo = {
 export const homeMeta = {
   description:
     'School administration for private schools in Telangana and Andhra Pradesh: admissions, attendance, assessments, report cards and a guardian portal in one connected record.',
-};
-
-// Homepage (GTM-WEBSITE-10, "Home C") ----------------------------------------
-// The live homepage reads only this block, `homeMeta` and `shots`. The numbered
-// sections below belong to the earlier V2 homepage and are no longer shown.
-export const home = {
-  caption: 'Screens are from a demo school. All names and figures are fictional.',
-  opening: {
-    heading: 'A clearer way to run your school',
-    lead: 'Admissions, attendance, marks and report cards in one record, for private schools in Telangana and Andhra Pradesh.',
-    primaryLabel: 'Request a demo',
-    secondaryLabel: 'See how attendance works',
-    image: {
-      src: '/images/product/attendance-today.webp',
-      width: 952,
-      height: 948,
-      narrow: { src: '/images/product/attendance-today-phone.webp', width: 716, height: 956 },
-      alt: 'Attendance today card from the Everclass ERP overview: 82 present and 2 absent, then a separate Not taken yet list with Grade 5 B, Grade 7 A and Grade 10 A and their class teachers.',
-    },
-    caption: 'One morning in a demo school: 2 students absent, and 3 classes with no submitted register yet. All names and figures are fictional.',
-  },
-  roles: {
-    heading: 'One school record, and each person sees their own part of it',
-    items: [
-      { title: 'Office', text: 'Decides admissions, places students in classes, assigns teachers, and controls what families can see.' },
-      { title: 'Teachers', text: 'Take attendance and enter marks for the classes and subjects assigned to them, from a phone or a computer.' },
-      { title: 'Guardians', text: 'See attendance, published report cards and notices for their own children only.' },
-    ],
-    linkLabel: 'See all twelve feature areas',
-  },
-  // One attendance morning in three screens. Report cards have their own section.
-  story: {
-    heading: 'Know who is absent, and which registers are missing',
-    text: 'These are two different problems, so the office sees them separately.',
-    terms: [
-      { term: 'Absent', text: 'The student is marked absent in a register that has been submitted.' },
-      { term: 'Attendance not taken', text: 'No register has been submitted for the class yet. It may be unopened or still a draft. No student is counted as absent because of it.' },
-    ],
-    steps: [
-      {
-        title: 'The teacher marks the register',
-        text: 'On a phone or a computer, with each mark saved along the way. Every student needs a mark before the register can be submitted.',
-        frame: 'phone',
-        image: shots.register,
-      },
-      {
-        title: 'The office finds what is missing',
-        text: 'The Missing attendance report lists each class without a submitted register, and who it is waiting for. Grade 10 A is still a draft here.',
-        frame: 'screen',
-        image: {
-          src: '/images/product/missing-attendance.webp',
-          width: 1720,
-          height: 1640,
-          narrow: { src: '/images/product/missing-attendance-phone.webp', width: 716, height: 1328 },
-          alt: 'Missing attendance report in Everclass ERP for 30 December 2026. Grade 10 A is a draft waiting for its class teacher. Grade 5 B and Grade 7 A are not taken, each with a link to take the register.',
-        },
-      },
-      {
-        title: 'The guardian sees recorded attendance',
-        text: 'Once a register is submitted, guardians see it for their own child: days present, days absent and a monthly calendar.',
-        frame: 'phone',
-        image: {
-          src: '/images/product/guardian-attendance.webp',
-          width: 724,
-          height: 1165,
-          alt: 'Attendance for one demo child in the guardian portal: 97.4%, 148 days present and 4 absent, with a calendar for December 2026.',
-        },
-      },
-    ],
-  },
-  heatmap: {
-    heading: 'Spot a bad week early',
-    text: 'The office sees four weeks of attendance at a glance, with days under 80% in red, and a list of students absent several school days in a row.',
-    image: {
-      src: '/images/product/attendance-heatmap.webp',
-      width: 1276,
-      height: 640,
-      alt: 'Four-week attendance heatmap for a demo school. Darker blue means higher attendance, red means under 80%, and grey means no register was submitted.',
-    },
-  },
-  publishing: {
-    heading: 'Marks stay private until the school publishes',
-    text: 'If a result is corrected later, guardians stop seeing the old report card until the office releases it again.',
-    steps: [
-      { title: 'Teacher enters marks', text: 'For assigned subjects only. Hidden from guardians.' },
-      { title: 'Office finalises', text: 'The grading scale is fixed. Hidden from guardians.' },
-      { title: 'Office previews', text: 'Check the report card first. Hidden from guardians.' },
-      { title: 'Office publishes', text: 'Guardians can now open it in their portal.' },
-    ],
-  },
-  limits: {
-    heading: 'What it does not do today',
-    text: 'We would rather tell you now than after a demo.',
-    items: [
-      'Collect fees or online payments',
-      'Send WhatsApp, SMS or email by itself',
-      'Work without an internet connection',
-      'Issue transfer certificates or calculate ranks and GPA',
-    ],
-  },
-  closing: { heading: 'See it with your own school in mind', label: 'Request a demo' },
 };
 
 // 01 Hero -------------------------------------------------------------------
@@ -291,13 +201,23 @@ export const features: Feature[] = [
   },
 ];
 
+// Shown under the register, beside the Missing attendance screen.
+export const missingAttendance = {
+  heading: 'Two different problems, shown separately',
+  terms: [
+    { term: 'Absent', text: 'The student is marked absent in a register that has been submitted.' },
+    { term: 'Attendance not taken', text: 'No register has been submitted for the class yet. It may be unopened or still a draft. No student is counted as absent because of it.' },
+  ],
+  text: 'The Missing attendance report lists each class and who it is waiting for.',
+};
+
 // 04 Publication band -------------------------------------------------------
 export type PublicationStage = { who: string; action: string; visibility: string; live?: boolean };
 
 export const publication = {
   eyebrow: 'Review before release',
   heading: 'Marks stay private until the school publishes',
-  text: 'Teachers enter results. The office finalises the assessment, previews the report card and explicitly publishes it. Only then does it appear in the guardian portal. If a relevant correction is made later, the old publication is flagged for review.',
+  text: 'Teachers enter results. The office finalises the assessment, previews the report card and explicitly publishes it. Only then does it appear in the guardian portal. If a result is corrected later, guardians stop seeing the old report card until the office releases it again.',
   listLabel: 'Report card publication stages',
   stepLabel: 'Step',
   link: { href: '/features/#daily-work', label: 'Read about assessments and report cards' },
@@ -398,7 +318,7 @@ export const onboarding: OnboardStep[] = [
   },
   {
     title: 'Start from your spreadsheets',
-    text: 'Import students, guardians and placements from the Excel template. Every row is checked and problems are shown before anything is saved.',
+    text: 'Import students, guardians and placements from the Excel template, up to 300 students in each file. Every row is checked and problems are shown before anything is saved.',
   },
 ];
 
