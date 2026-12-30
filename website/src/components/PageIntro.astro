@@ -1,17 +1,15 @@
 ---
 interface Props {
-  eyebrow?: string;
   title: string;
   lead: string;
 }
 
-const { eyebrow, title, lead } = Astro.props;
+const { title, lead } = Astro.props;
 ---
 
 <section class="page-intro">
   <div class:list={['wrap', 'page-intro-grid', { 'has-media': Astro.slots.has('media') }]}>
     <div class="page-intro-copy">
-      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
       <slot />

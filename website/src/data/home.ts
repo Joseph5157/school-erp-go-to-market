@@ -19,7 +19,7 @@ export type IconName =
   | 'setup';
 
 export type Link = { href: string; label: string };
-export type Intro = { eyebrow: string; heading: string; lead?: string; link?: Link };
+export type Intro = { heading: string; lead?: string; link?: Link };
 
 const shotCaption = 'Screenshot of Everclass ERP in a demo school. All names and figures are fictional.';
 
@@ -106,8 +106,10 @@ export const homeMeta = {
 // 01 Hero -------------------------------------------------------------------
 export const hero = {
   eyebrow: 'Private schools in Telangana & Andhra Pradesh',
-  heading: { lead: 'A clearer way to', accent: 'run your school.' },
-  lead: 'From admission to published report cards, keep everyday school work connected. Administrators, teachers and guardians see information according to their roles.',
+  heading: 'A clearer way to run your school',
+  lead: 'From admission to published report cards, keep everyday school work connected.',
+  // Left out on phones, where the roles section says the same.
+  leadMore: 'Administrators, teachers and guardians see information according to their roles.',
   primaryLabel: 'Request a demo',
   secondary: { href: '/features/', label: 'Explore the features' },
   note: 'A dedicated installation, configured for each school’s classes, terms and policies.',
@@ -125,7 +127,6 @@ export const hero = {
 export type DayStage = { step: string; title: string; text: string; state: string; icon: IconName };
 
 export const schoolDayIntro: Intro = {
-  eyebrow: 'From admission to results',
   heading: 'Follow each student through one record',
   lead: 'Three moments in a school year, each with a clear state. Guardians see records only after the school grants access or publishes results.',
   link: { href: '/features/', label: 'See every feature area' },
@@ -158,7 +159,6 @@ export const schoolDay: DayStage[] = [
 // 03 Image-led feature splits ---------------------------------------------
 export type Feature = {
   id: string;
-  eyebrow: string;
   heading: string;
   text: string;
   checks: string[];
@@ -171,7 +171,6 @@ export type Feature = {
 export const features: Feature[] = [
   {
     id: 'v2-admin-heading',
-    eyebrow: 'Admissions and administration',
     heading: 'Every admission decided, every placement kept',
     text: 'The office registers each applicant with linked guardians, records an explicit decision, then enrols the student by class and section. Corrections need a reason, and history is kept.',
     checks: [
@@ -185,7 +184,6 @@ export const features: Feature[] = [
   },
   {
     id: 'v2-daily-heading',
-    eyebrow: 'Attendance and teacher work',
     heading: 'Know what is recorded, and what is still missing',
     text: 'Class teachers keep a draft register, then submit the complete roster. The office sees recorded absences and registers that have not been submitted as two different things.',
     checks: [
@@ -215,7 +213,6 @@ export const missingAttendance = {
 export type PublicationStage = { who: string; action: string; visibility: string; live?: boolean };
 
 export const publication = {
-  eyebrow: 'Review before release',
   heading: 'Marks stay private until the school publishes',
   text: 'Teachers enter results. The office finalises the assessment, previews the report card and explicitly publishes it. Only then does it appear in the guardian portal. If a result is corrected later, guardians stop seeing the old report card until the office releases it again.',
   listLabel: 'Report card publication stages',
@@ -234,7 +231,6 @@ export const publicationStages: PublicationStage[] = [
 export type RolePreview = { role: string; title: string; lines: [string, string]; icon: IconName };
 
 export const rolesIntro: Intro = {
-  eyebrow: 'Built around roles',
   heading: 'The right work for each person',
   lead: 'Each account sees navigation, actions and records according to its role and assignments.',
   link: { href: '/who-its-for/', label: 'See who it’s for' },
@@ -274,7 +270,6 @@ export const roles: RolePreview[] = [
 export type Capability = { title: string; text: string; icon: IconName; href: string };
 
 export const capabilitiesIntro: Intro = {
-  eyebrow: 'What it covers today',
   heading: 'The everyday core of twelve connected areas',
   link: { href: '/features/#not-included', label: 'See what is not in the current product' },
 };
@@ -301,7 +296,6 @@ export const capabilities: Capability[] = [
 export type OnboardStep = { title: string; text: string };
 
 export const onboardingIntro: Intro = {
-  eyebrow: 'How it works for a school',
   heading: 'Practical from the first term',
   lead: 'Set up around your school’s structure, then bring in your existing records.',
   link: { href: '/implementation/', label: 'See the implementation process' },
@@ -331,7 +325,6 @@ export const onboardingNote = {
 export type Faq = { q: string; a: string };
 
 export const faqIntro: Intro = {
-  eyebrow: 'Questions',
   heading: 'Clear answers about what it does today',
   link: { href: '/faq/#product-boundaries', label: 'Read all questions' },
 };

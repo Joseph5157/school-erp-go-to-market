@@ -78,7 +78,6 @@ const whatsappSteps = [
   description="Twelve connected areas covering school setup, admissions, attendance, assessments, report cards, timetables, the guardian portal, notices, documents, Excel import and access control."
 >
   <PageIntro
-    eyebrow="Features"
     title="Twelve connected areas, one school system"
     lead="The twelve areas below are in the current product. Access to each depends on a person’s permissions and current assignments. Requests that are not included are listed at the end of the page."
   >
@@ -94,7 +93,6 @@ const whatsappSteps = [
   <section class="section section-white" aria-labelledby="tasks-heading">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Common tasks</span>
         <h2 id="tasks-heading">Start with the job you need done</h2>
       </div>
       <div class="grid grid-3 tasks">
@@ -113,7 +111,6 @@ const whatsappSteps = [
         <div class="wrap">
           <div class:list={['feature-group-lead', { 'is-reverse': index % 2 === 1 }]}>
             <div class="feature-group-copy">
-              <span class="eyebrow">Product area {String(index + 1).padStart(2, '0')}</span>
               <h2 id={`${group.slug}-heading`}>{group.title}</h2>
               <p>{group.intro}</p>
             </div>
@@ -159,7 +156,6 @@ const whatsappSteps = [
   <section class="section workflow-section" aria-labelledby="workflows-heading">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Two workflows in detail</span>
         <h2 id="workflows-heading">Controlled publication and staff-assisted messages</h2>
       </div>
       <div class="workflow-grid">
@@ -190,7 +186,6 @@ const whatsappSteps = [
   <section class="section section-white" id="not-included" aria-labelledby="not-included-heading">
     <div class="wrap boundaries-layout">
       <div class="section-head boundaries-intro">
-        <span class="eyebrow">Clear boundaries</span>
         <h2 id="not-included-heading">Not in the current product</h2>
         <p>These requests need a separate decision, estimate or development. Listing them here does not mean they are available today or included in a standard proposal.</p>
         <p class="muted small">The interface and student names are in English. PDFs include Telugu fonts, but the interface is not translated into Telugu.</p>

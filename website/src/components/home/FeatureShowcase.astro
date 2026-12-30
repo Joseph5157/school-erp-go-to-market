@@ -5,7 +5,8 @@
 // always comes first. Wording comes from `features` in src/data/home.ts.
 import Photo from './Photo.astro';
 import ProductShot from './ProductShot.astro';
-import { admissionPhoto, missingAttendance, shots, type Feature } from '../../data/home';
+import { demoHref } from '../../data/site';
+import { admissionPhoto, hero, missingAttendance, shots, type Feature } from '../../data/home';
 
 interface Props {
   feature: Feature;
@@ -18,15 +19,17 @@ const { feature: f } = Astro.props;
   class:list={['v2-section', 'v2-feature-section', { 'v2-feature-section--pale': f.tone === 'pale' }]}
   aria-labelledby={f.id}
 >
-  <div class:list={['wrap', 'v2-feature-row', { 'is-reverse': f.reverse }]}>
+  <div class:list={['wrap', 'v2-feature-row', { 'is-reverse': f.reverse, 'is-photo': f.scene === 'admission' }]}>
     <div class="v2-feature-copy">
-      <span class="v2-label">{f.eyebrow}</span>
       <h2 id={f.id}>{f.heading}</h2>
       <p>{f.text}</p>
-      <ul class="v2-checks">
-        {f.checks.map((c) => <li>{c}</li>)}
-      </ul>
-      <a class="v2-inline-link" href={f.link.href}>{f.link.label} <span aria-hidden="true">→</span></a>
+      <details class="v2-more" open>
+        <summary>What’s included<span class="visually-hidden">: {f.heading}</span></summary>
+        <ul class="v2-checks">
+          {f.checks.map((c) => <li>{c}</li>)}
+        </ul>
+      </details>
+      <a class="v2-inline-link" href={f.link.href}>{f.link.label}</a>
     </div>
     <div class="v2-feature-visual">
       {f.scene === 'admission' && <Photo photo={admissionPhoto} />}
@@ -42,6 +45,7 @@ const { feature: f } = Astro.props;
           {missingAttendance.terms.map((t) => <div><dt>{t.term}</dt><dd>{t.text}</dd></div>)}
         </dl>
         <p>{missingAttendance.text}</p>
+        <a class="v2-btn v2-btn-primary v2-phone-cta" href={demoHref}>{hero.primaryLabel}</a>
       </div>
     </div>
   )}

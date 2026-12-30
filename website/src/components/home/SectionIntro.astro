@@ -1,5 +1,5 @@
 ---
-// Shared V2 section heading: eyebrow label, H2, optional lead and link.
+// Shared V2 section heading: H2, optional lead and link.
 // Wording comes from src/data/home.ts.
 import type { Intro } from '../../data/home';
 
@@ -14,10 +14,9 @@ const { id, intro, showLink = true } = Astro.props;
 ---
 
 <div class="v2-section-intro">
-  <span class="v2-label">{intro.eyebrow}</span>
   <h2 id={id}>{intro.heading}</h2>
   {intro.lead && <p>{intro.lead}</p>}
   {showLink && intro.link && (
-    <a class="v2-inline-link" href={intro.link.href}>{intro.link.label} <span aria-hidden="true">→</span></a>
+    <a class="v2-inline-link" href={intro.link.href}>{intro.link.label}</a>
   )}
 </div>
