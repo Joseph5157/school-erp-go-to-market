@@ -1270,7 +1270,8 @@ tbody th {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  /* Only once the page is in use: a smooth scroll during loading stops short of its target. */
+  html:focus-within {
     scroll-behavior: smooth;
   }
 }
@@ -1574,3 +1575,22 @@ tbody th {
 @media (max-width: 600px) { .page-intro-media .v2-shot img { max-height: none; } }
 /* An odd last feature card fills its row instead of leaving a gap */
 .feature-card-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Feature cards: always open on wide screens, tap-to-open on phones */
+.card-details summary { display: none; }
+.card-details ul { margin: 0; color: #35515a; }
+.card-details li + li { margin-top: 7px; }
+@media (max-width: 759.98px) {
+  .feature-card-grid .icon-card { padding: 22px 22px 8px; }
+  .feature-card-grid .icon-card-head { margin-bottom: 14px; }
+  .feature-card-grid .icon-card-summary { margin-bottom: 12px; }
+  .card-details summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 48px;
+    border-top: 1px solid var(--rule); color: var(--brand); font-weight: 700; cursor: pointer; list-style: none;
+  }
+  .card-details summary::-webkit-details-marker { display: none; }
+  .card-details summary::after { content: ''; width: 9px; height: 9px; margin-right: 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .card-details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .card-details summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .card-details ul { padding: 6px 0 16px !important; }
+}

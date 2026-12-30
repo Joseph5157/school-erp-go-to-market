@@ -124,9 +124,12 @@ const whatsappSteps = [
           <div class="feature-card-grid">
             {group.areas.map((area) => (
               <IconCard id={area.id.toLowerCase()} icon={icons[area.id]} title={area.title} summary={area.summary} tag={area.users}>
-                <ul class="feature-ticks">
-                  {area.points.map((point) => <li>{point}</li>)}
-                </ul>
+                <details class="card-details" open>
+                  <summary>Details<span class="visually-hidden"> of {area.title}</span></summary>
+                  <ul class="feature-ticks">
+                    {area.points.map((point) => <li>{point}</li>)}
+                  </ul>
+                </details>
               </IconCard>
             ))}
           </div>
@@ -134,6 +137,24 @@ const whatsappSteps = [
       </section>
     ))}
   </div>
+
+  <script is:inline>
+    // Phones: feature cards start closed, except one named in the address.
+    // Inline so they close before the page is drawn. Without JavaScript they
+    // stay open, and wide screens always show everything.
+    (() => {
+      const phone = window.matchMedia('(max-width: 759.98px)');
+      const cards = document.querySelectorAll('.card-details');
+      const named = () => location.hash && document.getElementById(location.hash.slice(1))?.querySelector('.card-details');
+      const layout = () => { const target = named(); cards.forEach((card) => { card.open = !phone.matches || card === target; }); };
+      const show = () => { const target = named(); if (target) target.open = true; };
+      layout();
+      phone.addEventListener('change', layout);
+      window.addEventListener('hashchange', show);
+      // Tapping the same task link again does not change the address.
+      document.querySelectorAll('.task-link').forEach((link) => link.addEventListener('click', () => { if (link.hash === location.hash) show(); }));
+    })();
+  </script>
 
   <section class="section workflow-section" aria-labelledby="workflows-heading">
     <div class="wrap">
