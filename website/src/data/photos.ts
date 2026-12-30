@@ -40,6 +40,6 @@ export const meetingPhoto: Photo = {
   src: '/images/stock/meeting.webp',
   width: 1080,
   height: 720,
-  alt: 'Four people around a table going over printed charts and papers.',
+  alt: 'Six colleagues talking around a meeting table with open laptops.',
   caption: peopleCaption,
 };

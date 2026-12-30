@@ -10,9 +10,9 @@ The files in this folder are the site's earlier illustrative photos. They are ke
 | `admissions.webp` | Unsplash, https://images.unsplash.com/photo-1770626899426-baed57609a30 |
 | `teacher.webp` | Unsplash, https://images.unsplash.com/photo-1601655781320-205e34c94eb1 |
 | `guardian.webp` | Unsplash, https://images.unsplash.com/photo-1645538165779-81d7f49baa6f |
-| `meeting.webp` | Pexels 7698799, https://www.pexels.com/photo/a-team-looking-at-the-papers-7698799/ |
+| `meeting.webp` | Unsplash, https://images.unsplash.com/photo-1781246212288-7fa538344718 |
 
-Licences: https://unsplash.com/license and https://www.pexels.com/license/. Both allow commercial use, but the people shown must not appear to endorse the product. Replace these photos before the site is published.
+Licence: https://unsplash.com/license. It allows commercial use, but the people shown must not appear to endorse the product. Replace these photos before the site is published.
 
 ## Replacing a photo
 
