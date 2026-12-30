@@ -9,7 +9,8 @@ import { roles, rolesIntro, teamPhoto } from '../../data/home';
 <section class="v2-section v2-roles" aria-labelledby="v2-roles-heading">
   <div class="wrap">
     <SectionIntro id="v2-roles-heading" intro={rolesIntro} showLink={false} />
-    <Photo photo={teamPhoto} variant="banner" />
+    {/* On phones this photo opens the page instead. */}
+    <div class="only-wide"><Photo photo={teamPhoto} variant="banner" /></div>
     <div class="v2-role-grid">
       {roles.map((r) => (
         <article class="v2-role-card">

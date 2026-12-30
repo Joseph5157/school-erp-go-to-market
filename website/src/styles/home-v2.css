@@ -360,11 +360,10 @@
   .home-v2 .v2-wide-only { display: none; }
   .home-v2 .v2-after-link { margin-top: 16px; }
 
-  /* Hero: caption under the screen */
+  /* Hero: the school photo replaces the dashboard */
   .home-v2 .v2-hero { padding-bottom: 28px; }
-  .home-v2 .v2-hero .v2-shot--bleed { flex-direction: column; }
-  .home-v2 .v2-hero .v2-shot--bleed .v2-shot-frame { border-bottom: 1px solid #3a4652; border-radius: 8px; }
-  .home-v2 .v2-hero .v2-shot--bleed .v2-shot-caption { margin: 12px 0 0; text-align: left; }
+  .home-v2 .v2-hero .v2-hero-stage { max-width: 560px; }
+  .home-v2 .v2-hero .v2-photo figcaption { color: #c3ccd4; }
 
   /* Student record timeline */
   .home-v2 .v2-process-grid { gap: 0; }
@@ -420,8 +419,6 @@
   .home-v2 .v2-role-name, .home-v2 .v2-role-card h3 { grid-column: 2; }
   .home-v2 .v2-role-card h3 { margin: 0 0 12px; }
   .home-v2 .v2-role-card p { margin: 0 0 6px; }
-
-  .home-v2 .v2-photo--banner img { aspect-ratio: auto; }
 
   /* Feature rows */
   .home-v2 .v2-capability-grid { gap: 0; }

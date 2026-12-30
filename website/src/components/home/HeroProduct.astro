@@ -1,12 +1,14 @@
 ---
 // V3 first screen: centred copy, then a real Everclass ERP overview screenshot
 // (demo school, fictional data) rising out of a green band at the bottom of
-// the section, with three floating chips on wide screens. Narrow screens get
-// a phone crop of the overview instead.
+// the section, with three floating chips on wide screens. Phones show the
+// school photo instead: the dashboard is too small to read there (owner
+// feedback 2026-12-30).
 import ProductShot from './ProductShot.astro';
+import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { demoHref } from '../../data/site';
-import { hero, shots } from '../../data/home';
+import { hero, shots, teamPhoto } from '../../data/home';
 ---
 
 <section class="v2-hero" aria-labelledby="v2-hero-heading">
@@ -22,7 +24,8 @@ import { hero, shots } from '../../data/home';
       <p class="v2-hero-note">{hero.note}</p>
     </div>
     <div class="v2-hero-stage">
-      <ProductShot shot={shots.overview} eager bleed />
+      <div class="only-phone"><Photo photo={teamPhoto} /></div>
+      <div class="only-wide"><ProductShot shot={shots.overview} bleed /></div>
       <ul class="v2-hero-chips" aria-label={hero.chipsLabel}>
         {hero.chips.map((c) => (
           <li class="v2-chip">

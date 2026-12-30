@@ -43,9 +43,7 @@ export const shots = {
     src: '/images/product/overview-desktop.webp',
     width: 1600,
     height: 1000,
-    narrow: { src: '/images/product/attendance-today-phone.webp', width: 716, height: 956 },
-    // Two different screens share this text, so it describes both.
-    alt: 'Everclass ERP attendance overview for a demo school. Wide screens show attendance this month, a four-week heatmap and attendance by day of the week. Phones show today’s present and absent count and the classes not taken yet.',
+    alt: 'Everclass ERP attendance overview for a demo school: attendance this month, a four-week heatmap and attendance by day of the week.',
     caption: shotCaption,
     frame: 'browser',
     bar: 'School overview',
@@ -80,6 +78,14 @@ export const shots = {
 
 export type Photo = { src: string; width: number; height: number; alt: string; caption: string };
 const photoCaption = 'Illustrative image. The people shown are not real staff, guardians or students.';
+
+export const classroomPhoto: Photo = {
+  src: '/images/product/teacher-attendance.webp',
+  width: 1200,
+  height: 675,
+  alt: 'Illustration of a teacher in a green saree taking attendance on her phone in a bright classroom, with students in green-and-white uniforms at their desks.',
+  caption: photoCaption,
+};
 
 export const admissionPhoto: Photo = {
   src: '/images/product/admissions-desk.webp',
