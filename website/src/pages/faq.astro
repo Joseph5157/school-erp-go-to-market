@@ -151,7 +151,6 @@ const groups = [
   description="Answers to common questions from school management about what the product does, what it does not do yet, implementation and pricing approach."
 >
   <PageIntro
-    eyebrow="FAQ"
     title="Questions school management often ask"
     lead="Straight answers about what the product does today, what it does not, and how implementation and pricing work."
   />
@@ -173,7 +172,6 @@ const groups = [
       <div class="faq-content">
         {groups.map((group) => (
           <section class="faq-group group" id={group.id} aria-labelledby={`${group.id}-heading`}>
-            <span class="eyebrow">FAQ topic</span>
             <h2 id={`${group.id}-heading`}>{group.title}</h2>
             <div class="faq-list">
               {group.items.map((item) => (

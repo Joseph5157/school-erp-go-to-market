@@ -5,15 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import IconCard from '../components/IconCard.astro';
 import StepFlow from '../components/StepFlow.astro';
 import Photo from '../components/home/Photo.astro';
-import type { Photo as PhotoType } from '../data/home';
-
-const implementationPhoto: PhotoType = {
-  src: '/images/product/implementation-meeting.webp',
-  width: 1200,
-  height: 675,
-  alt: 'Illustration of a school principal at his desk going over printed spreadsheets with two members of the implementation team.',
-  caption: 'Illustrative image. The people shown are not real staff, guardians or students.',
-};
+import { meetingPhoto } from '../data/photos';
 
 const stages = [
   { title: 'Discover', text: 'Review the school’s priorities, policies and sample formats, and the people who approve decisions.' },
@@ -30,17 +22,15 @@ const stages = [
   description="How a school installation is set up: discovery, agreed scope, configuration, data import and training, school acceptance, then launch and support."
 >
   <PageIntro
-    eyebrow="Implementation"
     title="Implementation starts with your school"
     lead="We learn how your school works, agree the scope in writing, then set up, import, train and check together before launch."
   >
-    <Photo slot="media" photo={implementationPhoto} />
+    <Photo slot="media" photo={meetingPhoto} />
   </PageIntro>
 
   <section class="section" aria-labelledby="process-heading">
     <div class="wrap timeline-layout">
       <div class="section-head timeline-intro">
-        <span class="eyebrow">From first conversation to launch</span>
         <h2 id="process-heading">Six stages from first conversation to launch</h2>
               </div>
       <StepFlow steps={stages} label="Implementation process in six stages" />
@@ -50,7 +40,6 @@ const stages = [
   <section class="section section-white" aria-labelledby="roles-heading">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Shared responsibilities</span>
         <h2 id="roles-heading">Who does what</h2>
       </div>
       <div class="grid grid-2 responsibility-grid">
@@ -79,7 +68,6 @@ const stages = [
   <section class="section" aria-labelledby="data-heading">
     <div class="wrap implementation-data">
       <div class="implementation-data-copy">
-        <span class="eyebrow">Your existing records</span>
         <h2 id="data-heading">Bringing in your data</h2>
         <p>
           Students, guardians and class or section placements can be imported from the product’s Excel template.

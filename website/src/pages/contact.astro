@@ -3,19 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/home/Icon.astro';
 import Photo from '../components/home/Photo.astro';
-import type { Photo as PhotoType } from '../data/home';
+import { meetingPhoto } from '../data/photos';
 
 // Draft enquiry journey. This page deliberately has no form and collects no
 // personal details. Contact channels stay as pending placeholders until the
 // owner approves them; do not invent addresses, numbers or domains.
 
-const contactPhoto: PhotoType = {
-  src: '/images/product/implementation-meeting.webp',
-  width: 1200,
-  height: 675,
-  alt: 'Illustration of a school principal at his desk going over printed spreadsheets with two members of the implementation team.',
-  caption: 'Illustrative image. The people shown are not real staff, guardians or students.',
-};
 ---
 
 <BaseLayout
@@ -23,7 +16,6 @@ const contactPhoto: PhotoType = {
   description="Request a demonstration or discuss your school’s requirements. Contact details are pending approval in this draft."
 >
   <PageIntro
-    eyebrow="Contact"
     title="Request a demo or discuss your requirements"
     lead="Choose the conversation that suits where your school is today. Both start with your priorities, not a sales script."
   >
@@ -34,7 +26,7 @@ const contactPhoto: PhotoType = {
         <li><a href="#contact-details">Contact details</a></li>
       </ul>
     </nav>
-    <Photo slot="media" photo={contactPhoto} />
+    <Photo slot="media" photo={meetingPhoto} />
   </PageIntro>
 
   <section class="section" aria-label="Enquiry options">
@@ -82,7 +74,6 @@ const contactPhoto: PhotoType = {
   <section class="section section-white" id="contact-details" aria-labelledby="contact-heading">
     <div class="wrap contact-details-layout">
       <div>
-        <span class="eyebrow">Contact details</span>
         <h2 id="contact-heading">Contact channels are pending approval</h2>
         <p class="muted">
           This is a draft website. The enquiry email, phone or WhatsApp number and office address will be added after
@@ -101,7 +92,6 @@ const contactPhoto: PhotoType = {
   <section class="section" aria-labelledby="prepare-heading">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Before we talk</span>
         <h2 id="prepare-heading">Questions worth thinking about</h2>
       </div>
       <div class="grid grid-3">
@@ -121,7 +111,7 @@ const contactPhoto: PhotoType = {
           <p>Who will coordinate requirements and approve the scope?</p>
         </article>
       </div>
-      <p class="mt-lg"><a href="/implementation/">See how implementation works</a></p>
+      <p class="mt-lg"><a class="task-link" href="/implementation/">See how implementation works</a></p>
     </div>
   </section>
 </BaseLayout>

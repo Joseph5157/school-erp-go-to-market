@@ -1,28 +1,32 @@
 ---
 // V3 first screen: centred copy, then a real Everclass ERP overview screenshot
 // (demo school, fictional data) rising out of a green band at the bottom of
-// the section, with three floating chips on wide screens. Narrow screens get
-// a phone crop of the overview instead.
+// the section, with three floating chips on wide screens. Phones show the
+// school photo instead: the dashboard is too small to read there (owner
+// feedback 2026-12-30).
 import ProductShot from './ProductShot.astro';
+import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { demoHref } from '../../data/site';
 import { hero, shots } from '../../data/home';
+import { schoolPhoto } from '../../data/photos';
 ---
 
 <section class="v2-hero" aria-labelledby="v2-hero-heading">
   <div class="wrap">
     <div class="v2-hero-copy">
       <span class="v2-label v2-hero-label">{hero.eyebrow}</span>
-      <h1 id="v2-hero-heading">{hero.heading.lead} <span>{hero.heading.accent}</span></h1>
-      <p class="v2-hero-lead">{hero.lead}</p>
+      <h1 id="v2-hero-heading">{hero.heading}</h1>
+      <p class="v2-hero-lead">{hero.lead} <span class="v2-wide-only">{hero.leadMore}</span></p>
       <div class="v2-hero-actions">
-        <a class="v2-btn v2-btn-primary" href={demoHref}>{hero.primaryLabel} <span aria-hidden="true">↗</span></a>
-        <a class="v2-btn v2-btn-secondary" href={hero.secondary.href}>{hero.secondary.label} <span aria-hidden="true">→</span></a>
+        <a class="v2-btn v2-btn-primary" href={demoHref}>{hero.primaryLabel}</a>
+        <a class="v2-btn v2-btn-secondary" href={hero.secondary.href}>{hero.secondary.label}</a>
       </div>
       <p class="v2-hero-note">{hero.note}</p>
     </div>
     <div class="v2-hero-stage">
-      <ProductShot shot={shots.overview} eager bleed />
+      <div class="only-phone"><Photo photo={schoolPhoto} /></div>
+      <div class="only-wide"><ProductShot shot={shots.overview} bleed /></div>
       <ul class="v2-hero-chips" aria-label={hero.chipsLabel}>
         {hero.chips.map((c) => (
           <li class="v2-chip">

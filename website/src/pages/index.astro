@@ -34,5 +34,15 @@ import '../styles/home-v2.css';
     <ImplementationSteps />
     <FaqPreview />
     <DemoCta />
+    <script is:inline>
+      // Phones: "What's included" lists start closed. Without JavaScript they stay open.
+      (() => {
+        const phone = window.matchMedia('(max-width: 700px)');
+        const lists = document.querySelectorAll('.v2-more');
+        const layout = () => lists.forEach((list) => { list.open = !phone.matches; });
+        layout();
+        phone.addEventListener('change', layout);
+      })();
+    </script>
   </div>
 </BaseLayout>

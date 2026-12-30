@@ -4,7 +4,7 @@ import PageIntro from '../components/PageIntro.astro';
 import CtaBand from '../components/CtaBand.astro';
 import IconCard from '../components/IconCard.astro';
 import Photo from '../components/home/Photo.astro';
-import { teamPhoto } from '../data/home';
+import { guardianPhoto, schoolPhoto, teacherPhoto } from '../data/photos';
 ---
 
 <BaseLayout
@@ -12,17 +12,15 @@ import { teamPhoto } from '../data/home';
   description="Designed for private-school owners, principals, office teams, teachers and guardians in Telangana and Andhra Pradesh."
 >
   <PageIntro
-    eyebrow="Who it’s for"
     title="Built for the people who run a private school"
     lead="For private schools in Telangana and Andhra Pradesh that want admissions, attendance, assessments and family access in one place, with each person seeing only their own work."
   >
-    <Photo slot="media" photo={teamPhoto} />
+    <Photo slot="media" photo={schoolPhoto} />
   </PageIntro>
 
   <section class="section" aria-labelledby="leaders-heading">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">School leadership</span>
         <h2 id="leaders-heading">For owners, management and principals</h2>
       </div>
       <div class="grid grid-2 leadership-grid">
@@ -49,7 +47,6 @@ import { teamPhoto } from '../data/home';
   <section class="section section-white" aria-labelledby="staff-heading">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Daily users</span>
         <h2 id="staff-heading">For the office, teachers and families</h2>
       </div>
       <div class="grid grid-3">
@@ -87,16 +84,8 @@ import { teamPhoto } from '../data/home';
       <div class="media-rows">
         <div class="media-row">
           <figure class="media-row-photo">
-            <img
-              src="/images/product/teacher-attendance.webp"
-              width="1200"
-              height="675"
-              style="object-position: 22% center"
-              alt="Illustration of a teacher in a green saree taking attendance on her phone in a bright classroom, with students in green-and-white uniforms at their desks."
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustrative image. The people shown are not real staff, guardians or students.</figcaption>
+            <img src={teacherPhoto.src} width={teacherPhoto.width} height={teacherPhoto.height} style="object-position: center" alt={teacherPhoto.alt} loading="lazy" decoding="async" />
+            <figcaption>{teacherPhoto.caption}</figcaption>
           </figure>
           <div class="media-row-copy">
             <span class="card-label">Teachers</span>
@@ -107,16 +96,8 @@ import { teamPhoto } from '../data/home';
         </div>
         <div class="media-row is-reverse">
           <figure class="media-row-photo">
-            <img
-              src="/images/product/guardian-home-photo.webp"
-              width="640"
-              height="800"
-              style="object-position: center 30%"
-              alt="Illustration of a mother and her school-age son at home in the evening, smiling as they look at a phone together."
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustrative image. The people shown are not real staff, guardians or students.</figcaption>
+            <img src={guardianPhoto.src} width={guardianPhoto.width} height={guardianPhoto.height} style="object-position: 25% center" alt={guardianPhoto.alt} loading="lazy" decoding="async" />
+            <figcaption>{guardianPhoto.caption}</figcaption>
           </figure>
           <div class="media-row-copy">
             <span class="card-label">Guardians</span>
@@ -132,7 +113,6 @@ import { teamPhoto } from '../data/home';
   <section class="section" aria-labelledby="fit-heading">
     <div class="wrap split">
       <div>
-        <span class="eyebrow">Is it a good fit?</span>
         <h2 id="fit-heading">A good fit when your school wants to</h2>
         <ul class="check-list fit-list">
           <li>Move admissions, registers and marks out of separate files and into one record</li>

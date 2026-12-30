@@ -3,13 +3,15 @@
 import SectionIntro from './SectionIntro.astro';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
-import { roles, rolesIntro, teamPhoto } from '../../data/home';
+import { roles, rolesIntro } from '../../data/home';
+import { schoolPhoto } from '../../data/photos';
 ---
 
 <section class="v2-section v2-roles" aria-labelledby="v2-roles-heading">
   <div class="wrap">
     <SectionIntro id="v2-roles-heading" intro={rolesIntro} showLink={false} />
-    <Photo photo={teamPhoto} variant="banner" />
+    {/* On phones this photo opens the page instead. */}
+    <div class="only-wide"><Photo photo={schoolPhoto} variant="banner" /></div>
     <div class="v2-role-grid">
       {roles.map((r) => (
         <article class="v2-role-card">
@@ -22,7 +24,7 @@ import { roles, rolesIntro, teamPhoto } from '../../data/home';
     </div>
     {rolesIntro.link && (
       <p class="v2-after-link">
-        <a class="v2-inline-link" href={rolesIntro.link.href}>{rolesIntro.link.label} <span aria-hidden="true">→</span></a>
+        <a class="v2-inline-link" href={rolesIntro.link.href}>{rolesIntro.link.label}</a>
       </p>
     )}
   </div>
