@@ -49,6 +49,13 @@ const extras: Record<string, Extra> = {
     image: { src: '/images/product/excel-import.webp', width: 792, height: 734, alt: 'The new import screen: choose the academic year, the enrolment start date and an Excel file made from the import template.' },
   },
 };
+
+// Three common jobs (owner-approved plan, 30 December 2026). Each link opens the matching area below.
+const tasks = [
+  { title: 'Check missing attendance', text: 'See which classes have no submitted register today, and which teacher each one is waiting for.', link: 'See attendance', href: '#m05' },
+  { title: 'Publish report cards', text: 'Finalise the marks, preview the report card, then release it to guardians when you are ready.', link: 'See assessments and report cards', href: '#m06' },
+  { title: 'Import student records from Excel', text: 'Fill in the template, up to 300 students in each file, and check every row before anything is saved.', link: 'See Excel import', href: '#m11' },
+];
 ---
 
 <BaseLayout
@@ -59,6 +66,21 @@ const extras: Record<string, Extra> = {
     title="Twelve connected areas, one school system"
     lead="Scroll through the four parts of school life, or pick one. What each person can open depends on their permissions and assignments."
   />
+
+  <section class="pg tasks" aria-labelledby="tasks-heading">
+    <div class="wrap">
+      <h2 id="tasks-heading">Start with the job you need done</h2>
+      <ul class="lined">
+        {tasks.map((task) => (
+          <li>
+            <h3>{task.title}</h3>
+            <p>{task.text}</p>
+            <a href={task.href}>{task.link}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <section class="pg areas" data-areas aria-label="Product areas">
     <div class="wrap">
@@ -82,7 +104,7 @@ const extras: Record<string, Extra> = {
                 </div>
                 <div class="area-list">
                   {group.areas.map((area) => (
-                    <section>
+                    <section id={area.id.toLowerCase()}>
                       <h3>{area.title}</h3>
                       <p>{area.summary}</p>
                       <ul class="points">{area.points.map((point) => <li>{point}</li>)}</ul>
@@ -152,32 +174,47 @@ const extras: Record<string, Extra> = {
       const id = (passed.at(-1) ?? areas[0]).id;
       if (id !== current) mark(id);
     };
+    // The address can name an area or one of the feature sections inside it.
+    const hashTarget = () => (location.hash ? document.getElementById(location.hash.slice(1)) : null);
     const arrive = () => {
-      const area = areas.find((item) => `#${item.id}` === location.hash);
-      if (!area) return;
+      const target = hashTarget();
+      const area = target?.closest<HTMLDetailsElement>('.area');
+      if (!target || !area) return;
       mark(area.id);
       area.open = true;
-      area.scrollIntoView();
+      target.scrollIntoView();
     };
     root.classList.add('is-ready');
     layout();
     arrive();
     window.addEventListener('scroll', follow, { passive: true });
     window.addEventListener('hashchange', arrive);
+    // Tapping the same task link again does not change the address, so no hashchange fires.
+    document.querySelectorAll<HTMLAnchorElement>('.tasks a').forEach((link) =>
+      link.addEventListener('click', () => { if (link.hash === location.hash) arrive(); }));
     wide.addEventListener('change', layout);
-    // Opening a section on a phone closes the one above it, which would leave
+    // Tapping a section title on a phone closes the one above it, which would leave
     // the reader part-way down the new section; bring its title back into view.
-    areas.forEach((area) =>
+    // Areas opened by a link or the Back button are scrolled by arrive() instead.
+    let tapped: HTMLDetailsElement | null = null;
+    areas.forEach((area) => {
+      area.querySelector('summary')?.addEventListener('click', () => { tapped = area; });
       area.addEventListener('toggle', () => {
         if (!area.open || wide.matches) return;
         mark(area.id);
-        if (area.getBoundingClientRect().top < 0) area.scrollIntoView();
-      }));
+        if (tapped === area && area.getBoundingClientRect().top < 0) area.scrollIntoView();
+        tapped = null;
+      });
+    });
   }
 </script>
 
 <style>
+  .tasks { padding-bottom: 0; }
+  .tasks li { display: flex; flex-direction: column; align-items: flex-start; }
+  .tasks a { display: inline-block; margin-top: auto; padding: 14px 0 6px; font-weight: 700; }
   .area-nav { display: none; }
+  .area-list section { scroll-margin-top: 100px; }
   .area { border-top: 1px solid #c9d0ca; scroll-margin-top: 90px; }
   .area:last-of-type { border-bottom: 1px solid #c9d0ca; }
   summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 16px 0; font-size: 1.3rem; font-weight: 700; line-height: 1.25; cursor: pointer; list-style: none; }
