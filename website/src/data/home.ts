@@ -26,7 +26,7 @@ const shotCaption = 'Screenshot of Everclass ERP in a demo school. All names and
 // Real screenshots ----------------------------------------------------------
 // Captured on 30 December 2026 from a local copy of school-erp main b4ef388 with
 // its fictional demo school. Every name and figure is fictional demo data.
-// These replace the 5 November set; owner approval of the new set is pending.
+// These replace the 5 November set; owner approved the homepage screens 2026-12-30.
 export type Shot = {
   src: string;
   width: number;
