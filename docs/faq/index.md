@@ -10,10 +10,10 @@ description: Answers to common questions from school administrators, teachers an
 ## Signing in
 
 ??? question "I forgot my password. How do I reset it?"
-    Ask the school office. An administrator resets it and gives you a new temporary password, which you change at your next sign-in. There is no self-service reset. See [Signing in and passwords](../getting-started/signing-in.md).
+    Ask the school office. Guardians should bring an identity document. The office resets it and gives you a new temporary password, which you change at your next sign-in. There is no self-service reset. See [Signing in and passwords](../getting-started/signing-in.md).
 
 ??? question "Why was I signed out?"
-    For security, Everclass ERP signs you out after about 30 minutes without activity, or after about 8 hours in total.
+    For security, Everclass ERP signs you out after about 30 minutes without activity, or after about 8 hours in total. A warning appears two minutes before.
 
 ??? question "My username is refused after several attempts."
     After repeated failed sign-ins the username is locked for a short time. Wait, or ask the office to clear the lockout.
@@ -57,10 +57,13 @@ description: Answers to common questions from school administrators, teachers an
 ??? question "Does Everclass ERP send SMS or WhatsApp messages automatically?"
     No. With WhatsApp Assist, the system prepares messages and staff send them from their own phone. There is no automatic SMS, email or WhatsApp delivery.
 
+??? question "How can the office see which guardians have not signed in yet?"
+    Open *Admissions > Guardians* and select **Guardians who have not signed in**. See [Guardians and portal access](../administrator/guardians-and-portal-access.md#find-guardians-who-have-not-signed-in).
+
 ## Product scope
 
 ??? question "Does Everclass ERP handle fees?"
-    Not today. Fees and online payments are deferred and need a separate agreement.
+    Not today. Fee collection, receipts and online payments are not available and need a separate agreement.
 
 ??? question "Is there a mobile app or a student login?"
     There is no native app or student login. On supported phones, Everclass ERP can be installed to the home screen, but it needs an internet connection; there is no offline mode or push notification.

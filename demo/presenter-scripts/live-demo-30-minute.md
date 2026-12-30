@@ -36,9 +36,9 @@ Record before starting: Demo URL __________ · School __________ · Academic yea
 
 ## Minutes 2 to 4 Dashboard and academic setup
 
-**On screen** Point to the school name, selected academic year, school statistics and attention items. Briefly open the academic setup for classes, sections, subjects and calendar. Return to Overview.
+**On screen** On the **Today** tab, point to the school name, selected academic year, attention items and classes whose register is not taken yet. Briefly show the **Attendance**, **Academics** and **Parents** tabs. Briefly open the academic setup for classes, sections, subjects and calendar. Return to Overview.
 
-**Say** “The office starts here. The overview shows school information and work that needs attention. We can open the relevant records from this area. The school sets up its academic years, classes, sections, subjects and working calendar before daily operations begin.”
+**Say** “The office starts here. The Today tab shows work that needs attention. The other tabs show attendance, results and how many parents use the portal. We can open the relevant records from this area. The school sets up its academic years, classes, sections, subjects and working calendar before daily operations begin.”
 
 **Say** “Records remain associated with their academic year. This lets staff inspect earlier records without replacing them when the next year begins.”
 
@@ -56,17 +56,17 @@ Record before starting: Demo URL __________ · School __________ · Academic yea
 
 ## Minutes 7 to 8 Teacher view
 
-**On screen** Switch to the Teacher browser profile. Open Today. Point to the assigned class, relevant academic work and today's periods when configured.
+**On screen** Switch to the Teacher browser profile. Open Today. Point to the Attendance and Marks tiles. Open the Timetable card, show Day and Week, then return.
 
-**Say** “I will now switch to the teacher account. Teachers have their own area for the work assigned to them. They can see their students and academic tasks within those assignments. When a timetable is configured, their own periods appear on Today.”
+**Say** “I will now switch to the teacher account. Teachers have their own area for the work assigned to them. They can see their students and academic tasks within those assignments. When a timetable is configured, they can see their own periods for the day or the week.”
 
 ## Minutes 8 to 10 Record the class register
 
-**On screen** Open attendance for Grade 6 A. Confirm the school date and roster. In the prepared small section, mark Aarav Present, another fictional student Absent and the remaining student Present. Save and submit the complete register if submission is available.
+**On screen** Open attendance for Grade 6 A. Confirm the school date and roster. In the prepared small section, mark Aarav Present, another fictional student Absent and the remaining student Present. Point out that each row saves itself. If submission is available, select **Review and submit**, check the totals and confirm.
 
 **Say** “The class teacher opens today's register. The students shown belong to this section on this date. I will mark Aarav Present and use another sample student to show an absence. An absence can include a note.”
 
-**Say** “The register stays in draft while attendance is incomplete. Submission confirms the complete roster. A blank or unsubmitted record does not become an absence.”
+**Say** “Each mark is saved as the teacher works. The register stays in draft while attendance is incomplete. Submission confirms the complete roster. A blank or unsubmitted record does not become an absence.”
 
 ## Minutes 10 to 11 Review and reporting
 
@@ -86,7 +86,7 @@ Record before starting: Demo URL __________ · School __________ · Academic yea
 
 **On screen** Switch to the Teacher profile. Open the prepared Mathematics assessment or gradebook. Show the assessment date, maximum marks and roster. Enter or inspect a sample mark of 20 out of 25 for Aarav. Complete all required sample results before the office finalization step.
 
-**Say** “The teacher opens an assessment for an assigned subject and section. This example is Mathematics Unit Test 1, with a maximum of 25 marks. Aarav has scored 20. The teacher can record a mark or mark a student Absent.”
+**Say** “The teacher opens an assessment for an assigned subject and section. This example is Mathematics Unit Test 1, with a maximum of 25 marks. Aarav has scored 20. The teacher can record a mark or mark a student Absent, and each entry is saved as a draft.”
 
 **Say** “Absent and missing results have different meanings. We keep that distinction so an unfinished entry does not silently become an absence or a zero.”
 

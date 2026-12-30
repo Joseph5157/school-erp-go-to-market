@@ -59,4 +59,4 @@ Fix issues from the Section timetable or the teacher assignments. The report doe
 
 ## How teachers see it
 
-Teachers see their own periods for the day on **My day**, when the school calendar shows a school day.
+On **My day**, the **Timetable** card shows how many periods a teacher has today. It opens a page with **Day** and **Week** views. Teachers can also open any class's timetable there, read only.

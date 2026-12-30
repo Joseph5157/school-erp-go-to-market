@@ -22,6 +22,8 @@ School notices appear in the Guardian Portal as soon as they are published. Send
 
 Published notices cannot be edited. To correct one, withdraw it and publish a new notice. **Use as new notice** on an existing notice copies its content into a new draft.
 
+You can also start a notice from the **Parents** tab on **Overview**. It opens the same preview before anything is published.
+
 ## Withdraw a notice
 
 1. Open the notice from *Daily > Announcements*.

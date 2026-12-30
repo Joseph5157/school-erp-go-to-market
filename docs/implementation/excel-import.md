@@ -11,7 +11,7 @@ The Excel import creates Classes, Sections, Guardians, Students and their placem
 
 ## 1. Check the file
 
-1. Prepare the workbook (see [Data preparation](data-preparation.md)).
+1. Prepare the workbook, with at most 300 students in each file (see [Data preparation](data-preparation.md#limits)).
 2. Go to *Data tools > Import* and select **New import**.
 3. Choose the **Academic Year** and the **enrollment start date** (every imported student is placed from this date, which must fall within the year), and choose the .xlsx file (up to 2 MB).
 4. Select **Check file**.
@@ -56,6 +56,10 @@ If you do not want to import the file, select **Discard**. Nothing is imported a
 
 !!! note "If school records changed"
     If someone changed school records after the file was checked, **Confirm** is not available and the page lists what changed. Upload the file again.
+
+## More than one file
+
+For a larger school, finish one file before you check the next. After the last file, compare the total number of students with the school's own count.
 
 ## Import history
 

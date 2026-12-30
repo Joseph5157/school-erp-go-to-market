@@ -68,7 +68,7 @@ Open a teacher from *School setup > Teachers* and select **View full workload** 
 
 Open the teacher from *School setup > Teachers*. Under **Account actions** you can:
 
-- **Reset password** — issues a new temporary password on a printable slip;
+- **Reset password** — issues a new temporary password on a printable slip. If your installation uses password expiry, it stops working after 72 hours, or one hour after the first sign-in;
 - **Change username**;
 - **Deactivate** — enter a reason; the teacher can no longer sign in. Existing assignments are kept for history;
 - **Reactivate** a deactivated login.

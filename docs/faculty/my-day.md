@@ -1,6 +1,6 @@
 ---
 title: My day
-description: The teacher home page showing today's attendance status, timetable periods, teaching assignments and term remarks still to write.
+description: The teacher home page showing today's attendance and marks, students absent in a row, timetable, subjects and term remarks still to write.
 ---
 
 # My day
@@ -15,9 +15,12 @@ description: The teacher home page showing today's attendance status, timetable 
 
 The top of the page shows whether today is a **School day** or **Not a school day**, according to the school calendar.
 
-### Today overview — attendance
+### Attendance and Marks tiles
 
-If you are a class teacher today, each of your Sections shows its attendance status:
+- **Attendance** shows today's status for your class. With one Section, select the tile to open its register.
+- **Marks** shows how many marks are still to be entered. Select it to open the assessment, or the list if there are several.
+
+If you are class teacher of more than one Section, each is also listed with its status:
 
 | Status | Meaning | Button |
 |---|---|---|
@@ -25,18 +28,29 @@ If you are a class teacher today, each of your Sections shows its attendance sta
 | **Draft — not yet submitted** | A register has been started but is not official yet. | **Continue** |
 | **Submitted** | Today's attendance is official. | **View** |
 
-If you are not a class teacher today, the page says *You are not a class teacher today.*
-
 See [Recording and submitting attendance](attendance.md).
 
-### Today's timetable
+### Absent in a row
 
-Your periods for today, with the Subject and Section, taken from the school timetable. If nothing is scheduled, the page says *No periods scheduled for you today.* The timetable appears only on school days.
+If a student in your own class has been absent for three or more school days in a row, their name appears here. Select it to open the student's page. Weekends and holidays are not counted.
+
+### Timetable
+
+The card shows how many periods you have today. Select it to open the **Timetable** page:
+
+- **Day** shows your periods for one day. Select another day in the strip at the top.
+- **Week** shows the whole week. Select a box to open that day.
+- To see a class instead of your own timetable, select the timetable name, search for the class and select it. Class timetables are read only.
+
+Periods are numbered and have no clock times.
+
+### Subjects I teach
+
+The card shows how many subjects and classes you teach. Select it for the full list.
 
 ### Teaching assignments
 
-- **Class teacher** — the Section(s) you are class teacher of.
-- **Subjects I teach** — each Subject and Section you are assigned to.
+**Class teacher** lists the Section(s) you are class teacher of. If there are none, the page says *You are not a class teacher today.*
 
 ### Term remarks
 

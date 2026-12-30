@@ -8,6 +8,7 @@ Administrators configure the school structure, manage records and accounts, supe
 
 ## Main areas
 
+- Overview in four tabs: Today, Attendance, Academics and Parents
 - School profile, academic years, classes, sections, subjects, terms and calendar
 - Admissions decisions, student creation, enrolments and placement history
 - Teacher and guardian accounts with role and permission boundaries

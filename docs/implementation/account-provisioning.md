@@ -41,9 +41,17 @@ Guardians are usually created by the Excel import. Portal accounts are created s
 !!! danger "Temporary passwords"
     A temporary password is shown only once and is not stored. Never photograph it, paste it into a chat, email it or record it in a spreadsheet. If it is lost, reset the password and issue a new slip.
 
+If password expiry is switched on for the installation, a new account's slip works for 14 days and a reset slip for 72 hours. After the first sign-in it works for one more hour. Hand out slips only when people are ready to use them.
+
+## Choose who resets guardian passwords
+
+Ask the school which staff should do this. A superuser adds them on *Access and security > Password reset staff*. Until then, only superusers can reset a guardian's password. See [Password reset staff](../administrator/access-and-security.md#password-reset-staff).
+
 ## Checks
 
 - [ ] Every teacher has signed in and changed their temporary password (the teacher page shows **Must change password: No**).
 - [ ] **Assignment overview** shows no Sections without a class teacher and no Subject slots without a teacher.
+- [ ] The school's chosen staff are listed on **Password reset staff**.
+- [ ] **Guardians who have not signed in** has been checked and followed up.
 - [ ] A sample guardian sees exactly their own children and no others.
 - [ ] Accounts for anyone who will not use the system yet are not created early.

@@ -18,6 +18,8 @@ As class teacher you can write one optional remark per student for each Term. Th
 3. Type a remark in the box beside each student. The **Last written by** column shows who last changed each remark.
 4. Select **Save remarks**.
 
+If someone else changed a remark after you opened the page, yours is not saved over it. Everclass ERP marks that box so you can check it and save again. Your other changes are saved.
+
 To remove a remark, clear its box and select **Save remarks**.
 
 !!! tip "Writing good remarks"

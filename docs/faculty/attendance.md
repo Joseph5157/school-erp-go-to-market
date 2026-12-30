@@ -17,7 +17,7 @@ Class teachers take attendance for their Section on the current school day.
 
 ## Take attendance
 
-1. On **My day**, find your Section and select **Take attendance**.
+1. On **My day**, select the **Attendance** tile. If you have more than one Section, select **Take attendance** beside the one you want.
 2. If the register has not been started, select **Start today's register**.
 3. The roster lists every student placed in the Section today. For each student, choose **Present** or **Absent**.
 4. For an absent student you can add an **absence note**, for example *Informed by parent — fever*.
@@ -27,14 +27,14 @@ Use the filters **All**, **Unmarked**, **Present** and **Absent** above the rost
 
 ### Your changes are saved as you go
 
-Each row saves itself as a draft and shows **✓ Saved**. If a save fails, select **Retry**. You can also select **Save draft** at any time and come back later from **My day** with **Continue**.
+Each row saves itself as a draft and shows **✓ Saved**. **Mark unanswered as present** saves too. If a save fails, select **Retry**; a **Save draft** button also appears. You can leave the page and come back later from **My day**.
 
 !!! info "Unmarked is not absent"
     A student you have not marked stays **unmarked**. Everclass ERP never treats an unmarked student as absent.
 
 ## Submit attendance
 
-1. When every student is marked, select **Save and submit**. Submitting requires Present or Absent for every student.
+1. When every student is marked, select **Review and submit**. Submitting requires Present or Absent for every student.
 2. On **Submit attendance?**, check the totals for Present, Absent, absence notes and the total.
 3. Read the consequences: the register becomes official, and absence messages may be prepared for office staff to send to guardians.
 4. Select **Confirm and submit attendance**.

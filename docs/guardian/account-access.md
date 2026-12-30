@@ -22,6 +22,8 @@ The school creates your Guardian Portal login. You cannot register yourself.
 3. On **Change your password**, enter the temporary password and then a new password twice.
 4. Select **Change password**.
 
+The temporary password may stop working after some time. If it does, ask the school office for a new one.
+
 Your new password must meet the rules shown on the page. Choose a password you do not use anywhere else.
 
 ## Signing in later
@@ -32,13 +34,14 @@ Use your username and the password you chose. For security you are signed out af
 
 | Problem | What to do |
 |---|---|
-| Forgot password | Ask the school office to reset it. You will get a new temporary password. |
+| Forgot password | Visit the school office with an identity document. The office resets it and gives you a printed slip with a new temporary password. |
 | Username refused after several attempts | Wait and try again later, or ask the school office. |
 | Signed in but a child is missing | Ask the school office to give you access to that child. |
 | A child shows **Access under review** | The school is reviewing access, for example after a change of class or the end of an academic year. Contact the office. |
 
 ## Keep your account safe
 
+- After a reset, **Home** shows when the school reset your password. If you did not ask for it, contact the school office.
 - Do not share your username or password, including with family members. Each guardian can have their own login.
 - Sign out on shared phones or computers.
 - On supported phones you can add the portal to your home screen. It still needs an internet connection.

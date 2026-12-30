@@ -23,7 +23,7 @@ Class teachers normally take attendance from **My day** (see [Recording and subm
 2. Select **Today** to show today's registers, or use the filters for a Section, date range or status, then select **Filter**.
 3. Each register shows whether it is **Submitted** or how many students are marked so far. The **Section summary** counts only submitted attendance.
 
-To find Sections that have not submitted, use the **Missing attendance** report (below).
+To find Sections that have not submitted, look at **Not taken yet** on the **Overview** page's **Today** tab, or use the **Missing attendance** report (below). Where your permissions allow, **Take register** opens the register for that Section and date.
 
 ## Open and take a register in the office
 
@@ -59,7 +59,8 @@ Go to *Daily > Attendance reports* and choose a report:
 | Report | Shows |
 |---|---|
 | **Daily absent students** | Students recorded absent on one date, from submitted registers only. |
-| **Missing attendance** | Days attendance was expected but no register has been submitted. |
+| **Missing attendance** | Days attendance was expected but no register has been submitted, and who should act on each one. |
+| **Absent in a row** | Students absent at least 3, 5 or 10 school days in a row, up to today. Weekends and holidays are skipped. A day without a submitted register stops the count. |
 | **Monthly Class/Section summary** | Present, absent and attendance percentage for each student in a Section for one month. |
 
 For one student's history, open the student from *Admissions > Students* and select **View Attendance**.

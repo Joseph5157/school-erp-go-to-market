@@ -80,8 +80,32 @@ Every grant, revocation and account change is listed under **Account and access 
 
 ## Reset a password or change a username
 
-1. Open the Guardian.
-2. Select **Reset password** to issue a new temporary password on a printable slip, or **Change username**.
+Only [password reset staff](access-and-security.md#password-reset-staff) and superusers can reset a guardian's password.
+
+1. Open the Guardian and select **Reset password**.
+2. Read **Before you reset**. The guardian should be with you in person, with an identity document. Never read a password over the phone.
+3. Choose how you checked the person's identity: **In person, with identity documents** or **Other**, with a short note.
+4. Tick **I checked this person's identity myself** and select **Reset password**.
+5. Select **Print slip** and hand the slip to the guardian yourself.
+
+The guardian is signed out everywhere and must choose a new password at the next sign-in.
+
+!!! warning "Phone number changed recently"
+    If the guardian's phone number changed in the last 30 days, or that history is not available yet, Everclass ERP shows a warning and accepts only an in-person check with documents.
+
+To give the login a new username, open the Guardian and select **Change username**.
+
+### When a temporary password stops working
+
+An installation can be set so that temporary passwords expire: 14 days after a new account is created, 72 hours after a reset, and one hour after the first sign-in with it. When this is switched on, the slip page shows the date and time. If the password has expired, reset it again.
+
+## Find guardians who have not signed in
+
+1. Go to *Admissions > Guardians* and select **Guardians who have not signed in**.
+2. Choose **Never signed in** or **Temporary password still active**.
+3. If you need to, choose a **Class** or **Section** and select **Filter**.
+
+Open a guardian to follow up. Password reset staff also see a **Reset password** link on each row.
 
 ## When access is reviewed automatically
 

@@ -12,18 +12,23 @@ Subject teachers enter marks for the assessments the school office has planned f
 ## Open the gradebook
 
 1. Select the **My assessments** tab.
-2. Each Subject and Section you teach is listed. Select **Gradebook**.
-3. The gradebook shows every student and every assessment. An empty cell means *not entered yet*, not absent. Draft absences are labelled *(draft)*.
+2. Under **Class and subject**, choose what you want to mark and select **Show**.
+3. The list shows its assessments. Use **Needs action**, **Finalized** and **All** to filter it.
+4. To see every assessment together, select **Gradebook**. The gradebook shows every student and every assessment. An empty cell means *not entered yet*, not absent. Draft absences are labelled *(draft)*.
 
 If the tab says **No assessments assigned**, no Subject is assigned to you at present. Ask the school office.
 
 ## Enter marks for an assessment
 
-1. From the gradebook, open the assessment.
+1. Open the assessment from the list or the gradebook.
 2. The header shows the Subject, Section, **out of** (maximum marks) and the pass mark, if any.
 3. For each student, enter a **score**, or choose **Absent**.
 4. Leave a row **blank** if you have not marked that student yet. Blank is not absent.
-5. Select **Save draft**.
+
+Each row saves itself as a draft and shows **✓ Saved**. If a save fails, select **Retry**; a **Save draft** button also appears.
+
+!!! warning "Changed on another device"
+    If the same mark was changed somewhere else after you opened the page, Everclass ERP does not overwrite it. The row shows both values. Select **Use** to save yours or **Keep** to keep the other one.
 
 Use the filters **All**, **Not entered**, **Marked** and **Absent** to check progress. The counts show how many students are in each state.
 

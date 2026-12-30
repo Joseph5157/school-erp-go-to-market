@@ -16,6 +16,7 @@ This step creates the school's identity and its first Academic Year. Complete it
 | School name and address | — | Documents and guardian messages |
 | Affiliation number | — | Documents |
 | Principal name | — | Documents |
+| Registers due by | 10:00 | Late registers on **Overview** |
 | Guardian message channel | Portal only, or staff-sent WhatsApp | Notices, absence and report card messages |
 | School logo file (optional) | PNG or JPG | Signed-in interface only |
 | Academic Year name and dates | 2026–27, 1 June 2026 to 30 April 2027 | Everything academic |
@@ -25,7 +26,7 @@ This step creates the school's identity and its first Academic Year. Complete it
 ## Steps
 
 1. Sign in with the first administrator account provided at installation.
-2. Complete the **School** page: name, address, affiliation number, principal name and message channel. See [School setup](../administrator/school-setup.md#enter-school-details).
+2. Complete the **School** page: name, address, affiliation number, principal name, register time and message channel. See [School setup](../administrator/school-setup.md#enter-school-details).
 3. Upload the logo if the school has an approved one.
 4. Create the first **Academic Year** with the agreed dates and Saturday pattern.
 5. Open the year's **Calendar** and add every known holiday and extra instructional day.

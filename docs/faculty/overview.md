@@ -8,7 +8,8 @@ Faculty use a focused workspace for the classes, students, subjects and academic
 
 ## Main areas
 
-- Today's assigned work and configured timetable periods
+- Today's assigned work, with attendance and marks still to do
+- Day and week timetable, with a read-only view of any class
 - My Students within current effective assignments
 - Daily class attendance with Present, Absent and draft/submitted states
 - Gradebook and assessment marks for assigned subjects and sections

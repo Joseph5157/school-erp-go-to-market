@@ -25,20 +25,23 @@ Before go-live, walk through each role with the school on the **deployed build**
 - [ ] Register a test Applicant, accept it, progress it to a Student and place it in a Section.
 - [ ] Correct a detail with a reason and see it in the correction history.
 - [ ] Open a register, submit it, then correct one entry with a reason.
-- [ ] Run **Daily absent students**, **Missing attendance** and **Monthly Class/Section summary**.
+- [ ] Open the four **Overview** tabs: **Today**, **Attendance**, **Academics** and **Parents**.
+- [ ] Run **Daily absent students**, **Missing attendance**, **Absent in a row** and **Monthly Class/Section summary**.
 - [ ] Plan an assessment, have the teacher enter marks, then finalise it.
 - [ ] Preview and publish a Term report card for one test student; withdraw it again if agreed.
 - [ ] Publish and withdraw a test notice.
 - [ ] Issue a test bonafide certificate and check the school details and serial number.
 - [ ] Clear a test sign-in lockout.
+- [ ] Reset a test guardian's password as one of the password reset staff.
 
 ## Teacher
 
 - [ ] Sign in with a temporary password and change it.
 - [ ] **My day** shows the correct Section, timetable and assignments.
-- [ ] Take, save as draft, and submit today's attendance.
+- [ ] Open the timetable in **Day** and **Week** views.
+- [ ] Take today's attendance, leave and return to the draft, then submit it.
 - [ ] Confirm the submitted register is read-only for the teacher.
-- [ ] Enter marks including one Absent and one blank, and save a draft.
+- [ ] Enter marks including one Absent, leave one row blank, and see each row you fill in show **✓ Saved**.
 - [ ] Write and save a term remark.
 - [ ] Confirm the teacher cannot open a Section they are not assigned to.
 
