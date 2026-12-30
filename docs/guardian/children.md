@@ -9,10 +9,10 @@ description: Use the Guardian Portal home page, open a child's overview and swit
 
 ## Home
 
-After signing in you see **Home** with **Your students**: one card for each child you can view. Each card shows the child's class and section, and:
+After signing in you see **Home**, with one card for each child you can view. Each card shows the child's class and section, and:
 
-- **Attendance** — the percentage of recorded school days present, or *No attendance recorded yet*;
-- **Latest report card** — or *No report cards published yet*.
+- **Attendance** — the percentage and number of recorded school days present, or *No attendance recorded yet*;
+- **Latest report card** — with a link to open it, or *No report cards published yet*.
 
 Select **Open overview** on a card to see that child's details.
 
@@ -20,7 +20,7 @@ Below the cards, **Latest notices** shows recent school notices. Select **All no
 
 ## A child's overview
 
-The **Overview** page shows your child's **School details**:
+The **Overview** page shows the same attendance and report card summary, then your child's **School details**:
 
 - Admission number
 - Academic Year

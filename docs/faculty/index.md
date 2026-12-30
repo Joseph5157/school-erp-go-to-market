@@ -15,7 +15,7 @@ On a phone, the tabs appear at the bottom of the screen with short names. On a c
 
 | Tab | Phone label | What it is for |
 |---|---|---|
-| **My day** | Today | Today's attendance, timetable, assignments and pending term remarks |
+| **My day** | Today | Today's attendance, marks to enter, timetable, subjects and pending term remarks |
 | **My students** | Students | Students in the Sections you teach today |
 | **My assessments** | Assessments | Gradebooks, marks entry and term remarks |
 | **Results** | Results | Finalised results for the Subjects you teach |

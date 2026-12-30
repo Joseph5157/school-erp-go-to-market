@@ -23,6 +23,8 @@ Many things are configuration: academic year, terms, classes and sections, subje
 **Does it handle fees and online payments?**
 No. Fees, fee receipts and online payment collection are not part of the current product. They would need a separate scope, decision and estimate.
 
+*Internal note:* fee heads and fee structures have been built but are switched off. There are no dues, payments or receipts. Do not demonstrate them or give a date.
+
 **Does it send WhatsApp, SMS or email messages automatically?**
 No. With WhatsApp Assist, the system prepares messages (for example same-day absence alerts) for guardians who have given consent, and staff send them from their own phone using a prefilled link. There is no automatic WhatsApp API, SMS or email sending.
 
@@ -50,7 +52,7 @@ No. Assessments use marks, maximum marks, optional pass marks and grading scales
 ## Getting started
 
 **Can we import our existing Excel records?**
-Yes, for students, guardians and class/section placement, using the product's Excel template. Every row is checked and problems are shown before anything is saved; possible duplicates are flagged for the school to review. Data in other formats, or historical attendance and marks, would need to be assessed.
+Yes, for students, guardians and class/section placement, using the product's Excel template. Every row is checked and problems are shown before anything is saved; possible duplicates are flagged for the school to review. Each file holds up to 300 students, so a larger school uses several files. Data in other formats, or historical attendance and marks, would need to be assessed.
 
 **Who prepares the data?**
 The school is responsible for preparing and cleaning the records it is authorised to share. We provide the template, explain the validation messages and run the trial and final imports as agreed.

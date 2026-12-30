@@ -27,10 +27,11 @@ The school details are the identity used on documents and in guardian messages.
 1. Go to *School setup > School*.
 2. If no details exist yet, complete **Create school configuration**. Otherwise select **Edit**.
 3. Enter the school name, address, affiliation number and principal name.
-4. Choose how guardian messages are handled:
+4. Set **Registers due by**. A register submitted after this time on a school day counts as late on the **Overview**. It starts at 10:00.
+5. Choose how guardian messages are handled:
     - **Portal only** — guardians see messages after signing in to the Guardian Portal.
     - **Prepare WhatsApp messages for office staff to send** — Everclass ERP prepares the message text; office staff send each message themselves and record whether it was sent or skipped. Everclass ERP never sends WhatsApp messages automatically.
-5. Select **Save school details**.
+6. Select **Save school details**.
 
 !!! note
     PDF letterheads use the school's text details. The uploaded logo is shown in the signed-in interface; it is not printed on PDF letterheads.

@@ -1,6 +1,6 @@
 ---
 title: Access reviews and sign-in lockouts
-description: Decide guardian access for students without a current placement and clear sign-in lockouts after repeated failed sign-ins.
+description: Decide guardian access for students without a current placement, clear sign-in lockouts and choose who can reset guardian passwords.
 ---
 
 # Access reviews and sign-in lockouts
@@ -32,6 +32,22 @@ Lockouts expire on their own. To restore access sooner:
 3. Select **Clear lockout** to confirm.
 
 Clearing a lockout is recorded. Before clearing, confirm the request genuinely comes from the account holder.
+
+## Password reset staff
+
+*Access and security > Password reset staff* shows who can reset a guardian's portal password.
+
+- **Staff who can reset** lists the named staff. Only a **superuser** can change this list.
+- **Can also reset** lists superusers, and any person or group given the permission outside this page. Check both lists: an empty staff list does not mean that only superusers can reset passwords. Access given outside this page is removed in the Django admin.
+- To add a person, choose them under **Add staff** and select **Add**. They must be an active school administrator without a guardian login of their own.
+- To remove a person, choose a reason and select **Remove**.
+
+**Recent changes** lists who was added or removed, and when. Teacher password resets do not use this list; see [Teacher accounts and assignments](teacher-assignments.md#manage-a-teacher-account).
+
+## Sign-in help requests
+
+!!! warning "Not in use yet"
+    This office page exists, but parents have no way to send a request yet, so the list stays empty. Guardians who cannot sign in should contact the school office.
 
 ## Security events and history
 

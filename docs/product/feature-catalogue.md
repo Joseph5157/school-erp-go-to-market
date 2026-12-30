@@ -1,6 +1,6 @@
 # Everclass ERP Feature Catalogue
 
-Status: **Draft**. Imported from catalogue v1.0 (baseline `b800676`) and reconciled on 9 November 2026 with the current default branch, PWA Gate 1, accepted correction/archive decisions and the November security closeout. Rehearse every client-facing workflow against the deployed demo build before publication.
+Status: **Draft**. Imported from catalogue v1.0 (baseline `b800676`) and reconciled on 9 November 2026 with the current default branch, PWA Gate 1, accepted correction/archive decisions and the November security closeout. Reviewed again on 30 December 2026 against `school-erp` main `b4ef388`: new items are added at the end of each area, so existing item numbers are unchanged. Rehearse every client-facing workflow against the deployed demo build before publication.
 
 For school management office staff and the academic evaluation team.
 
@@ -39,6 +39,18 @@ M01 06 Academic year context and navigation between supported year pages.
 M01 07 Navigation and actions displayed according to account permissions.
 
 M01 08 Direct links from the overview to relevant operational work.
+
+M01 09 Overview in four tabs: Today, Attendance, Academics and Parents.
+
+M01 10 Today tab with work needing attention, registers not taken yet, late registers, overdue marks, assessments and birthdays this week.
+
+M01 11 Attendance tab with monthly trend, four week heatmap, day of the week and class comparison, frequent absentees and absences in a row.
+
+M01 12 Academics tab with results still to finish, pass rate and grades by class, subject averages, students who may need help and most improved students.
+
+M01 13 Parents tab with a new notice form, portal sign in figures and sections missing a parent on the portal.
+
+M01 14 School set time by which registers are due each day.
 
 ## M02 Academic structure and calendar
 
@@ -116,6 +128,10 @@ M04 07 Per teacher assignment load and preview of assignment copying.
 
 M04 08 Teacher home with assigned students attendance results and daily periods.
 
+M04 09 Teacher home tiles for attendance status and marks remaining, with own class students absent three or more school days in a row.
+
+M04 10 Subjects I teach page listing current subject and class assignments.
+
 # Product areas 5 and 6
 
 ## M05 Attendance management
@@ -142,6 +158,14 @@ M05 08 Attendance percentages based on submitted eligible records.
 
 M05 09 Calendar and enrollment rules that keep non eligible dates neutral.
 
+M05 10 Each attendance mark saved as a draft while the teacher works, with failed saves shown for retry.
+
+M05 11 Mark all unanswered students Present in one action, then review totals before submission.
+
+M05 12 Absent in a row report for 3, 5 or 10 school days, skipping weekends and holidays.
+
+M05 13 Missing attendance report showing who should act, with a direct link to take the register where permitted.
+
 ## M06 Assessments and report cards
 
 Control marks entry approval and release to families.
@@ -165,6 +189,10 @@ M06 07 Class teacher term remarks and term report cards.
 M06 08 Publication preview and explicit release of frozen report card snapshots.
 
 M06 09 Withdrawal and stale publication handling after relevant corrections.
+
+M06 10 Each mark saved as a draft while the teacher works.
+
+M06 11 Warning when a mark or term remark was changed elsewhere, so one person's entry is not silently overwritten.
 
 # Product areas 7 and 8
 
@@ -190,6 +218,10 @@ M07 07 Date based inspection of the section timetable.
 
 M07 08 Teachers own periods on Today when the school calendar permits.
 
+M07 09 Teacher timetable page with day and week views.
+
+M07 10 Read only view of any class timetable for teachers, with class search.
+
 ## M08 Guardian portal and family access
 
 Give families access to information for their own children.
@@ -213,6 +245,10 @@ M08 07 Download of the childs current eligible published report card PDF.
 M08 08 School notices relevant to the childs current audience.
 
 M08 09 Guardian access review following placement or student status changes.
+
+M08 10 List of guardians who have never signed in or still use a temporary password, with class and section filters.
+
+M08 11 Office password reset with a recorded identity check, limited to named staff.
 
 # Product areas 9 and 10
 
@@ -264,6 +300,8 @@ M10 07 Document issue and download security events.
 
 M10 08 Bundled Latin and Telugu fonts in the PDF rendering engine.
 
+M10 09 Document name, serial number and page number printed on every PDF page.
+
 # Product areas 11 and 12
 
 ## M11 Excel import and onboarding
@@ -287,6 +325,8 @@ M11 06 Row and column problem messages with CSV download.
 M11 07 Atomic commit with current data revalidation.
 
 M11 08 Batch history discard and expiry of stored parsed rows.
+
+M11 09 Up to 300 students in each file; a larger school uses several files.
 
 ## M12 Access control and audit
 
@@ -316,13 +356,21 @@ M12 10 Separate view permissions for guardian, attendance, marks and staged-impo
 
 M12 11 Installable online PWA shell on supported devices; no offline page, background sync or push.
 
+M12 12 Password reset staff list, changed only by a superuser, with changes recorded.
+
+M12 13 Optional expiry of temporary passwords, switched on for each installation.
+
+M12 14 Warning before automatic sign out, with a choice to stay signed in until the eight hour limit.
+
 # Current boundaries and future requests
 
 The following requests need a separate decision, estimate or implementation. An optional request does not imply that the feature is available today or included in a standard proposal.
 
 | **Requested area**                             | **Current position**             | **What must be agreed**                                                              |
 |------------------------------------------------|----------------------------------|--------------------------------------------------------------------------------------|
-| Fees and online payments                       | Deferred                         | Financial scope payment correction and receipt rules require agreement               |
+| Fees and online payments                       | In development, not available    | Fee heads and fee structures exist but are switched off; dues, payments, receipts and online collection are not built. Do not demonstrate or propose as included |
+| Sign in help request from parents              | Not available                    | An office list exists, but parents cannot send requests; opening it needs separate approval |
+| Self service password reset                    | Not available                    | The school office resets passwords |
 | Student portal, native mobile app and offline workflow | Future scope              | The current PWA is installable but online-only; separate access and product decisions are required |
 | Academic year bulk rollover                    | Planning only                    | Promotion repeat graduate leave and hold workflow awaits its implementation gates    |
 | Transfer Certificate                           | Pending school format            | Mandatory fields and approved certificate layout must be agreed                      |
@@ -374,6 +422,16 @@ Catalogue source version 1.0. Reviewed 29 October 2026 at baseline `b800676`. Im
 - [Ending Student-Guardian relationships](https://github.com/Joseph5157/school-erp/blob/main/docs/adr/0024-ending-guardian-relationships.md)
 - [Archiving Classes/Grades and Sections](https://github.com/Joseph5157/school-erp/blob/main/docs/adr/0025-archiving-classes-and-sections.md)
 - [Security audit closeout](https://github.com/Joseph5157/school-erp/blob/main/docs/SECURITY_AUDIT.md)
+
+### Current-build addendum reviewed 30 December 2026
+
+Checked in `school-erp` source at main `b4ef388`. Not yet rehearsed on a deployed build.
+
+- [Fees rules and present limits](https://github.com/Joseph5157/school-erp/blob/b4ef388/docs/adr/0030-fees-financial-rules.md)
+- [Overview tabs](https://github.com/Joseph5157/school-erp/blob/b4ef388/core/templates/core/admin_overview.html)
+- [Teacher timetable](https://github.com/Joseph5157/school-erp/blob/b4ef388/core/templates/core/my_timetable.html)
+- [Import limits](https://github.com/Joseph5157/school-erp/blob/b4ef388/core/imports.py)
+- [Temporary password expiry](https://github.com/Joseph5157/school-erp/blob/b4ef388/accounts/security.py)
 
 ## Updates for a school proposal
 

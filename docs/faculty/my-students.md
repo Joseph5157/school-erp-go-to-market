@@ -12,8 +12,8 @@ description: See the students in the Sections you teach, today's attendance, a s
 ## Find a student
 
 1. Select the **My students** tab (**Students** on a phone).
-2. Students are grouped by Section. Your own class is marked **Class teacher**.
-3. Each Section shows today's attendance: each student's Present or Absent status, or *Today's attendance not submitted yet.*
+2. Choose the **Class**. To find one student, also type a name in **Search students**. Select **Show**.
+3. For your own class, marked **Class teacher**, you also see each student's Present or Absent status today, or *Today's attendance not submitted yet.*
 4. Select a student's name to open their page.
 
 ## A student's page

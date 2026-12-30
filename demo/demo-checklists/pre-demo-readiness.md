@@ -26,6 +26,7 @@ The **26 October 2026 demo-school setup** was reported to contain **110 students
 - [ ] Staging is reachable over HTTPS and the deployed build is identified; do not confuse staging with production.
 - [ ] Confirm school profile and logo, selected academic year, **Term 1** and business date shown in the application.
 - [ ] Confirm current student and teacher counts; note differences from the 110 / 10 historical snapshot without forcing the counts back.
+- [ ] Check the administrator sidebar. If a **Fees** group is showing, the unfinished fees module is switched on. Have it switched off before a client meeting.
 - [ ] Check at least one active class / section and effective class-teacher and subject-teacher assignments for the selected year.
 - [ ] Confirm an existing **fictional** applicant-to-student story and an authorised guardian relationship. The 30-minute script's "Aarav Demo / Grade 6 A" is an **example**; use it only if those exact records exist. Otherwise update private presenter cues to match available fictional data.
 - [ ] Confirm one suitable weekly timetable and one eligible announcement for the selected role / section.

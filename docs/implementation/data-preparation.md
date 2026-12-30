@@ -41,20 +41,26 @@ One row per Class and Section pair to create if it does not exist yet: **Class**
 ## How guardians are matched
 
 - Guardians with the **same phone and name** are shared between siblings and matched to existing guardians.
-- A guardian with **only an email** is always added as a new record.
+- A guardian with an email but **no phone** is shared only within the same file, when the email and name match. They are never matched to an existing guardian.
+- A guardian with **neither phone nor email** is added separately for each student, even in the same file.
 
-So, for siblings, make sure the guardian's name and phone are written identically on each row.
+So, for siblings, write the guardian's name and phone identically on each row. If a guardian has no phone number, keep the siblings in the same file and write the same name and email on each row.
 
 ## Limits
 
 | Limit | Value |
 |---|---|
 | File size | 2 MB |
-| Student rows | 3,000 |
+| Student rows | 300 in each file |
 | Class rows | 500 |
+
+### Schools with more than 300 students
+
+Split the students into several files, for example one or two classes in each. Siblings can be in different files if their guardian has a phone number. A school of 1,000 students needs at least four files. Then upload, check and confirm the files **one at a time**, because each confirmed file changes the school records that the next one is checked against.
 
 ## Checklist before upload
 
+- [ ] No more than 300 students in the file.
 - [ ] No formulas; values only.
 - [ ] No example or test rows on the Students sheet.
 - [ ] No blank rows in the middle of the data.

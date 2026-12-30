@@ -40,6 +40,10 @@ Only the current published version of each report card is listed. Corrected, rep
 
 Only submitted attendance is counted.
 
+## Page details
+
+Every page of a newly issued PDF shows the document name, its serial number and *Page X of Y*, so a loose page can be matched to its document.
+
 ## Recently issued documents
 
 The **Recently issued** list on *Daily > Documents* shows the latest 50 documents with serial number, type, student and issue time. Opening a PDF again reprints the stored copy; it does not issue a new serial number.

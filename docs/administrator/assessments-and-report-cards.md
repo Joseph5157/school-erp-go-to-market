@@ -43,7 +43,7 @@ The assigned subject teacher can enter marks from the assessment date. Until res
 
 ## Track marks entry
 
-Open an assessment from *Assessments & Results > Assessments* (use **Filter** to narrow the list). The page shows the assessment details, the responsible teacher and each student's result. Teachers enter marks themselves; see [Entering assessment marks](../faculty/assessment-marks.md).
+Open an assessment from *Assessments & Results > Assessments* (use **Filter** to narrow the list). The page shows the assessment details, the responsible teacher and each student's result. The **Academics** tab on **Overview** also lists results still being marked, ready to finalise and not yet published. Teachers enter marks themselves; see [Entering assessment marks](../faculty/assessment-marks.md).
 
 ## Finalise results
 

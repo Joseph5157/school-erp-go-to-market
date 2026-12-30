@@ -21,7 +21,18 @@ After you sign in, the **Overview** page shows what needs attention today and, f
 | Daily | **Attendance**, **Attendance reports**, **Announcements**, **Message queue**, **Documents** |
 | Data tools | **Import** |
 | Assessments & Results | **Assessments**, **Subject/Section results**, **Grading scales**, **Stale publications** |
-| Access and security | **Access reviews**, **Sign-in lockouts** |
+| Access and security | **Access reviews**, **Sign-in lockouts**, **Sign-in help requests**, **Password reset staff** |
+
+### The four Overview tabs
+
+| Tab | Shows |
+|---|---|
+| **Today** | Work that needs attention, the school at a glance, today's attendance and classes **Not taken yet**, **Teacher compliance** (late registers and overdue marks), assessments and birthdays this week |
+| **Attendance** | Attendance this month, a four-week heatmap, day of the week, best and worst classes, **Absentees** and **Absent in a row** |
+| **Academics** | Results to finish, pass rate and grades by class, subject averages, **At-risk students** and **Top improvers** |
+| **Parents** | A **New announcement** form, **Parent engagement** and **Guardian access** |
+
+Attendance figures use submitted registers only, and marks figures use finalised results only. *At-risk students* is a prompt to look at a student's record, not a judgement; the card states the rule it uses.
 
 Each **Academic Year** card under *School setup > Academic Years* also links to that year's **Calendar**, **Teaching** pages (subjects offered, class teachers, teacher assignments) and **Assessment** pages (terms, assessments, grading scales).
 
