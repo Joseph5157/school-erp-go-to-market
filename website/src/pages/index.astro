@@ -1,37 +1,179 @@
 ---
-// GTM-WEBSITE-V2 homepage (B-led product-led layout, see PR #18).
-// Section order follows the approved blueprint: hero → school-day strip →
-// two image-led feature splits → publication → roles → capabilities →
-// implementation → FAQ → demo CTA. All wording, including illustration text,
-// lives in src/data/home.ts; this file only composes sections.
+// GTM-WEBSITE-10 homepage ("Home C" from the owner's design canvas).
+// Order: opening → three roles → two attendance panels → report card steps →
+// what it does not do → demo request. Wording lives in src/data/home.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroProduct from '../components/home/HeroProduct.astro';
-import SchoolDayStrip from '../components/home/SchoolDayStrip.astro';
-import FeatureShowcase from '../components/home/FeatureShowcase.astro';
-import PublicationFlow from '../components/home/PublicationFlow.astro';
-import RolePreview from '../components/home/RolePreview.astro';
-import CapabilityGrid from '../components/home/CapabilityGrid.astro';
-import ImplementationSteps from '../components/home/ImplementationSteps.astro';
-import FaqPreview from '../components/home/FaqPreview.astro';
-import DemoCta from '../components/home/DemoCta.astro';
 import { site } from '../data/site';
-import { features, homeMeta } from '../data/home';
-import '../styles/home-v2.css';
+import { home, homeMeta, shots } from '../data/home';
+
+const { opening, roles, registers, heatmap, publishing, limits, closing } = home;
 ---
 
-<BaseLayout
-  title={site.wordmark}
-  description={homeMeta.description}
->
-  <div class="home-v2">
-    <HeroProduct />
-    <SchoolDayStrip />
-    {features.map((feature) => <FeatureShowcase feature={feature} />)}
-    <PublicationFlow />
-    <RolePreview />
-    <CapabilityGrid />
-    <ImplementationSteps />
-    <FaqPreview />
-    <DemoCta />
+<BaseLayout title={site.wordmark} description={homeMeta.description}>
+  <div class="home">
+    <section class="opening">
+      <div class="wrap">
+        <div class="opening-copy">
+          <h1>{opening.heading}</h1>
+          <p>{opening.lead}</p>
+          <div class="actions">
+            <a class="btn btn-on-dark" href="/contact/">{opening.primaryLabel}</a>
+            <a class="btn btn-ghost-dark" href="/features/">{opening.secondaryLabel}</a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="screen">
+            <img src={shots.overview.src} width={shots.overview.width} height={shots.overview.height} alt={shots.overview.alt} fetchpriority="high" />
+          </div>
+          <div class="phone phone-front">
+            <img src={shots.guardian.src} width={shots.guardian.width} height={shots.guardian.height} alt={shots.guardian.alt} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roles">
+      <div class="wrap">
+        <h2>{roles.heading}</h2>
+        <ul class="role-list">
+          {roles.items.map((role) => (
+            <li>
+              <h3>{role.title}</h3>
+              <p>{role.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="more"><a href="/features/">{roles.linkLabel}</a></p>
+      </div>
+    </section>
+
+    <div class="panels">
+      <section class="panel panel-light">
+        <div class="panel-copy">
+          <h2>{registers.heading}</h2>
+          <p>{registers.text}</p>
+        </div>
+        <div class="panel-phone">
+          <div class="phone">
+            <img src={shots.register.src} width={shots.register.width} height={shots.register.height} alt={shots.register.alt} loading="lazy" />
+          </div>
+        </div>
+      </section>
+      <section class="panel panel-dark">
+        <div class="panel-copy">
+          <h2>{heatmap.heading}</h2>
+          <p>{heatmap.text}</p>
+        </div>
+        <div class="panel-chart">
+          <img src={heatmap.image.src} width={heatmap.image.width} height={heatmap.image.height} alt={heatmap.image.alt} loading="lazy" />
+        </div>
+      </section>
+      <p class="caption">{home.caption}</p>
+    </div>
+
+    <section class="publishing">
+      <div class="wrap">
+        <div class="publishing-head">
+          <h2>{publishing.heading}</h2>
+          <p>{publishing.text}</p>
+        </div>
+        <ol>
+          {publishing.steps.map((step, i) => (
+            <li class:list={{ live: i === publishing.steps.length - 1 }}>
+              <span aria-hidden="true">{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="limits">
+      <div class="wrap">
+        <div>
+          <h2>{limits.heading}</h2>
+          <p>{limits.text}</p>
+        </div>
+        <ul>{limits.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2>{closing.heading}</h2>
+        <a class="btn btn-on-dark" href="/contact/">{closing.label}</a>
+      </div>
+    </section>
   </div>
 </BaseLayout>
+
+<style>
+  .home { --pad: clamp(72px, 7.3vw, 104px); background: #fff; }
+  .home h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+  .home h3 { margin: 0; }
+  :where(.home) p { margin: 0; }
+  :where(.home) :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+  .home .btn { font-size: 1.05rem; min-height: 54px; padding: 12px 26px; }
+
+  .phone { overflow: hidden; background: #f5f6f3; border: 9px solid var(--ink); border-bottom: 0; border-radius: 36px 36px 0 0; }
+  .phone img, .screen img, .panel-chart img { display: block; width: 100%; height: auto; }
+
+  .opening { background: var(--ink); color: #fff; padding: clamp(56px, 6vw, 88px) 0 0; overflow: hidden; }
+  .opening-copy { max-width: 860px; margin: 0 auto; text-align: center; }
+  .opening h1 { margin: 0; font-size: clamp(2.5rem, 5.6vw, 4.75rem); line-height: 1.05; letter-spacing: -0.028em; text-wrap: balance; }
+  .opening-copy > p { max-width: 600px; margin: 24px auto 0; font-size: 1.25rem; line-height: 1.55; color: #c3ccd4; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+  .stage { position: relative; height: clamp(330px, 46vw, 620px); margin-top: clamp(48px, 5vw, 72px); }
+  .screen { position: absolute; inset: 0 5% 0 0; overflow: hidden; background: #f5f6f3; border: clamp(5px, 0.8vw, 11px) solid #34414d; border-bottom: 0; border-radius: clamp(14px, 1.8vw, 24px) clamp(14px, 1.8vw, 24px) 0 0; }
+  .screen img { min-width: 640px; }
+  .phone-front { position: absolute; right: 0; top: 20%; bottom: 0; width: clamp(138px, 23%, 276px); border: clamp(5px, 0.7vw, 9px) solid #0d131a; border-bottom: 0; border-radius: clamp(20px, 2.6vw, 38px) clamp(20px, 2.6vw, 38px) 0 0; box-shadow: 0 0 60px rgb(8 14 20 / 0.5); }
+
+  .roles { padding: var(--pad) 0; }
+  .roles h2 { max-width: 720px; }
+  .home .role-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 44px 32px; margin-top: clamp(40px, 4.5vw, 64px); }
+  .role-list li { border-top: 1px solid var(--ink); padding-top: 22px; }
+  .role-list h3 { font-size: 1.5rem; }
+  .role-list p { margin-top: 12px; font-size: 1.06rem; line-height: 1.65; color: var(--ink-soft); }
+  .home .more { margin-top: 40px; }
+  .more a { display: inline-block; padding: 10px 0; font-size: 1.06rem; font-weight: 700; }
+
+  .panels { display: flex; flex-direction: column; gap: 24px; max-width: 1360px; margin: 0 auto; padding: 0 var(--gutter) var(--pad); }
+  .panel { display: flex; flex-wrap: wrap; gap: 0 48px; padding: 0 clamp(24px, 5.8vw, 80px); border-radius: 20px; overflow: hidden; }
+  .panel-light { background: var(--brand-wash); }
+  .panel-dark { background: var(--ink); color: #fff; }
+  .panel-copy { flex: 1 1 300px; align-self: center; padding: clamp(44px, 6vw, 88px) 0 clamp(32px, 6vw, 88px); }
+  .panel h2 { max-width: 520px; font-size: clamp(1.9rem, 3.3vw, 2.75rem); line-height: 1.14; }
+  .panel-copy p { max-width: 480px; margin-top: 20px; font-size: 1.125rem; line-height: 1.65; color: #35414d; }
+  .panel-dark .panel-copy p { color: #c3ccd4; }
+  .panel-phone { flex: 1 1 260px; display: flex; justify-content: center; align-items: flex-end; padding-top: clamp(0px, 4vw, 56px); }
+  .panel-phone .phone { width: 100%; max-width: 320px; height: clamp(440px, 40vw, 560px); }
+  .panel-chart { flex: 1.5 1 280px; align-self: center; margin: clamp(0px, 5vw, 72px) 0 clamp(44px, 5vw, 72px); padding: clamp(10px, 1.6vw, 22px); background: #fff; border-radius: 14px; }
+  .home .caption { margin: -4px 0 0; text-align: center; font-size: 0.875rem; color: var(--ink-soft); }
+
+  .publishing { background: #f5f6f3; padding: var(--pad) 0; }
+  .publishing-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 64px; }
+  .publishing-head h2 { flex: 1 1 300px; max-width: 600px; }
+  .publishing-head p { flex: 1 1 280px; max-width: 460px; font-size: 1.06rem; line-height: 1.65; color: var(--ink-soft); }
+  .publishing ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: clamp(36px, 4vw, 56px); }
+  .publishing li { padding: 26px 24px 28px; background: #fff; border: 1px solid var(--rule); border-radius: 14px; }
+  .publishing li span { font-size: 1.375rem; font-weight: 700; color: var(--ink-soft); }
+  .publishing li h3 { margin-top: 24px; font-size: 1.25rem; }
+  .publishing li p { margin-top: 8px; line-height: 1.55; color: var(--ink-soft); }
+  .publishing li.live { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .publishing li.live :is(span, p) { color: #fff; }
+
+  .limits { padding: var(--pad) 0; }
+  .limits .wrap { display: flex; flex-wrap: wrap; gap: 36px 80px; }
+  .limits .wrap > div { flex: 1 1 280px; }
+  .limits h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+  .limits p { max-width: 400px; margin-top: 16px; font-size: 1.06rem; color: var(--ink-soft); }
+  .limits ul { flex: 1.4 1 280px; font-size: 1.125rem; line-height: 1.5; }
+  .limits li { padding: 18px 0; border-top: 1px solid #c9d0ca; }
+  .limits li:last-child { border-bottom: 1px solid #c9d0ca; }
+
+  .closing { background: var(--brand-strong); color: #fff; padding: clamp(72px, 7vw, 96px) 0; }
+  .closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 64px; }
+  .closing h2 { flex: 1 1 300px; max-width: 640px; font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.1; }
+  .opening :focus-visible, .closing :focus-visible { outline-color: #fff; }
+</style>

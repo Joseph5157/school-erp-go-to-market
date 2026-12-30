@@ -1,21 +1,22 @@
 ---
+import '../styles/pages.css';
 interface Props {
-  eyebrow: string;
   title: string;
   lead: string;
 }
-
-const { eyebrow, title, lead } = Astro.props;
+const { title, lead } = Astro.props;
 ---
 
-<section class="page-intro">
-  <div class:list={['wrap', 'page-intro-grid', { 'has-media': Astro.slots.has('media') }]}>
-    <div class="page-intro-copy">
-      <span class="eyebrow">{eyebrow}</span>
-      <h1>{title}</h1>
-      <p class="lead">{lead}</p>
-      <slot />
-    </div>
-    {Astro.slots.has('media') && <div class="page-intro-media"><slot name="media" /></div>}
+<section class="intro">
+  <div class="wrap">
+    <h1>{title}</h1>
+    <p>{lead}</p>
   </div>
 </section>
+
+<style>
+  .intro { background: var(--ink); color: #fff; padding: clamp(56px, 6vw, 80px) 0 clamp(56px, 6vw, 84px); }
+  .intro .wrap { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 80px; }
+  h1 { flex: 1 1 320px; max-width: 680px; margin: 0; font-size: clamp(2.35rem, 4.6vw, 3.875rem); line-height: 1.07; letter-spacing: -0.025em; text-wrap: balance; }
+  p { flex: 1 1 280px; max-width: 420px; margin: 0; font-size: 1.125rem; line-height: 1.6; color: #c3ccd4; }
+</style>
