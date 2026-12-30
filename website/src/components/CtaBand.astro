@@ -1,24 +1,22 @@
 ---
-import { demoHref, requirementsHref } from '../data/site';
-
+import { demoHref } from '../data/site';
 interface Props {
   heading?: string;
-  text?: string;
 }
-
-const {
-  heading = 'See how it fits your school',
-  text = 'Start with a short demonstration, or tell us which two or three workflows matter most. We confirm what the current product covers before any proposal.',
-} = Astro.props;
+const { heading = 'See it with your own school in mind' } = Astro.props;
 ---
 
-<section class="cta-band" aria-labelledby="cta-heading">
+<section class="closing" aria-labelledby="cta-heading">
   <div class="wrap">
     <h2 id="cta-heading">{heading}</h2>
-    <p>{text}</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href={demoHref}>Request a demo</a>
-      <a class="btn btn-secondary" href={requirementsHref}>Discuss your requirements</a>
-    </div>
+    <a class="btn btn-on-dark" href={demoHref}>Request a demo</a>
   </div>
 </section>
+
+<style>
+  .closing { background: var(--brand-strong); color: #fff; padding: clamp(72px, 7vw, 96px) 0; }
+  .closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 64px; }
+  h2 { flex: 1 1 300px; max-width: 640px; margin: 0; font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  .btn { font-size: 1.05rem; min-height: 54px; padding: 12px 26px; }
+  .btn:focus-visible { outline-color: #fff; }
+</style>

@@ -1,0 +1,40 @@
+/* GTM-WEBSITE-11: shared look for the inner pages, matching the Home C homepage.
+   Large headings, thin lines instead of boxes, one green accent. */
+.pg { --pad: clamp(72px, 7vw, 100px); padding: var(--pad) 0; background: #fff; }
+.pg-tint { background: #f5f6f3; }
+.pg h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.pg h3 { margin: 0; }
+.pg :where(p) { margin: 0; }
+.pg :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.pg-lead { max-width: 640px; margin-top: 18px; font-size: 1.06rem; line-height: 1.65; color: var(--ink-soft); }
+.pg-note { font-size: .94rem; line-height: 1.6; color: var(--ink-soft); }
+
+/* Plain columns with a line above each */
+.lined { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 44px 32px; margin-top: clamp(36px, 4vw, 56px) !important; }
+.lined > * { border-top: 1px solid var(--ink); padding-top: 22px; }
+.lined h3 { font-size: 1.4rem; }
+.lined p { margin-top: 10px; line-height: 1.65; color: var(--ink-soft); }
+
+/* Bulleted points */
+.points { margin-top: 16px !important; }
+.points li { position: relative; padding: 7px 0 7px 22px; line-height: 1.55; color: #35414d; }
+.points li::before { content: ''; position: absolute; left: 2px; top: 1.05em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+
+/* Numbered steps, used only for real sequences */
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: clamp(36px, 4vw, 56px) !important; }
+.steps-grid li { padding: 26px 24px 28px; background: #fff; border: 1px solid var(--rule); border-radius: 14px; }
+.steps-grid span { font-size: 1.375rem; font-weight: 700; color: var(--ink-soft); }
+.steps-grid h3 { margin-top: 20px; font-size: 1.2rem; }
+.steps-grid p { margin-top: 8px; line-height: 1.55; color: var(--ink-soft); }
+.steps-grid li.live { background: var(--brand); border-color: var(--brand); color: #fff; }
+.steps-grid li.live :is(span, p) { color: #fff; }
+
+/* Divided list */
+.rows { border-bottom: 1px solid #c9d0ca; }
+.rows > li { padding: 18px 0; border-top: 1px solid #c9d0ca; line-height: 1.5; }
+
+.two { display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: flex-start; }
+.two > * { flex: 1 1 300px; min-width: 0; }
+.pg-photo { margin: 0; }
+.pg-photo img { display: block; width: 100%; height: auto; border-radius: 16px; object-fit: cover; }
+.pg-photo figcaption { margin-top: 10px; font-size: .875rem; color: var(--ink-soft); }

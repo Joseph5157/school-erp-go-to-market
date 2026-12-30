@@ -1,127 +1,73 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
-import Icon from '../components/home/Icon.astro';
-import Photo from '../components/home/Photo.astro';
-import type { Photo as PhotoType } from '../data/home';
+import '../styles/pages.css';
 
-// Draft enquiry journey. This page deliberately has no form and collects no
-// personal details. Contact channels stay as pending placeholders until the
-// owner approves them; do not invent addresses, numbers or domains.
-
-const contactPhoto: PhotoType = {
-  src: '/images/product/implementation-meeting.webp',
-  width: 1200,
-  height: 675,
-  alt: 'Illustration of a school principal at his desk going over printed spreadsheets with two members of the implementation team.',
-  caption: 'Illustrative image. The people shown are not real staff, guardians or students.',
-};
+// This page deliberately has no form and collects no personal details. Contact
+// channels stay pending until the owner approves them; do not invent addresses,
+// numbers or domains.
+const channels = ['Phone', 'WhatsApp', 'Email'];
 ---
 
 <BaseLayout
   title="Contact"
   description="Request a demonstration or discuss your school’s requirements. Contact details are pending approval in this draft."
 >
-  <PageIntro
-    eyebrow="Contact"
-    title="Request a demo or discuss your requirements"
-    lead="Choose the conversation that suits where your school is today. Both start with your priorities, not a sales script."
-  >
-    <nav aria-label="Enquiry options">
-      <ul class="jump-links">
-        <li><a href="#request-a-demo">Request a demo</a></li>
-        <li><a href="#discuss-your-requirements">Discuss your requirements</a></li>
-        <li><a href="#contact-details">Contact details</a></li>
-      </ul>
-    </nav>
-    <Photo slot="media" photo={contactPhoto} />
-  </PageIntro>
+  <div class="contact">
+    <section class="talk" aria-labelledby="talk-heading">
+      <h1 id="talk-heading">Talk to us about your school</h1>
+      <p class="lead-in">Tell us the two or three things you would most like to improve. We start there.</p>
+      <h2>What happens next</h2>
+      <ol>
+        <li id="request-a-demo"><h3>A short demo</h3><p>The office, teacher and guardian views, using a demonstration school with fictional data. Bring management only, or office staff and teachers too.</p></li>
+        <li id="discuss-your-requirements"><h3>Your requirements</h3><p>How your school works today, what the product already covers, and what would need extra work.</p></li>
+        <li><h3>A written quotation</h3><p>The agreed scope, with setup, yearly support and hosting shown separately.</p></li>
+      </ol>
+    </section>
+    <section class="reach" id="contact-details" aria-labelledby="reach-heading">
+      <h2 id="reach-heading">Reach us directly</h2>
+      <dl>
+        {channels.map((name) => <div><dt>{name}</dt><dd>Pending approval</dd></div>)}
+      </dl>
+      <p>We serve private schools in Telangana and Andhra Pradesh.</p>
+      <p>Please do not send student or guardian records. Sample formats can be fictional or redacted.</p>
+    </section>
+  </div>
 
-  <section class="section" aria-label="Enquiry options">
-    <div class="wrap grid grid-2 journeys">
-      <article class="card journey" id="request-a-demo" aria-labelledby="demo-heading">
-        <div class="journey-head">
-          <span class="icon-card-symbol"><Icon name="assessment" size={28} /></span>
-          <div><span class="card-label">Option 1</span><h2 id="demo-heading">Request a demo</h2></div>
-        </div>
-        <p>
-          A guided walkthrough of the administrator, teacher and guardian views using a demonstration school with fictional data. A short
-          executive version or a longer, detailed session can be arranged, subject to scheduling and demo readiness.
-        </p>
-        <ol class="steps">
-          <li><h3>Get in touch</h3><p>Use the contact details below once they are published.</p></li>
-          <li><h3>Agree a time and audience</h3><p>Management only, or with office staff and teachers.</p></li>
-          <li><h3>See the product</h3><p>Admissions, attendance, assessments, publication and the guardian portal.</p></li>
-          <li><h3>Decide next steps</h3><p>If it looks like a fit, move to a requirements discussion.</p></li>
-        </ol>
-        <p class="small muted">Helpful to share: which workflows you most want to see.</p>
-      </article>
-
-      <article class="card journey" id="discuss-your-requirements" aria-labelledby="req-heading">
-        <div class="journey-head">
-          <span class="icon-card-symbol"><Icon name="setup" size={28} /></span>
-          <div><span class="card-label">Option 2</span><h2 id="req-heading">Discuss your requirements</h2></div>
-        </div>
-        <p>
-          A structured conversation about how your school works today, so we can confirm what the current product
-          covers and what would need separate scope before any quotation.
-        </p>
-        <ol class="steps">
-          <li><h3>Your priorities</h3><p>The two or three workflows you would improve first.</p></li>
-          <li><h3>Formats and policies</h3><p>Attendance rules, assessment and grading, documents and calendar.</p></li>
-          <li><h3>Data and devices</h3><p>Current records, volumes, and how staff and guardians will connect.</p></li>
-          <li><h3>Written next steps</h3><p>Agreed scope, then a quotation and implementation proposal.</p></li>
-        </ol>
-        <p class="small muted">
-          Please do not send student or guardian records at this stage. Sample formats can be fictional or redacted.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section section-white" id="contact-details" aria-labelledby="contact-heading">
-    <div class="wrap contact-details-layout">
-      <div>
-        <span class="eyebrow">Contact details</span>
-        <h2 id="contact-heading">Contact channels are pending approval</h2>
-        <p class="muted">
-          This is a draft website. The enquiry email, phone or WhatsApp number and office address will be added after
-          the owner approves them. This page has no form and does not collect or send any information.
-        </p>
-      </div>
-      <ul class="contact-status-line" aria-label="Contact channels">
-        <li><span>Enquiry email</span><span class="tag tag-pending">Pending approval</span></li>
-        <li><span>Phone or WhatsApp</span><span class="tag tag-pending">Pending approval</span></li>
-        <li><span>Office address</span><span class="tag tag-pending">Pending approval</span></li>
-        <li><span>Areas served</span><strong>Telangana and Andhra Pradesh</strong></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="prepare-heading">
+  <section class="pg" aria-labelledby="prepare-heading">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Before we talk</span>
-        <h2 id="prepare-heading">Questions worth thinking about</h2>
+      <h2 id="prepare-heading">Worth thinking about before we talk</h2>
+      <div class="lined">
+        <div><h3>What matters most?</h3><p>Which two or three workflows would you improve first?</p></div>
+        <div><h3>What must it follow?</h3><p>Which formats, policies and approval steps must the system respect?</p></div>
+        <div><h3>Who decides?</h3><p>Who will coordinate requirements and approve the scope?</p></div>
       </div>
-      <div class="grid grid-3">
-        <article class="card question-card">
-          <span class="icon-card-symbol"><Icon name="notice" size={25} /></span>
-          <h3>What matters most?</h3>
-          <p>Which two or three workflows would you improve first?</p>
-        </article>
-        <article class="card question-card">
-          <span class="icon-card-symbol"><Icon name="report" size={25} /></span>
-          <h3>What must it follow?</h3>
-          <p>Which formats, policies and approval steps must the system respect?</p>
-        </article>
-        <article class="card question-card">
-          <span class="icon-card-symbol"><Icon name="teacher" size={25} /></span>
-          <h3>Who decides?</h3>
-          <p>Who will coordinate requirements and approve the scope?</p>
-        </article>
-      </div>
-      <p class="mt-lg"><a href="/implementation/">See how implementation works</a></p>
+      <p class="more"><a href="/implementation/">See how implementation works</a></p>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .contact { display: grid; background: #f5f6f3; }
+  .talk, .reach { padding: clamp(56px, 6vw, 96px) var(--gutter); }
+  .contact h1 { margin: 0; font-size: clamp(2.35rem, 4.6vw, 3.875rem); line-height: 1.07; letter-spacing: -0.025em; text-wrap: balance; }
+  .lead-in { max-width: 500px; margin: 22px 0 0; font-size: 1.19rem; line-height: 1.6; color: var(--ink-soft); }
+  .talk h2 { margin: clamp(40px, 4vw, 56px) 0 0; font-size: 1.4rem; }
+  .talk ol { list-style: none; max-width: 540px; margin: 18px 0 0; padding: 0; border-bottom: 1px solid #c9d0ca; }
+  .talk li { padding: 18px 0; border-top: 1px solid #c9d0ca; scroll-margin-top: 90px; }
+  .talk h3 { margin: 0; font-size: 1.1rem; }
+  .talk li p { margin: 4px 0 0; line-height: 1.6; color: var(--ink-soft); }
+  .reach { background: var(--brand-strong); color: #fff; scroll-margin-top: 80px; }
+  .reach h2 { margin: 0; font-size: 1.9rem; }
+  .reach dl { margin: 28px 0; border-bottom: 1px solid #5c8e7c; }
+  .reach dl div { padding: 22px 0; border-top: 1px solid #5c8e7c; }
+  .reach dt { color: #d5e6de; }
+  .reach dd { margin: 6px 0 0; font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 700; line-height: 1.2; }
+  .reach p { max-width: 440px; margin: 0 0 12px; line-height: 1.6; color: #d5e6de; }
+  .more { margin-top: 36px; }
+  .more a { display: inline-block; padding: 10px 0; font-weight: 700; }
+  @media (min-width: 900px) {
+    .contact { grid-template-columns: 1.15fr 1fr; }
+    .talk { padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); padding-right: 72px; }
+    .reach { padding-left: clamp(40px, 5vw, 80px); padding-right: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+  }
+</style>

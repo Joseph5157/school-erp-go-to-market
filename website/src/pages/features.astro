@@ -1,56 +1,54 @@
 ---
+// GTM-WEBSITE-11. Four areas. Wide screens: a list stays in view and follows the
+// reader's scroll position. Phones: tap-to-open sections, one at a time. Without JavaScript the sections
+// still open and close on their own (<details name>).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import CtaBand from '../components/CtaBand.astro';
-import IconCard from '../components/IconCard.astro';
-import StatusList from '../components/StatusList.astro';
-import StepFlow from '../components/StepFlow.astro';
-import ProductShot from '../components/home/ProductShot.astro';
-import Photo from '../components/home/Photo.astro';
 import { areaGroups, boundaries } from '../data/site';
-import { shots, admissionPhoto } from '../data/home';
-import type { IconName, Photo as PhotoType, Shot } from '../data/home';
 
-// Groups without a fitting product screenshot use a captioned illustrative
-// photo instead: the overview screenshot is already the page's hero, and the
-// old cropped phone overview did not show data import or access at all.
-const groupShots: Record<string, Shot> = {
-  'daily-work': shots.register,
-  family: shots.guardian,
+type Extra = {
+  heading: string;
+  image: { src: string; width: number; height: number; alt: string; wide?: boolean };
+  steps?: { heading: string; items: { title: string; text: string }[] };
 };
 
-const onboardingPhoto: PhotoType = {
-  src: '/images/product/implementation-meeting.webp',
-  width: 1200,
-  height: 675,
-  alt: 'Illustration of a school principal going over printed spreadsheets with two members of the implementation team, as part of importing the school’s records.',
-  caption: 'Illustrative image. The people shown are not real staff, guardians or students.',
+const extras: Record<string, Extra> = {
+  administration: {
+    heading: 'See what needs attention first',
+    image: { src: '/images/product/overview-today.webp', width: 1600, height: 1000, wide: true, alt: 'Today tab of the Everclass ERP overview for a demo school: two applicants awaiting a decision, totals for students, teachers and classes, and today’s attendance.' },
+  },
+  'daily-work': {
+    heading: 'From the morning register to the report card',
+    image: { src: '/images/product/attendance-reports.webp', width: 724, height: 618, alt: 'Two attendance reports in the app. Missing attendance lists sections with no submitted register. Absent in a row lists students absent 3 or more school days in a row.' },
+    steps: {
+      heading: 'How a report card reaches families',
+      items: [
+        { title: 'Teacher enters marks', text: 'Marks, Marked Absent results and term remarks.' },
+        { title: 'Office reviews', text: 'Finalises the assessments, then previews the report card.' },
+        { title: 'Office publishes', text: 'Guardians can open it and download the PDF.' },
+        { title: 'If a mark is corrected', text: 'Guardians stop seeing the old one until the office releases it again.' },
+      ],
+    },
+  },
+  family: {
+    heading: 'Families see what the school has released',
+    image: { src: '/images/product/guardian-attendance.webp', width: 724, height: 1165, alt: 'Attendance for one demo child in the guardian portal: 97.4%, 148 days present and 4 absent, with a calendar for December 2026.' },
+    steps: {
+      heading: 'How a WhatsApp message is sent',
+      items: [
+        { title: 'Guardian agrees', text: 'Only guardians who have given consent are included.' },
+        { title: 'The message is prepared', text: 'It waits in a list with approved, short text.' },
+        { title: 'Staff send it', text: 'WhatsApp opens with the number and message filled in.' },
+        { title: 'Staff record it', text: 'Marked as sent, or dismissed with a reason.' },
+      ],
+    },
+  },
+  'data-access': {
+    heading: 'Start from the spreadsheets you have',
+    image: { src: '/images/product/excel-import.webp', width: 792, height: 734, alt: 'The new import screen: choose the academic year, the enrolment start date and an Excel file made from the import template.' },
+  },
 };
-
-const groupPhotos: Record<string, PhotoType> = {
-  administration: admissionPhoto,
-  'data-access': onboardingPhoto,
-};
-
-const icons: Record<string, IconName> = {
-  M01: 'setup', M02: 'attendance', M03: 'admissions', M04: 'teacher',
-  M05: 'attendance', M06: 'assessment', M07: 'teacher', M08: 'guardian',
-  M09: 'notice', M10: 'report', M11: 'admissions', M12: 'setup',
-};
-
-const publicationSteps = [
-  { title: 'Teacher entry', text: 'Marks, Marked Absent results and term remarks.' },
-  { title: 'Office review', text: 'Finalise assessments, then preview the publication.' },
-  { title: 'Published snapshot', text: 'Guardian view and the eligible report-card PDF.' },
-  { title: 'Relevant correction', text: 'The old publication becomes stale until reviewed again.' },
-];
-
-const whatsappSteps = [
-  { title: 'Consent and access', text: 'Only eligible guardians who have opted in.' },
-  { title: 'Prepare message', text: 'The queue holds approved, minimal text.' },
-  { title: 'Staff open WhatsApp', text: 'Number and message are prefilled.' },
-  { title: 'Staff record the outcome', text: 'Mark it sent, or dismiss it with a reason.' },
-];
 ---
 
 <BaseLayout
@@ -58,89 +56,167 @@ const whatsappSteps = [
   description="Twelve connected areas covering school setup, admissions, attendance, assessments, report cards, timetables, the guardian portal, notices, documents, Excel import and access control."
 >
   <PageIntro
-    eyebrow="Features"
     title="Twelve connected areas, one school system"
-    lead="The twelve areas below are in the current product. Access to each depends on a person’s permissions and current assignments. Requests that are not included are listed at the end of the page."
-  >
-    <nav aria-label="Feature groups">
-      <ul class="jump-links">
-        {areaGroups.map((group) => <li><a href={`#${group.slug}`}>{group.title}</a></li>)}
-        <li><a href="#not-included">Not included</a></li>
-      </ul>
-    </nav>
-    <ProductShot slot="media" shot={shots.overview} eager />
-  </PageIntro>
+    lead="Scroll through the four parts of school life, or pick one. What each person can open depends on their permissions and assignments."
+  />
 
-  <div aria-label="Product areas">
-    {areaGroups.map((group, index) => (
-      <section class:list={['section', 'feature-group', { 'section-white': index % 2 === 1 }]} id={group.slug} aria-labelledby={`${group.slug}-heading`}>
-        <div class="wrap">
-          <div class:list={['feature-group-lead', { 'is-reverse': index % 2 === 1 }]}>
-            <div class="feature-group-copy">
-              <span class="eyebrow">Product area {String(index + 1).padStart(2, '0')}</span>
-              <h2 id={`${group.slug}-heading`}>{group.title}</h2>
-              <p>{group.intro}</p>
-            </div>
-            <div class="feature-group-visual">
-              {groupShots[group.slug] ? <ProductShot shot={groupShots[group.slug]} /> : <Photo photo={groupPhotos[group.slug]} />}
-            </div>
-          </div>
-          <div class="feature-card-grid">
-            {group.areas.map((area) => (
-              <IconCard icon={icons[area.id]} title={area.title} summary={area.summary} tag={area.users}>
-                <ul class="feature-ticks">
-                  {area.points.map((point) => <li>{point}</li>)}
-                </ul>
-              </IconCard>
-            ))}
-          </div>
-        </div>
-      </section>
-    ))}
-  </div>
-
-  <section class="section workflow-section" aria-labelledby="workflows-heading">
+  <section class="pg areas" data-areas aria-label="Product areas">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Two workflows in detail</span>
-        <h2 id="workflows-heading">Controlled publication and staff-assisted messages</h2>
-      </div>
-      <div class="workflow-grid">
-        <article class="workflow-card">
-          <div class="workflow-card-head">
-            <span class="icon-card-symbol"><span aria-hidden="true">01</span></span>
-            <div>
-              <h3>Report card publication</h3>
-              <p>The office checks and explicitly publishes a report card before guardians can see it.</p>
-            </div>
-          </div>
-          <StepFlow steps={publicationSteps} label="Report card publication flow" compact />
-        </article>
-        <article class="workflow-card">
-          <div class="workflow-card-head">
-            <span class="icon-card-symbol"><span aria-hidden="true">02</span></span>
-            <div>
-              <h3>WhatsApp Assist</h3>
-              <p>The system prepares the message; a member of staff sends it in WhatsApp.</p>
-            </div>
-          </div>
-          <StepFlow steps={whatsappSteps} label="WhatsApp Assist flow" compact />
-        </article>
+      <nav class="area-nav" aria-label="Feature areas">
+        <ul>
+          {areaGroups.map((group, i) => (
+            <li><a href={`#${group.slug}`} aria-current={i === 0 ? 'true' : undefined}><strong>{group.title}</strong><span>{group.intro}</span></a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="area-panels">
+        {areaGroups.map((group, i) => {
+          const extra = extras[group.slug];
+          return (
+            <details class="area" name="area" id={group.slug} open={i === 0}>
+              <summary><span>{group.title}</span></summary>
+              <div class="area-body">
+                <h2>{extra.heading}</h2>
+                <div class:list={['area-image', { wide: extra.image.wide }]}>
+                  <img src={extra.image.src} width={extra.image.width} height={extra.image.height} alt={extra.image.alt} loading={i === 0 ? 'eager' : 'lazy'} />
+                </div>
+                <div class="area-list">
+                  {group.areas.map((area) => (
+                    <section>
+                      <h3>{area.title}</h3>
+                      <p>{area.summary}</p>
+                      <ul class="points">{area.points.map((point) => <li>{point}</li>)}</ul>
+                    </section>
+                  ))}
+                </div>
+                {extra.steps && (
+                  <div class="area-steps">
+                    <h3>{extra.steps.heading}</h3>
+                    <ol>
+                      {extra.steps.items.map((step) => <li><strong>{step.title}</strong><span>{step.text}</span></li>)}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            </details>
+          );
+        })}
+        <p class="pg-note caption">Screens are from a demo school. All names and figures are fictional.</p>
       </div>
     </div>
   </section>
 
-  <section class="section section-white" id="not-included" aria-labelledby="not-included-heading">
-    <div class="wrap boundaries-layout">
-      <div class="section-head boundaries-intro">
-        <span class="eyebrow">Clear boundaries</span>
+  <section class="pg pg-tint" id="not-included" aria-labelledby="not-included-heading">
+    <div class="wrap two">
+      <div>
         <h2 id="not-included-heading">Not in the current product</h2>
-        <p>These requests need a separate decision, estimate or development. Listing them here does not mean they are available today or included in a standard proposal.</p>
-        <p class="muted small">The interface and student names are in English. PDFs include Telugu fonts, but the interface is not translated into Telugu.</p>
+        <p class="pg-lead">These need a separate decision, estimate or development. Please don’t assume they are part of a standard proposal.</p>
+        <p class="pg-note english">The interface and student names are in English. PDFs include Telugu fonts, but the interface is not translated into Telugu.</p>
       </div>
-      <StatusList items={boundaries} label="Requests outside the current product and their position" />
+      <ul class="rows boundaries">
+        {boundaries.map((item) => <li><strong>{item.area}</strong><span>{item.position}</span></li>)}
+      </ul>
     </div>
   </section>
 
-  <CtaBand heading="Check the features against your school’s needs" />
+  <CtaBand heading="Check it against how your school works" />
 </BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-areas]');
+  if (root) {
+    const wide = window.matchMedia('(min-width: 960px)');
+    const areas = [...root.querySelectorAll<HTMLDetailsElement>('.area')];
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('.area-nav a')];
+    let current = areas[0].id;
+    const mark = (id: string) => {
+      current = id;
+      links.forEach((link) =>
+        link.hash === `#${id}` ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'));
+    };
+    // Wide screens: every area is open and the list follows the scroll position.
+    // Phones: one area open at a time (the shared name makes them exclusive).
+    const layout = () => {
+      if (wide.matches) {
+        areas.forEach((area) => { area.removeAttribute('name'); area.open = true; });
+        follow();
+      } else {
+        areas.forEach((area) => (area.open = area.id === current));
+        areas.forEach((area) => area.setAttribute('name', 'area'));
+      }
+    };
+    const follow = () => {
+      if (!wide.matches) return;
+      const line = window.innerHeight * 0.4;
+      const passed = areas.filter((area) => area.getBoundingClientRect().top <= line);
+      const id = (passed.at(-1) ?? areas[0]).id;
+      if (id !== current) mark(id);
+    };
+    const arrive = () => {
+      const area = areas.find((item) => `#${item.id}` === location.hash);
+      if (!area) return;
+      mark(area.id);
+      area.open = true;
+      area.scrollIntoView();
+    };
+    root.classList.add('is-ready');
+    layout();
+    arrive();
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('hashchange', arrive);
+    wide.addEventListener('change', layout);
+    // Opening a section on a phone closes the one above it, which would leave
+    // the reader part-way down the new section; bring its title back into view.
+    areas.forEach((area) =>
+      area.addEventListener('toggle', () => {
+        if (!area.open || wide.matches) return;
+        mark(area.id);
+        if (area.getBoundingClientRect().top < 0) area.scrollIntoView();
+      }));
+  }
+</script>
+
+<style>
+  .area-nav { display: none; }
+  .area { border-top: 1px solid #c9d0ca; scroll-margin-top: 90px; }
+  .area:last-of-type { border-bottom: 1px solid #c9d0ca; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 16px 0; font-size: 1.3rem; font-weight: 700; line-height: 1.25; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 11px; height: 11px; margin-right: 6px; border: solid var(--brand); border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); }
+  .area[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  .area-body { padding: 8px 0 44px; }
+  .area-body h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+  .area-image { display: flex; justify-content: center; margin-top: 26px; padding: clamp(20px, 3vw, 40px); background: var(--brand-wash); border-radius: 16px; }
+  .area-image img { display: block; width: 100%; max-width: 430px; height: auto; border-radius: 12px; box-shadow: 0 12px 34px rgb(24 33 43 / .12); }
+  .area-image.wide { padding: clamp(14px, 3vw, 40px) 0 0 clamp(14px, 3vw, 40px); overflow: hidden; justify-content: flex-start; }
+  .area-image.wide img { max-width: none; width: 100%; min-width: 620px; border-radius: 12px 0 0 0; }
+  .area-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px 48px; margin-top: 40px; }
+  .area-list h3, .area-steps h3 { font-size: 1.25rem; line-height: 1.3; }
+  .area-list p { margin-top: 6px; line-height: 1.6; color: var(--ink-soft); }
+  .area-steps { margin-top: 44px; padding: clamp(24px, 3vw, 36px); background: var(--ink); color: #fff; border-radius: 16px; }
+  .area-steps ol { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px 40px; margin-top: 22px; }
+  .area-steps li { counter-increment: s; position: relative; padding-left: 34px; line-height: 1.5; }
+  .area-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; font-weight: 700; color: #7fe0d6; }
+  .area-steps li strong, .area-steps li span { display: block; }
+  .area-steps li span { margin-top: 4px; color: #c3ccd4; }
+  .caption { margin-top: 24px; }
+  .english { max-width: 460px; margin-top: 20px; }
+  .boundaries { flex: 1.5 1 320px; }
+  .boundaries strong, .boundaries span { display: block; }
+  .boundaries span { margin-top: 4px; color: var(--ink-soft); }
+
+  @media (min-width: 960px) {
+    .areas.is-ready .wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; align-items: start; }
+    .areas.is-ready .area-nav { display: block; position: sticky; top: 100px; border-bottom: 1px solid #c9d0ca; }
+    .area-nav a { display: block; padding: 20px 18px; border-top: 1px solid #c9d0ca; color: var(--ink); text-decoration: none; }
+    .area-nav a:hover { background: #f5f6f3; }
+    .area-nav a[aria-current] { background: var(--brand-wash); }
+    .area-nav strong { display: block; font-size: 1.2rem; line-height: 1.3; }
+    .area-nav a[aria-current] strong { color: var(--brand-strong); }
+    .area-nav span { display: block; margin-top: 6px; font-size: .94rem; line-height: 1.5; color: var(--ink-soft); }
+    .areas.is-ready .area { border: 0; scroll-margin-top: 100px; }
+    .areas.is-ready .area + .area { margin-top: 96px; }
+    .areas.is-ready summary { display: none; }
+    .areas.is-ready .area-body { padding: 0; }
+  }
+</style>

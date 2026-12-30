@@ -42,7 +42,8 @@ export const areaGroups: AreaGroup[] = [
         summary: 'A clear starting point for daily school administration.',
         users: 'Office administrators',
         points: [
-          'Operational overview with attention items and setup progress',
+          'Overview in four tabs: today’s work, attendance, academics and parents',
+          'Attention items, classes whose register is not taken yet, and setup progress',
           'School-at-a-glance figures for students, teachers, classes and guardian access',
           'School name, address, affiliation number and principal details',
           'Navigation and actions shown according to each account’s permissions',
@@ -63,11 +64,11 @@ export const areaGroups: AreaGroup[] = [
       {
         id: 'M03',
         title: 'Admissions and student records',
-        summary: 'Carry an applicant through an explicit admission and enrolment journey.',
+        summary: 'Take each applicant from application to enrolment.',
         users: 'Office administrators',
         points: [
           'Applicant registration with linked guardian relationships',
-          'Explicit acceptance or rejection, then a separate step to enrol the student',
+          'Accept or reject, then a separate step to enrol the student',
           'Dated enrolment by class and section, with placement history preserved',
           'Reason-required corrections to student details, with correction history kept',
         ],
@@ -81,7 +82,7 @@ export const areaGroups: AreaGroup[] = [
           'Teacher accounts with a temporary credential slip and password reset',
           'Dated class-teacher and subject-teacher assignments with handover history',
           'Assignment overview that flags missing or inactive holders',
-          'A teacher home page with assigned students, attendance, results and periods',
+          'A teacher home page showing attendance to take, marks to enter and today’s periods',
         ],
       },
     ],
@@ -98,8 +99,8 @@ export const areaGroups: AreaGroup[] = [
         users: 'Office administrators and authorised class teachers',
         points: [
           'Daily section register with Present and Absent and optional absence notes',
-          'Draft register, then submission of the complete class roster',
-          'Daily absentee and missing-attendance reports',
+          'Each mark saved as a draft while the teacher works, then submission of the complete class roster',
+          'Reports for daily absentees, missing attendance and students absent several days in a row',
           'Monthly section summaries and audited administrator corrections',
         ],
       },
@@ -111,8 +112,9 @@ export const areaGroups: AreaGroup[] = [
         points: [
           'Subject assessments with maximum marks and an optional pass mark',
           'Marks entry within assignment permissions; Marked Absent kept distinct from missing',
+          'Marks saved as the teacher works, with a warning if someone else changed the same mark',
           'Grading scales frozen when an assessment is finalised',
-          'Term report cards with class-teacher remarks, preview and explicit release',
+          'Term report cards with class-teacher remarks, a preview, and release by the office',
         ],
       },
       {
@@ -122,6 +124,7 @@ export const areaGroups: AreaGroup[] = [
         users: 'Office administrators and assigned teachers',
         points: [
           'Period definitions and a weekly grid for each section',
+          'Day and week views for teachers, with a read-only view of any class',
           'Teachers taken from their dated subject assignments',
           'Checks for known teacher clashes when a slot is saved',
           'An issues report for clashes that arise after assignment changes',
@@ -142,6 +145,7 @@ export const areaGroups: AreaGroup[] = [
         points: [
           'Administrator-created guardian login with a forced first password change',
           'One guardian account linked to more than one child where approved',
+          'A list of guardians who have not signed in yet, so the office can follow up',
           'Submitted attendance summary and monthly calendar',
           'Published term report cards and download of the eligible report-card PDF',
         ],
@@ -183,7 +187,7 @@ export const areaGroups: AreaGroup[] = [
         summary: 'Review spreadsheet data before creating school records.',
         users: 'Authorised office administrators',
         points: [
-          'Downloadable Excel template for students, guardians and placements',
+          'Downloadable Excel template for students, guardians and placements, up to 300 students in each file',
           'Validation preview before anything is saved',
           'Warnings for possible duplicates and shared phone numbers',
           'Row and column problem messages, with a downloadable problem list',

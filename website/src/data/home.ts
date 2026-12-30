@@ -24,9 +24,9 @@ export type Intro = { eyebrow: string; heading: string; lead?: string; link?: Li
 const shotCaption = 'Screenshot of Everclass ERP in a demo school. All names and figures are fictional.';
 
 // Real screenshots ----------------------------------------------------------
-// Captured from the Everclass ERP demo school on 5 November 2026. Every name and
-// figure is fictional demo data (owner approved for website use 2026-11-11).
-// Source PNGs: school-erp/marketing-assets/screenshots/ (not in this repo).
+// Captured on 30 December 2026 from a local copy of school-erp main b4ef388 with
+// its fictional demo school. Every name and figure is fictional demo data.
+// These replace the 5 November set; owner approval of the new set is pending.
 export type Shot = {
   src: string;
   width: number;
@@ -42,26 +42,26 @@ export const shots = {
   overview: {
     src: '/images/product/overview-desktop.webp',
     width: 1600,
-    height: 997,
-    narrow: { src: '/images/product/overview-phone.webp', width: 480, height: 533 },
-    alt: 'Everclass ERP administrator overview for a demo school: term attendance against an 80% target, today’s present and absent count, registers, marks and results still to finish, a daily attendance line chart and a four-week attendance heatmap.',
+    height: 1000,
+    narrow: { src: '/images/product/overview-phone.webp', width: 640, height: 590 },
+    alt: 'Everclass ERP administrator overview for a demo school, with tabs for Today, Attendance, Academics and Parents. The Attendance tab shows 93.7% attendance this month, a four-week heatmap and attendance by day of the week.',
     caption: shotCaption,
     frame: 'browser',
     bar: 'School overview',
   },
   register: {
     src: '/images/product/attendance-register.webp',
-    width: 440,
-    height: 952,
-    alt: 'Teacher attendance register for Grade 10 A on a phone, still in draft: 2 students unmarked, 7 present and 1 absent, with each student marked Present or Absent and a bar reminding the teacher to mark everyone before submitting.',
+    width: 640,
+    height: 1385,
+    alt: 'Teacher attendance register for Grade 10 A on a phone, still in draft: 2 students unmarked, 7 present and 1 absent, with each mark shown as saved and a bar reminding the teacher to mark everyone before submitting.',
     caption: shotCaption,
     frame: 'phone',
   },
   guardian: {
     src: '/images/product/guardian-home.webp',
-    width: 440,
-    height: 797,
-    alt: 'Guardian portal on a phone: a demo child’s attendance of 84.6%, a link to the latest Term 2 report card, and the latest school notices.',
+    width: 640,
+    height: 1385,
+    alt: 'Guardian portal on a phone: a demo child’s attendance of 97.4%, a link to the latest Term 1 report card, and the latest school notices.',
     caption: shotCaption,
     frame: 'phone',
   },
@@ -90,6 +90,63 @@ export const teamPhoto: Photo = {
 export const homeMeta = {
   description:
     'School administration for private schools in Telangana and Andhra Pradesh: admissions, attendance, assessments, report cards and a guardian portal in one connected record.',
+};
+
+// Homepage (GTM-WEBSITE-10, "Home C") ----------------------------------------
+// The live homepage reads only this block, `homeMeta` and `shots`. The numbered
+// sections below belong to the earlier V2 homepage and are no longer shown.
+export const home = {
+  caption: 'Screens are from a demo school. All names and figures are fictional.',
+  opening: {
+    heading: 'A clearer way to run your school',
+    lead: 'Admissions, attendance, marks and report cards in one record, for private schools in Telangana and Andhra Pradesh.',
+    primaryLabel: 'Request a demo',
+    secondaryLabel: 'Explore the features',
+  },
+  roles: {
+    heading: 'One school record, and each person sees their own part of it',
+    items: [
+      { title: 'Office', text: 'Decides admissions, places students in classes, assigns teachers, and controls what families can see.' },
+      { title: 'Teachers', text: 'Take attendance and enter marks for the classes and subjects assigned to them, from a phone or a computer.' },
+      { title: 'Guardians', text: 'See attendance, published report cards and notices for their own children only.' },
+    ],
+    linkLabel: 'See all twelve feature areas',
+  },
+  registers: {
+    heading: 'Know who is absent, and which registers are missing',
+    text: 'Class teachers mark attendance on a phone, and each mark is saved as they go. A student who is not marked is never counted as absent.',
+  },
+  heatmap: {
+    heading: 'Spot a bad week early',
+    text: 'The office sees four weeks of attendance at a glance, with days under 80% in red, and a list of students absent several school days in a row.',
+    image: {
+      src: '/images/product/attendance-heatmap.webp',
+      width: 1276,
+      height: 640,
+      alt: 'Four-week attendance heatmap for a demo school. Darker blue means higher attendance, red means under 80%, and grey means no register was submitted.',
+    },
+  },
+  publishing: {
+    heading: 'Marks stay private until the school publishes',
+    text: 'If a result is corrected later, guardians stop seeing the old report card until the office releases it again.',
+    steps: [
+      { title: 'Teacher enters marks', text: 'For assigned subjects only. Hidden from guardians.' },
+      { title: 'Office finalises', text: 'The grading scale is fixed. Hidden from guardians.' },
+      { title: 'Office previews', text: 'Check the report card first. Hidden from guardians.' },
+      { title: 'Office publishes', text: 'Guardians can now open it in their portal.' },
+    ],
+  },
+  limits: {
+    heading: 'What it does not do today',
+    text: 'We would rather tell you now than after a demo.',
+    items: [
+      'Collect fees or online payments',
+      'Send WhatsApp, SMS or email by itself',
+      'Work without an internet connection',
+      'Issue transfer certificates or calculate ranks and GPA',
+    ],
+  },
+  closing: { heading: 'See it with your own school in mind', label: 'Request a demo' },
 };
 
 // 01 Hero -------------------------------------------------------------------
@@ -179,8 +236,8 @@ export const features: Feature[] = [
     text: 'Class teachers keep a draft register, then submit the complete roster. The office sees recorded absences and registers that have not been submitted as two different things.',
     checks: [
       'Daily section register with Present, Absent and optional notes',
-      'Daily absentee and missing-attendance reports',
-      'A teacher home page with assigned students, attendance and periods',
+      'Reports for daily absentees, missing attendance and students absent several days in a row',
+      'A teacher home page showing attendance to take, marks to enter and today’s periods',
       'Marks entry limited to each teacher’s assigned subjects',
     ],
     link: { href: '/features/#daily-work', label: 'Read about daily academic work' },
@@ -268,7 +325,7 @@ export const capabilitiesCta = {
 export const capabilities: Capability[] = [
   { title: 'Admissions', text: 'Applicants, explicit decisions and dated enrolment', icon: 'admissions', href: '/features/#administration' },
   { title: 'Attendance', text: 'Draft and submitted registers; absence kept distinct from missing records', icon: 'attendance', href: '/features/#daily-work' },
-  { title: 'Teacher workflows', text: 'Dated assignments, a teacher home page and weekly timetables', icon: 'teacher', href: '/features/#administration' },
+  { title: 'Teacher workflows', text: 'Dated assignments, a teacher home page, and day and week timetables', icon: 'teacher', href: '/features/#administration' },
   { title: 'Assessments', text: 'Maximum marks, optional pass marks, Marked Absent, frozen grading scales', icon: 'assessment', href: '/features/#daily-work' },
   { title: 'Report cards', text: 'Class-teacher remarks, preview and explicit publication', icon: 'report', href: '/features/#daily-work' },
   { title: 'Guardian portal', text: 'School-approved access to each child’s released records', icon: 'guardian', href: '/features/#family' },

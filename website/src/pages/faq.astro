@@ -93,7 +93,7 @@ const groups = [
       {
         q: 'Can we import our existing Excel records?',
         a: [
-          'Yes, for students, guardians and class or section placement, using the product’s Excel template. Every row is checked and problems are shown before anything is saved; possible duplicates are flagged for the school to review.',
+          'Yes, for students, guardians and class or section placement, using the product’s Excel template. Every row is checked and problems are shown before anything is saved; possible duplicates are flagged for the school to review. Each file holds up to 300 students, so a larger school uses several files.',
           'Data in other formats, or historical attendance and marks, would need to be assessed.',
         ],
       },
@@ -151,44 +151,54 @@ const groups = [
   description="Answers to common questions from school management about what the product does, what it does not do yet, implementation and pricing approach."
 >
   <PageIntro
-    eyebrow="FAQ"
-    title="Questions school management often ask"
-    lead="Straight answers about what the product does today, what it does not, and how implementation and pricing work."
+    title="Questions schools often ask"
+    lead="Straight answers about what the product does today, what it does not, and how setup and pricing work."
   />
 
-  <section class="section" aria-label="Questions and answers">
-    <div class="wrap faq-layout">
-      <aside class="faq-sidebar">
-        <nav aria-label="FAQ sections">
-          <span class="card-label">Browse by topic</span>
-          <ul class="faq-topic-links">
-            {groups.map((group, index) => <li><a href={`#${group.id}`}><span>{String(index + 1).padStart(2, '0')}</span>{group.title}</a></li>)}
-          </ul>
-        </nav>
-        <div class="faq-help-card">
-          <h2>Still have questions?</h2>
-          <a class="btn btn-primary" href={demoHref}>Request a demo</a>
-        </div>
-      </aside>
-      <div class="faq-content">
+  <section class="pg" aria-label="Questions and answers">
+    <div class="wrap faq">
+      <nav aria-label="FAQ topics">
+        <ul>{groups.map((group) => <li><a href={`#${group.id}`}>{group.title}</a></li>)}</ul>
+      </nav>
+      <div>
         {groups.map((group) => (
-          <section class="faq-group group" id={group.id} aria-labelledby={`${group.id}-heading`}>
-            <span class="eyebrow">FAQ topic</span>
+          <section class="topic" id={group.id} aria-labelledby={`${group.id}-heading`}>
             <h2 id={`${group.id}-heading`}>{group.title}</h2>
-            <div class="faq-list">
-              {group.items.map((item) => (
-                <details>
-                  <summary>{item.q}</summary>
-                  <div class="answer">{item.a.map((para) => <p>{para}</p>)}</div>
-                </details>
-              ))}
-            </div>
+            {group.items.map((item) => (
+              <details>
+                <summary>{item.q}</summary>
+                <div class="reply">{item.a.map((para) => <p>{para}</p>)}</div>
+              </details>
+            ))}
           </section>
         ))}
-        <p class="mt-lg muted">Support hours, response times and licensing terms will be stated in the written agreement once approved.</p>
+        <p class="pg-note">Support hours, response times and licensing terms will be stated in the written agreement once approved.</p>
       </div>
     </div>
   </section>
 
   <CtaBand heading="Have a question that is not answered here?" />
 </BaseLayout>
+
+<style>
+  .faq { display: grid; gap: 40px; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  nav a { display: inline-block; padding: 10px 0; font-weight: 700; }
+  .topic { scroll-margin-top: 90px; margin-bottom: 64px; }
+  .topic h2 { margin-bottom: 24px; font-size: clamp(1.7rem, 2.7vw, 2.2rem); }
+  details { border-top: 1px solid #c9d0ca; }
+  details:last-of-type { border-bottom: 1px solid #c9d0ca; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 16px 0; font-size: 1.125rem; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 10px; height: 10px; margin-right: 6px; border: solid var(--brand); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+  details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  .reply { max-width: 680px; padding: 0 32px 24px 0; line-height: 1.7; color: #35414d; }
+  .reply p + p { margin-top: 12px; }
+  @media (min-width: 960px) {
+    .faq { grid-template-columns: 260px minmax(0, 1fr); gap: 80px; align-items: start; }
+    nav { position: sticky; top: 110px; }
+    nav ul { display: block; border-bottom: 1px solid #c9d0ca; }
+    nav a { display: block; padding: 16px 0; border-top: 1px solid #c9d0ca; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+  }
+</style>
