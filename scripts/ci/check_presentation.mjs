@@ -179,7 +179,7 @@ try {
     if (slides !== EXPECTED_SLIDES) fail(`expected exactly ${EXPECTED_SLIDES} slides, rendered ${slides}`);
     else if (totals.size && (totals.size !== 1 || !totals.has(EXPECTED_SLIDES)))
       fail(`pagination total ${[...totals].join(",")} does not match ${EXPECTED_SLIDES}`);
-    else ok(`Marp ${MARP_CLI.split("@").at(-1)} rendered exactly ${slides} slides to HTML`);
+    else ok(`Marp ${MARP_PACKAGES[0].split("@").at(-1)} rendered exactly ${slides} slides to HTML`);
 
     const rendered = new Set();
     for (const [, src] of out.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g))
