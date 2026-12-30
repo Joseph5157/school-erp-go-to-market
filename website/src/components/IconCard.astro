@@ -3,6 +3,7 @@ import Icon from './home/Icon.astro';
 import type { IconName } from '../data/home';
 
 interface Props {
+  id?: string;
   icon: IconName;
   title: string;
   summary?: string;
@@ -11,11 +12,11 @@ interface Props {
   class?: string;
 }
 
-const { icon, title, summary, tag, headingLevel = 'h3', class: className } = Astro.props;
+const { id, icon, title, summary, tag, headingLevel = 'h3', class: className } = Astro.props;
 const Heading = headingLevel;
 ---
 
-<article class:list={['icon-card', className]}>
+<article id={id} class:list={['icon-card', className]}>
   <div class="icon-card-head">
     <span class="icon-card-symbol"><Icon name={icon} size={26} /></span>
     {tag && <span class="tag icon-card-tag">{tag}</span>}

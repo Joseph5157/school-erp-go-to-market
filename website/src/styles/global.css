@@ -1565,3 +1565,12 @@ tbody th {
   .status-pill { max-width: 100%; text-align: left; }
   .workflow-card { padding: 22px; }
 }
+
+/* Features: task links land on a card below the sticky header */
+.icon-card[id] { scroll-margin-top: 110px; }
+.icon-card[id]:target { outline: 2px solid var(--brand); outline-offset: 3px; }
+.tasks .icon-card { display: flex; flex-direction: column; align-items: flex-start; }
+.task-link { display: inline-block; margin-top: auto; padding: 14px 0 6px; font-weight: 700; }
+@media (max-width: 600px) { .page-intro-media .v2-shot img { max-height: none; } }
+/* An odd last feature card fills its row instead of leaving a gap */
+.feature-card-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
