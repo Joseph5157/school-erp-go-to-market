@@ -42,8 +42,9 @@ One row per Class and Section pair to create if it does not exist yet: **Class**
 
 - Guardians with the **same phone and name** are shared between siblings and matched to existing guardians.
 - A guardian with an email but **no phone** is shared only within the same file, when the email and name match. They are never matched to an existing guardian.
+- A guardian with **neither phone nor email** is added separately for each student, even in the same file.
 
-So, for siblings, write the guardian's name and phone identically on each row. If a guardian has no phone number, keep the siblings in the same file.
+So, for siblings, write the guardian's name and phone identically on each row. If a guardian has no phone number, keep the siblings in the same file and write the same name and email on each row.
 
 ## Limits
 

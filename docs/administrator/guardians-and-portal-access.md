@@ -80,7 +80,7 @@ Every grant, revocation and account change is listed under **Account and access 
 
 ## Reset a password or change a username
 
-Only [password reset staff](access-and-security.md#password-reset-staff) and superusers can reset a guardian's password.
+Only the people listed on [Password reset staff](access-and-security.md#password-reset-staff), including under **Can also reset**, can reset a guardian's password.
 
 1. Open the Guardian and select **Reset password**.
 2. Read **Before you reset**. The guardian should be with you in person, with an identity document. Never read a password over the phone.

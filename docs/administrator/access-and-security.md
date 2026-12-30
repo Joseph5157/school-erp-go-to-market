@@ -35,9 +35,10 @@ Clearing a lockout is recorded. Before clearing, confirm the request genuinely c
 
 ## Password reset staff
 
-Only named staff can reset a guardian's portal password. *Access and security > Password reset staff* shows who they are.
+*Access and security > Password reset staff* shows who can reset a guardian's portal password.
 
-- Only a **superuser** can change this list. Until someone is added, only superusers can reset guardian passwords.
+- **Staff who can reset** lists the named staff. Only a **superuser** can change this list.
+- **Can also reset** lists superusers, and any person or group given the permission outside this page. Check both lists: an empty staff list does not mean that only superusers can reset passwords. Access given outside this page is removed in the Django admin.
 - To add a person, choose them under **Add staff** and select **Add**. They must be an active school administrator without a guardian login of their own.
 - To remove a person, choose a reason and select **Remove**.
 

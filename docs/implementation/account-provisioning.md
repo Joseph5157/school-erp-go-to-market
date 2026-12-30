@@ -45,7 +45,7 @@ If password expiry is switched on for the installation, a new account's slip wor
 
 ## Choose who resets guardian passwords
 
-Ask the school which staff should do this. A superuser adds them on *Access and security > Password reset staff*. Until then, only superusers can reset a guardian's password. See [Password reset staff](../administrator/access-and-security.md#password-reset-staff).
+Ask the school which staff should do this. A superuser adds them on *Access and security > Password reset staff*. Then check **Can also reset** on the same page, which lists superusers and anyone given the permission elsewhere. See [Password reset staff](../administrator/access-and-security.md#password-reset-staff).
 
 ## Checks
 

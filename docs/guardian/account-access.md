@@ -41,7 +41,8 @@ Use your username and the password you chose. For security you are signed out af
 
 ## Keep your account safe
 
-- After a reset, **Home** shows when the school reset your password. If you did not ask for it, contact the school office.
+- If your password suddenly stops working, contact the school office straight away. Someone may have asked for a reset without your knowledge.
+- For 30 days after a reset, **Home** shows when the school reset your password. If you did not ask for it, contact the school office.
 - Do not share your username or password, including with family members. Each guardian can have their own login.
 - Sign out on shared phones or computers.
 - On supported phones you can add the portal to your home screen. It still needs an internet connection.
