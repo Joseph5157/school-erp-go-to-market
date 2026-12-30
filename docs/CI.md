@@ -104,7 +104,7 @@ If Marp hangs or times out, re-run the job once; a persistent failure is a real 
 ## Updating pinned versions safely
 
 - **Documentation:** in a fresh virtual environment install the new `zensical` version, run the strict build and `check_docs_site.py`, preview the site, then replace `requirements-docs.txt` with the full `pip freeze` output. Update the version in `DOCUMENTATION-PORTAL.md`.
-- **Marp CLI:** change `MARP_CLI` in `scripts/ci/check_presentation.mjs` and the commands in `presentations/marp/README.md` together. Compare a fresh render with the committed previews before regenerating any export in a separate, reviewed pull request.
+- **Marp CLI:** change `MARP_PACKAGES` in `scripts/ci/check_presentation.mjs` and the commands in `presentations/marp/README.md` together, and check whether the Marpit pin is still needed. Compare a fresh render with the committed previews before regenerating any export in a separate, reviewed pull request.
 - **GitHub Actions:** actions are pinned to full commit SHAs with the version in a comment. To update, look up the new release's commit SHA, for example `gh api repos/actions/checkout/git/ref/tags/v7.0.1`, and replace both.
 - **Runtimes:** Python 3.13, Node.js 22 and `ubuntu-24.04` are set in the workflow; change one at a time.
 
