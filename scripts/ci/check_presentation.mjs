@@ -15,7 +15,9 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } 
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
-const MARP_CLI = "@marp-team/marp-cli@4.5.1"; // keep in step with presentations/marp/README.md
+// Keep both in step with presentations/marp/README.md. Marpit is pinned too because 3.2.4
+// moves to markdown-it 15, which breaks Marp CLI 4.5.1 ("utils.assign is not a function").
+const MARP_PACKAGES = ["@marp-team/marp-cli@4.5.1", "@marp-team/marpit@3.2.3"];
 const DECK = "presentations/marp/school-erp-client-deck.md";
 const THEME = "presentations/marp/themes/school-erp-institutional.css";
 const EXPORTS = "presentations/marp/exports";
@@ -49,7 +51,7 @@ function insideRepo(path) {
 // Spawn the pinned Marp CLI through npx and return { status, output }.
 function marp(args) {
   const isWindows = process.platform === "win32";
-  const all = ["-y", MARP_CLI, ...args];
+  const all = ["-y", ...MARP_PACKAGES.flatMap((name) => ["-p", name]), "marp", ...args];
   const quoted = isWindows ? all.map((a) => (/[\s"]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a)) : all;
   const result = spawnSync(isWindows ? "npx.cmd" : "npx", quoted, {
     cwd: root,

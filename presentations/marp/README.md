@@ -29,10 +29,10 @@ Requirements, as verified on 2026-11-09:
 - Google Chrome, Chromium or Microsoft Edge (tested with Chrome on Windows 11)
 - Noto Sans installed locally for exact typography; otherwise Arial is used as fallback
 
-Marp CLI is run through `npx` at a **pinned version**, so no `package.json` or permanent dependency is added to this repository. Run from the **repository root**:
+Marp CLI is run through `npx` at a **pinned version**, so no `package.json` or permanent dependency is added to this repository. Marpit, a package Marp CLI depends on, is pinned as well: version 3.2.4 breaks Marp CLI 4.5.1. When you update Marp CLI, check whether that second pin is still needed. Run from the **repository root**:
 
 ```bash
-MARP="npx -y @marp-team/marp-cli@4.5.1 presentations/marp/school-erp-client-deck.md   --theme presentations/marp/themes/school-erp-institutional.css   --allow-local-files --browser-timeout 60"
+MARP="npx -y -p @marp-team/marp-cli@4.5.1 -p @marp-team/marpit@3.2.3 marp presentations/marp/school-erp-client-deck.md   --theme presentations/marp/themes/school-erp-institutional.css   --allow-local-files --browser-timeout 60"
 
 $MARP --pdf  -o presentations/marp/exports/school-erp-client-deck.pdf
 $MARP --pptx -o presentations/marp/exports/school-erp-client-deck.pptx
@@ -45,7 +45,7 @@ If Marp cannot find a browser, set `CHROME_PATH` first, for example on Windows G
 export CHROME_PATH="/c/Program Files/Google/Chrome/Application/chrome.exe"
 ```
 
-For a live preview while editing, use `npx -y @marp-team/marp-cli@4.5.1 -s presentations/marp` with the same `--theme` and `--allow-local-files` options.
+For a live preview while editing, use `npx -y -p @marp-team/marp-cli@4.5.1 -p @marp-team/marpit@3.2.3 marp -s presentations/marp` with the same `--theme` and `--allow-local-files` options.
 
 `--allow-local-files` permits reading local assets; **use it only with this trusted, reviewed Markdown and local SVG files**, never untrusted contributions.
 
