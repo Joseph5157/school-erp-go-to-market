@@ -5,15 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import IconCard from '../components/IconCard.astro';
 import StepFlow from '../components/StepFlow.astro';
 import Photo from '../components/home/Photo.astro';
-import type { Photo as PhotoType } from '../data/home';
-
-const implementationPhoto: PhotoType = {
-  src: '/images/product/implementation-meeting.webp',
-  width: 1200,
-  height: 675,
-  alt: 'Illustration of a school principal at his desk going over printed spreadsheets with two members of the implementation team.',
-  caption: 'Illustrative image. The people shown are not real staff, guardians or students.',
-};
+import { meetingPhoto } from '../data/photos';
 
 const stages = [
   { title: 'Discover', text: 'Review the school’s priorities, policies and sample formats, and the people who approve decisions.' },
@@ -33,7 +25,7 @@ const stages = [
     title="Implementation starts with your school"
     lead="We learn how your school works, agree the scope in writing, then set up, import, train and check together before launch."
   >
-    <Photo slot="media" photo={implementationPhoto} />
+    <Photo slot="media" photo={meetingPhoto} />
   </PageIntro>
 
   <section class="section" aria-labelledby="process-heading">

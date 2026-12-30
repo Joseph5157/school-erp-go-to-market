@@ -76,32 +76,6 @@ export const shots = {
   },
 } satisfies Record<string, Shot>;
 
-export type Photo = { src: string; width: number; height: number; alt: string; caption: string };
-const photoCaption = 'Illustrative image. The people shown are not real staff, guardians or students.';
-
-export const classroomPhoto: Photo = {
-  src: '/images/product/teacher-attendance.webp',
-  width: 1200,
-  height: 675,
-  alt: 'Illustration of a teacher in a green saree taking attendance on her phone in a bright classroom, with students in green-and-white uniforms at their desks.',
-  caption: photoCaption,
-};
-
-export const admissionPhoto: Photo = {
-  src: '/images/product/admissions-desk.webp',
-  width: 1000,
-  height: 750,
-  alt: 'Illustration of a school office: a staff member at the front desk helps a parent and her young daughter fill in admission papers.',
-  caption: photoCaption,
-};
-
-export const teamPhoto: Photo = {
-  src: '/images/product/school-team.webp',
-  width: 1000,
-  height: 666,
-  alt: 'Illustration of a teacher with a tablet, a principal at a laptop, and a guardian with a student, all looking at the school system together.',
-  caption: photoCaption,
-};
 
 // Page metadata --------------------------------------------------------------
 export const homeMeta = {

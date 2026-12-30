@@ -8,7 +8,8 @@ import ProductShot from './ProductShot.astro';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { demoHref } from '../../data/site';
-import { hero, shots, teamPhoto } from '../../data/home';
+import { hero, shots } from '../../data/home';
+import { schoolPhoto } from '../../data/photos';
 ---
 
 <section class="v2-hero" aria-labelledby="v2-hero-heading">
@@ -24,7 +25,7 @@ import { hero, shots, teamPhoto } from '../../data/home';
       <p class="v2-hero-note">{hero.note}</p>
     </div>
     <div class="v2-hero-stage">
-      <div class="only-phone"><Photo photo={teamPhoto} /></div>
+      <div class="only-phone"><Photo photo={schoolPhoto} /></div>
       <div class="only-wide"><ProductShot shot={shots.overview} bleed /></div>
       <ul class="v2-hero-chips" aria-label={hero.chipsLabel}>
         {hero.chips.map((c) => (

@@ -3,19 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/home/Icon.astro';
 import Photo from '../components/home/Photo.astro';
-import type { Photo as PhotoType } from '../data/home';
+import { meetingPhoto } from '../data/photos';
 
 // Draft enquiry journey. This page deliberately has no form and collects no
 // personal details. Contact channels stay as pending placeholders until the
 // owner approves them; do not invent addresses, numbers or domains.
 
-const contactPhoto: PhotoType = {
-  src: '/images/product/implementation-meeting.webp',
-  width: 1200,
-  height: 675,
-  alt: 'Illustration of a school principal at his desk going over printed spreadsheets with two members of the implementation team.',
-  caption: 'Illustrative image. The people shown are not real staff, guardians or students.',
-};
 ---
 
 <BaseLayout
@@ -33,7 +26,7 @@ const contactPhoto: PhotoType = {
         <li><a href="#contact-details">Contact details</a></li>
       </ul>
     </nav>
-    <Photo slot="media" photo={contactPhoto} />
+    <Photo slot="media" photo={meetingPhoto} />
   </PageIntro>
 
   <section class="section" aria-label="Enquiry options">

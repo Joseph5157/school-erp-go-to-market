@@ -8,7 +8,8 @@ import StepFlow from '../components/StepFlow.astro';
 import ProductShot from '../components/home/ProductShot.astro';
 import Photo from '../components/home/Photo.astro';
 import { areaGroups, boundaries } from '../data/site';
-import { shots, admissionPhoto, classroomPhoto } from '../data/home';
+import { shots } from '../data/home';
+import { admissionPhoto, teacherPhoto } from '../data/photos';
 import type { IconName, Shot } from '../data/home';
 
 // Current app screens for three areas; admissions keeps its illustrative photo.
@@ -86,7 +87,7 @@ const whatsappSteps = [
       </ul>
     </nav>
     <Fragment slot="media">
-      <div class="only-phone"><Photo photo={classroomPhoto} /></div>
+      <div class="only-phone"><Photo photo={teacherPhoto} /></div>
       <div class="only-wide"><ProductShot shot={todayShot} /></div>
     </Fragment>
   </PageIntro>

@@ -4,7 +4,7 @@ import PageIntro from '../components/PageIntro.astro';
 import CtaBand from '../components/CtaBand.astro';
 import IconCard from '../components/IconCard.astro';
 import Photo from '../components/home/Photo.astro';
-import { teamPhoto } from '../data/home';
+import { guardianPhoto, schoolPhoto, teacherPhoto } from '../data/photos';
 ---
 
 <BaseLayout
@@ -15,7 +15,7 @@ import { teamPhoto } from '../data/home';
     title="Built for the people who run a private school"
     lead="For private schools in Telangana and Andhra Pradesh that want admissions, attendance, assessments and family access in one place, with each person seeing only their own work."
   >
-    <Photo slot="media" photo={teamPhoto} />
+    <Photo slot="media" photo={schoolPhoto} />
   </PageIntro>
 
   <section class="section" aria-labelledby="leaders-heading">
@@ -84,16 +84,8 @@ import { teamPhoto } from '../data/home';
       <div class="media-rows">
         <div class="media-row">
           <figure class="media-row-photo">
-            <img
-              src="/images/product/teacher-attendance.webp"
-              width="1200"
-              height="675"
-              style="object-position: 22% center"
-              alt="Illustration of a teacher in a green saree taking attendance on her phone in a bright classroom, with students in green-and-white uniforms at their desks."
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustrative image. The people shown are not real staff, guardians or students.</figcaption>
+            <img src={teacherPhoto.src} width={teacherPhoto.width} height={teacherPhoto.height} style="object-position: center" alt={teacherPhoto.alt} loading="lazy" decoding="async" />
+            <figcaption>{teacherPhoto.caption}</figcaption>
           </figure>
           <div class="media-row-copy">
             <span class="card-label">Teachers</span>
@@ -104,16 +96,8 @@ import { teamPhoto } from '../data/home';
         </div>
         <div class="media-row is-reverse">
           <figure class="media-row-photo">
-            <img
-              src="/images/product/guardian-home-photo.webp"
-              width="640"
-              height="800"
-              style="object-position: center 30%"
-              alt="Illustration of a mother and her school-age son at home in the evening, smiling as they look at a phone together."
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Illustrative image. The people shown are not real staff, guardians or students.</figcaption>
+            <img src={guardianPhoto.src} width={guardianPhoto.width} height={guardianPhoto.height} style="object-position: 25% center" alt={guardianPhoto.alt} loading="lazy" decoding="async" />
+            <figcaption>{guardianPhoto.caption}</figcaption>
           </figure>
           <div class="media-row-copy">
             <span class="card-label">Guardians</span>
