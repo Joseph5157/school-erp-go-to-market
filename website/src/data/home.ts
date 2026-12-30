@@ -101,7 +101,15 @@ export const home = {
     heading: 'A clearer way to run your school',
     lead: 'Admissions, attendance, marks and report cards in one record, for private schools in Telangana and Andhra Pradesh.',
     primaryLabel: 'Request a demo',
-    secondaryLabel: 'Explore the features',
+    secondaryLabel: 'See how attendance works',
+    image: {
+      src: '/images/product/attendance-today.webp',
+      width: 952,
+      height: 948,
+      narrow: { src: '/images/product/attendance-today-phone.webp', width: 716, height: 956 },
+      alt: 'Attendance today card from the Everclass ERP overview: 82 present and 2 absent, then a separate Not taken yet list with Grade 5 B, Grade 7 A and Grade 10 A and their class teachers.',
+    },
+    caption: 'One morning in a demo school: 2 students absent, and 3 classes with no submitted register yet. All names and figures are fictional.',
   },
   roles: {
     heading: 'One school record, and each person sees their own part of it',
@@ -112,9 +120,45 @@ export const home = {
     ],
     linkLabel: 'See all twelve feature areas',
   },
-  registers: {
+  // One attendance morning in three screens. Report cards have their own section.
+  story: {
     heading: 'Know who is absent, and which registers are missing',
-    text: 'Class teachers mark attendance on a phone, and each mark is saved as they go. A student who is not marked is never counted as absent.',
+    text: 'These are two different problems, so the office sees them separately.',
+    terms: [
+      { term: 'Absent', text: 'The student is marked absent in a register that has been submitted.' },
+      { term: 'Attendance not taken', text: 'No register has been submitted for the class yet. It may be unopened or still a draft. No student is counted as absent because of it.' },
+    ],
+    steps: [
+      {
+        title: 'The teacher marks the register',
+        text: 'On a phone or a computer, with each mark saved along the way. Every student needs a mark before the register can be submitted.',
+        frame: 'phone',
+        image: shots.register,
+      },
+      {
+        title: 'The office finds what is missing',
+        text: 'The Missing attendance report lists each class without a submitted register, and who it is waiting for. Grade 10 A is still a draft here.',
+        frame: 'screen',
+        image: {
+          src: '/images/product/missing-attendance.webp',
+          width: 1720,
+          height: 1640,
+          narrow: { src: '/images/product/missing-attendance-phone.webp', width: 716, height: 1328 },
+          alt: 'Missing attendance report in Everclass ERP for 30 December 2026. Grade 10 A is a draft waiting for its class teacher. Grade 5 B and Grade 7 A are not taken, each with a link to take the register.',
+        },
+      },
+      {
+        title: 'The guardian sees recorded attendance',
+        text: 'Once a register is submitted, guardians see it for their own child: days present, days absent and a monthly calendar.',
+        frame: 'phone',
+        image: {
+          src: '/images/product/guardian-attendance.webp',
+          width: 724,
+          height: 1165,
+          alt: 'Attendance for one demo child in the guardian portal: 97.4%, 148 days present and 4 absent, with a calendar for December 2026.',
+        },
+      },
+    ],
   },
   heatmap: {
     heading: 'Spot a bad week early',
