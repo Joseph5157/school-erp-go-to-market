@@ -176,10 +176,6 @@ const tasks = [
     };
     // The address can name an area or one of the feature sections inside it.
     const hashTarget = () => (location.hash ? document.getElementById(location.hash.slice(1)) : null);
-    const inView = (element: Element | null) => {
-      const top = element?.getBoundingClientRect().top ?? -1;
-      return top >= 0 && top < window.innerHeight;
-    };
     const arrive = () => {
       const target = hashTarget();
       const area = target?.closest<HTMLDetailsElement>('.area');
@@ -193,17 +189,23 @@ const tasks = [
     arrive();
     window.addEventListener('scroll', follow, { passive: true });
     window.addEventListener('hashchange', arrive);
+    // Tapping the same task link again does not change the address, so no hashchange fires.
+    document.querySelectorAll<HTMLAnchorElement>('.tasks a').forEach((link) =>
+      link.addEventListener('click', () => { if (link.hash === location.hash) arrive(); }));
     wide.addEventListener('change', layout);
-    // Opening a section on a phone closes the one above it, which would leave
+    // Tapping a section title on a phone closes the one above it, which would leave
     // the reader part-way down the new section; bring its title back into view.
-    areas.forEach((area) =>
+    // Areas opened by a link or the Back button are scrolled by arrive() instead.
+    let tapped: HTMLDetailsElement | null = null;
+    areas.forEach((area) => {
+      area.querySelector('summary')?.addEventListener('click', () => { tapped = area; });
       area.addEventListener('toggle', () => {
         if (!area.open || wide.matches) return;
         mark(area.id);
-        const target = hashTarget();
-        const arrived = target !== area && area.contains(target) && inView(target);
-        if (area.getBoundingClientRect().top < 0 && !arrived) area.scrollIntoView();
-      }));
+        if (tapped === area && area.getBoundingClientRect().top < 0) area.scrollIntoView();
+        tapped = null;
+      });
+    });
   }
 </script>
 
