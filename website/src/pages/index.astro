@@ -1,220 +1,38 @@
 ---
-// GTM-WEBSITE-10 homepage ("Home C" from the owner's design canvas).
-// Order: opening → attendance story → three roles → heatmap → report card steps →
-// what it does not do → demo request. Wording lives in src/data/home.ts.
+// GTM-WEBSITE-13: the photo-led V2 homepage, restored at the owner's request on
+// 30 December 2026 with current app screens.
+// Section order follows the approved blueprint: hero → school-day strip →
+// two image-led feature splits → publication → roles → capabilities →
+// implementation → FAQ → demo CTA. All wording, including illustration text,
+// lives in src/data/home.ts; this file only composes sections.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { demoHref, site } from '../data/site';
-import { home, homeMeta } from '../data/home';
-
-const { opening, story, roles, heatmap, publishing, limits, closing } = home;
+import HeroProduct from '../components/home/HeroProduct.astro';
+import SchoolDayStrip from '../components/home/SchoolDayStrip.astro';
+import FeatureShowcase from '../components/home/FeatureShowcase.astro';
+import PublicationFlow from '../components/home/PublicationFlow.astro';
+import RolePreview from '../components/home/RolePreview.astro';
+import CapabilityGrid from '../components/home/CapabilityGrid.astro';
+import ImplementationSteps from '../components/home/ImplementationSteps.astro';
+import FaqPreview from '../components/home/FaqPreview.astro';
+import DemoCta from '../components/home/DemoCta.astro';
+import { site } from '../data/site';
+import { features, homeMeta } from '../data/home';
+import '../styles/home-v2.css';
 ---
 
-<BaseLayout title={site.wordmark} description={homeMeta.description}>
-  <div class="home">
-    <section class="opening">
-      <div class="wrap">
-        <div class="opening-copy">
-          <h1>{opening.heading}</h1>
-          <p>{opening.lead}</p>
-          <div class="actions">
-            <a class="btn btn-on-dark" href={demoHref}>{opening.primaryLabel}</a>
-            <a class="btn btn-ghost-dark" href="#attendance">{opening.secondaryLabel}</a>
-          </div>
-        </div>
-        <figure class="opening-shot">
-          <picture>
-            <source media="(max-width: 600px)" srcset={opening.image.narrow.src} width={opening.image.narrow.width} height={opening.image.narrow.height} />
-            <img src={opening.image.src} width={opening.image.width} height={opening.image.height} alt={opening.image.alt} fetchpriority="high" />
-          </picture>
-          <figcaption>{opening.caption}</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="story" id="attendance" aria-labelledby="attendance-heading">
-      <div class="wrap">
-        <div class="story-head">
-          <div>
-            <h2 id="attendance-heading">{story.heading}</h2>
-            <p>{story.text}</p>
-          </div>
-          <dl>
-            {story.terms.map((item) => <div><dt>{item.term}</dt><dd>{item.text}</dd></div>)}
-          </dl>
-        </div>
-        <ol>
-          {story.steps.map(({ title, text, frame, image }, i) => (
-            <li>
-              <div class="step-copy">
-                <span aria-hidden="true">{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-              <div class={`step-shot step-${frame}`}>
-                <picture>
-                  {'narrow' in image && image.narrow && <source media="(max-width: 600px)" srcset={image.narrow.src} width={image.narrow.width} height={image.narrow.height} />}
-                  <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" />
-                </picture>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p class="caption">{home.caption}</p>
-      </div>
-    </section>
-
-    <section class="roles">
-      <div class="wrap">
-        <h2>{roles.heading}</h2>
-        <ul class="role-list">
-          {roles.items.map((role) => (
-            <li>
-              <h3>{role.title}</h3>
-              <p>{role.text}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="more"><a href="/features/">{roles.linkLabel}</a></p>
-      </div>
-    </section>
-
-    <div class="panels">
-      <section class="panel panel-dark">
-        <div class="panel-copy">
-          <h2>{heatmap.heading}</h2>
-          <p>{heatmap.text}</p>
-        </div>
-        <div class="panel-chart">
-          <img src={heatmap.image.src} width={heatmap.image.width} height={heatmap.image.height} alt={heatmap.image.alt} loading="lazy" />
-        </div>
-      </section>
-      <p class="caption">{home.caption}</p>
-    </div>
-
-    <section class="publishing">
-      <div class="wrap">
-        <div class="publishing-head">
-          <h2>{publishing.heading}</h2>
-          <p>{publishing.text}</p>
-        </div>
-        <ol>
-          {publishing.steps.map((step, i) => (
-            <li class:list={{ live: i === publishing.steps.length - 1 }}>
-              <span aria-hidden="true">{i + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <section class="limits">
-      <div class="wrap">
-        <div>
-          <h2>{limits.heading}</h2>
-          <p>{limits.text}</p>
-        </div>
-        <ul>{limits.items.map((item) => <li>{item}</li>)}</ul>
-      </div>
-    </section>
-
-    <section class="closing">
-      <div class="wrap">
-        <h2>{closing.heading}</h2>
-        <a class="btn btn-on-dark" href={demoHref}>{closing.label}</a>
-      </div>
-    </section>
+<BaseLayout
+  title={site.wordmark}
+  description={homeMeta.description}
+>
+  <div class="home-v2">
+    <HeroProduct />
+    <SchoolDayStrip />
+    {features.map((feature) => <FeatureShowcase feature={feature} />)}
+    <PublicationFlow />
+    <RolePreview />
+    <CapabilityGrid />
+    <ImplementationSteps />
+    <FaqPreview />
+    <DemoCta />
   </div>
 </BaseLayout>
-
-<style>
-  .home { --pad: clamp(72px, 7.3vw, 104px); background: #fff; }
-  .home h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
-  .home h3 { margin: 0; }
-  :where(.home) p { margin: 0; }
-  :where(.home) :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
-  .home .btn { font-size: 1.05rem; min-height: 54px; padding: 12px 26px; }
-
-  .panel-chart img { display: block; width: 100%; height: auto; }
-
-  .opening { background: radial-gradient(circle at 78% 45%, rgb(27 181 168 / .34), transparent 46%) var(--ink); color: #fff; padding: clamp(44px, 5vw, 72px) 0; }
-  .opening .wrap { display: grid; gap: 44px; }
-  .opening h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.05; letter-spacing: -0.028em; text-wrap: balance; }
-  .opening-copy > p { max-width: 520px; margin: 24px 0 0; font-size: 1.25rem; line-height: 1.55; color: #c3ccd4; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  @media (min-width: 900px) {
-    .opening .wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
-  }
-  .opening-shot { margin: 0; }
-  .opening-shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px rgb(8 14 20 / .45); }
-  .opening-shot figcaption { margin-top: 16px; font-size: .94rem; line-height: 1.55; color: #c3ccd4; }
-
-  .story { padding: var(--pad) 0 0; scroll-margin-top: 70px; }
-  .story-head { display: flex; flex-wrap: wrap; gap: 32px 80px; }
-  .story-head > * { flex: 1 1 300px; min-width: 0; }
-  .story-head p { margin-top: 18px; font-size: 1.125rem; line-height: 1.65; color: var(--ink-soft); }
-  .story dl { margin: 0; border-bottom: 1px solid #c9d0ca; }
-  .story dl div { padding: 18px 0; border-top: 1px solid #c9d0ca; }
-  .story dt { font-size: 1.25rem; font-weight: 700; }
-  .story dd { margin: 6px 0 0; font-size: 1.06rem; line-height: 1.6; color: var(--ink-soft); }
-  .story ol { display: grid; gap: 24px; margin-top: clamp(40px, 4.5vw, 64px); }
-  .story li { display: grid; gap: 32px; padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 64px) 0; background: var(--brand-wash); border-radius: 20px; overflow: hidden; }
-  .step-copy span { font-size: 1.375rem; font-weight: 700; color: var(--brand-strong); }
-  .step-copy h3 { margin-top: 10px; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; }
-  .step-copy p { max-width: 460px; margin-top: 14px; font-size: 1.08rem; line-height: 1.65; color: #35414d; }
-  .step-shot { overflow: hidden; background: #f5f6f3; }
-  .step-shot img { display: block; width: 100%; height: auto; }
-  .step-phone { width: 100%; max-width: 320px; margin: 0 auto; border: 9px solid var(--ink); border-bottom: 0; border-radius: 36px 36px 0 0; }
-  .step-screen { border: 1px solid #c9d0ca; border-bottom: 0; border-radius: 14px 14px 0 0; }
-  .home .story .caption { margin-top: 20px; }
-  @media (min-width: 900px) {
-    .story li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 56px; }
-    .step-copy { align-self: center; padding-bottom: clamp(28px, 5vw, 64px); }
-  }
-
-  .roles { padding: var(--pad) 0; }
-  .roles h2 { max-width: 720px; }
-  .home .role-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 44px 32px; margin-top: clamp(40px, 4.5vw, 64px); }
-  .role-list li { border-top: 1px solid var(--ink); padding-top: 22px; }
-  .role-list h3 { font-size: 1.5rem; }
-  .role-list p { margin-top: 12px; font-size: 1.06rem; line-height: 1.65; color: var(--ink-soft); }
-  .home .more { margin-top: 40px; }
-  .more a { display: inline-block; padding: 10px 0; font-size: 1.06rem; font-weight: 700; }
-
-  .panels { display: flex; flex-direction: column; gap: 24px; max-width: 1360px; margin: 0 auto; padding: 0 var(--gutter) var(--pad); }
-  .panel { display: flex; flex-wrap: wrap; gap: 0 48px; padding: 0 clamp(24px, 5.8vw, 80px); border-radius: 20px; overflow: hidden; }
-  .panel-dark { background: var(--ink); color: #fff; }
-  .panel-copy { flex: 1 1 300px; align-self: center; padding: clamp(44px, 6vw, 88px) 0 clamp(32px, 6vw, 88px); }
-  .panel h2 { max-width: 520px; font-size: clamp(1.9rem, 3.3vw, 2.75rem); line-height: 1.14; }
-  .panel-copy p { max-width: 480px; margin-top: 20px; font-size: 1.125rem; line-height: 1.65; color: #35414d; }
-  .panel-dark .panel-copy p { color: #c3ccd4; }
-  .panel-chart { flex: 1.5 1 280px; align-self: center; margin: clamp(0px, 5vw, 72px) 0 clamp(44px, 5vw, 72px); padding: clamp(10px, 1.6vw, 22px); background: #fff; border-radius: 14px; }
-  .home .caption { margin: -4px 0 0; text-align: center; font-size: 0.875rem; color: var(--ink-soft); }
-
-  .publishing { background: #f5f6f3; padding: var(--pad) 0; }
-  .publishing-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 64px; }
-  .publishing-head h2 { flex: 1 1 300px; max-width: 600px; }
-  .publishing-head p { flex: 1 1 280px; max-width: 460px; font-size: 1.06rem; line-height: 1.65; color: var(--ink-soft); }
-  .publishing ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: clamp(36px, 4vw, 56px); }
-  .publishing li { padding: 26px 24px 28px; background: #fff; border: 1px solid var(--rule); border-radius: 14px; }
-  .publishing li span { font-size: 1.375rem; font-weight: 700; color: var(--ink-soft); }
-  .publishing li h3 { margin-top: 24px; font-size: 1.25rem; }
-  .publishing li p { margin-top: 8px; line-height: 1.55; color: var(--ink-soft); }
-  .publishing li.live { background: var(--brand); border-color: var(--brand); color: #fff; }
-  .publishing li.live :is(span, p) { color: #fff; }
-
-  .limits { padding: var(--pad) 0; }
-  .limits .wrap { display: flex; flex-wrap: wrap; gap: 36px 80px; }
-  .limits .wrap > div { flex: 1 1 280px; }
-  .limits h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
-  .limits p { max-width: 400px; margin-top: 16px; font-size: 1.06rem; color: var(--ink-soft); }
-  .limits ul { flex: 1.4 1 280px; font-size: 1.125rem; line-height: 1.5; }
-  .limits li { padding: 18px 0; border-top: 1px solid #c9d0ca; }
-  .limits li:last-child { border-bottom: 1px solid #c9d0ca; }
-
-  .closing { background: var(--brand-strong); color: #fff; padding: clamp(72px, 7vw, 96px) 0; }
-  .closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 64px; }
-  .closing h2 { flex: 1 1 300px; max-width: 640px; font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.1; }
-  .opening :focus-visible, .closing :focus-visible { outline-color: #fff; }
-</style>
