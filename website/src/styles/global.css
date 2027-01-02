@@ -1605,3 +1605,43 @@ tbody th {
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
 }
+
+/* Shorter phone pages (GTM-WEBSITE-18, owner feedback 2 January 2027).
+   .wide-only-block marks content that repeats elsewhere. */
+@media (max-width: 700px) {
+  .wide-only-block { display: none; }
+  .section { padding: 40px 0; }
+  .section-head { margin-bottom: 22px; }
+  .page-intro { padding: 36px 0; }
+  .page-intro-grid { gap: 24px; }
+  .page-intro-media .v2-photo img { aspect-ratio: 16 / 9; }
+  .cta-band { padding: 44px 0; }
+  .cta-band .btn-row { margin-top: 22px; }
+
+  /* Icon beside the title instead of above it */
+  .icon-card { padding: 18px; }
+  .icon-card, .tasks .icon-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 14px; align-items: start; }
+  .icon-card > * { grid-column: 2; }
+  .icon-card > .icon-card-head { grid-column: 1; margin: 0; }
+  .icon-card-symbol { width: 40px; height: 40px; }
+  .icon-card-tag { display: none; }
+  .icon-card h2, .icon-card h3 { margin: 6px 0 4px; }
+  .icon-card-summary { margin-bottom: 8px; }
+  .icon-card > ul, .icon-card > details, .icon-card > p:not(.icon-card-summary) { grid-column: 1 / -1; }
+  .feature-card-grid .icon-card { padding: 16px 18px 4px; }
+  .feature-card-grid { gap: 10px; }
+
+  .status-list { gap: 0; }
+  .status-list li { padding: 12px 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; }
+  .status-list .status-pill { padding: 0; background: none; font-weight: 400; }
+
+  /* Steps as plain rows, not boxes */
+  .journey { padding: 20px; }
+  .journey .steps li { min-height: 0; padding: 10px 0 10px 46px; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; }
+  .journey .steps li::before { left: 0; top: 12px; width: 32px; height: 32px; }
+  .journey .steps { gap: 0; }
+
+  .site-footer .footer-grid { gap: 16px; }
+  .site-footer .footer-grid > :not(:first-child) { grid-column: 1 / -1; }
+  .site-footer .footer-grid ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+}
