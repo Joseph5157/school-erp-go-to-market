@@ -17,7 +17,7 @@ Roles used below: **Owner** (business owner and final decision-maker), **Web lea
 
 | # | Gate | Owner | Evidence required | Status | Decision record |
 |---|---|---|---|---|---|
-| 1 | Final company and product names | Owner | Written decision on company name, product name and how the product is referred to in copy; name-availability check if wanted | Pending | |
+| 1 | Final company and product names | Owner | Written decision on company name, product name and how the product is referred to in copy; name-availability check if wanted | Draft evidence | 2 January 2027: owner chose **Everclass Technologies** for the company; product stays Everclass ERP. Company-name (MCA) and trademark searches not done |
 | 2 | Logo and identity assets | Owner | Approved logo files imported into `brand/logos/`, logo rules added to `brand/brand-guidelines.md`, favicon and social image derived from them; provisional wordmark replaced | Pending | |
 | 3 | Website copy approval | Owner, with Product lead | Copy-review log (`website/COPY-REVIEW.md`) resolved; every claim re-checked against the current feature catalogue and a deployed build; owner sign-off per page | Draft evidence | |
 | 4 | Contact email, telephone/WhatsApp and address | Owner | Approved, monitored business contact channels; decision on whether a postal address is shown; "Areas served" confirmed | Draft evidence | 2 January 2027: owner supplied one number for phone and WhatsApp, and chose Andhra Pradesh only. Email, address and who answers calls still open |

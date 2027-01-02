@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/home/Icon.astro';
 import Photo from '../components/home/Photo.astro';
-import { phone, whatsapp } from '../data/site';
+import { phone, site, whatsapp } from '../data/site';
 import { meetingPhoto } from '../data/photos';
 
 // Enquiries are by phone or WhatsApp. This page deliberately has no form and collects no
@@ -85,6 +85,7 @@ import { meetingPhoto } from '../data/photos';
         </p>
       </div>
       <ul class="contact-status-line" aria-label="Contact details">
+        <li><span>Company</span><strong>{site.company}</strong></li>
         <li><span>Phone</span><strong><a href={phone.href}>{phone.label}</a></strong></li>
         <li><span>WhatsApp</span><strong><a href={whatsapp.href}>{phone.label}</a></strong></li>
         <li><span>Area served</span><strong>Andhra Pradesh</strong></li>

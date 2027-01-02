@@ -6,6 +6,9 @@ export const site = {
   // Product name decided 2026-11-15. Logo files provided by the owner 2026-11-18
   // (brand/logos/); the mark is shown unchanged beside the name (LogoMark.astro).
   wordmark: 'Everclass ERP',
+  // Chosen by the owner 2027-01-02. Not confirmed as a registered name: do not
+  // add Pvt Ltd, LLP or a trademark sign.
+  company: 'Everclass Technologies',
   titleSuffix: 'Everclass ERP (draft)',
 };
 

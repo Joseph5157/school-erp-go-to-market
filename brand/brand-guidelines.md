@@ -1,6 +1,6 @@
 # Brand Guidelines: Graphite & Institutional Green
 
-Status: **Draft**. The palette name and collateral typography were approved by the owner on 2026-11-09. The product name **Everclass ERP** was decided by the owner on 2026-11-15. The company name and approved logo assets remain pending.
+Status: **Draft**. The palette name and collateral typography were approved by the owner on 2026-11-09. The product name **Everclass ERP** was decided by the owner on 2026-11-15. The company name **Everclass Technologies** was chosen by the owner on 2027-01-02, with name and trademark checks still to do. Approved logo assets remain pending.
 
 ## 1. Source of truth
 
@@ -189,7 +189,7 @@ Approved by the owner on 2026-11-09:
 
 Still pending:
 
-1. Final company name (product name decided: **Everclass ERP**)
+1. Company-name and trademark checks for **Everclass Technologies** (product name decided: **Everclass ERP**)
 2. Formal approval of the logo files provided on 2026-11-18, plus clear-space, minimum-size and misuse rules
 3. Any formal colour-usage ratio
 4. Telugu marketing-copy conventions
