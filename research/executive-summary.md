@@ -29,6 +29,8 @@
 
 ## Recommendation (conditional, for owner decision)
 
+> **Owner decision, 2 January 2027:** sell in **Andhra Pradesh only**. This replaces the Telangana-first suggestion below. The Telangana figures stay as background.
+
 1. **Leading hypothesis: start validation with medium schools (501–1,000) in Telangana**, where our academic workflows may matter most and price competition appears less extreme.
 2. **Keep schools under 500 students in comparative discovery** alongside medium schools. Test whether they would adopt any system without fees, and how they react to a setup-plus-support model. Whether to pursue sales with them is an open owner decision.
 3. **Decide the fee-management direction**, which remains undecided. Options include scoping fee management, partnering with a fee tool, or targeting schools that keep fees elsewhere. This research authorises no product development or pricing.

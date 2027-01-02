@@ -20,7 +20,7 @@ Roles used below: **Owner** (business owner and final decision-maker), **Web lea
 | 1 | Final company and product names | Owner | Written decision on company name, product name and how the product is referred to in copy; name-availability check if wanted | Pending | |
 | 2 | Logo and identity assets | Owner | Approved logo files imported into `brand/logos/`, logo rules added to `brand/brand-guidelines.md`, favicon and social image derived from them; provisional wordmark replaced | Pending | |
 | 3 | Website copy approval | Owner, with Product lead | Copy-review log (`website/COPY-REVIEW.md`) resolved; every claim re-checked against the current feature catalogue and a deployed build; owner sign-off per page | Draft evidence | |
-| 4 | Contact email, telephone/WhatsApp and address | Owner | Approved, monitored business contact channels; decision on whether a postal address is shown; "Areas served" confirmed | Draft evidence | 2 January 2027: owner supplied the phone number and chose Andhra Pradesh only. Email, WhatsApp, address and who answers calls still open |
+| 4 | Contact email, telephone/WhatsApp and address | Owner | Approved, monitored business contact channels; decision on whether a postal address is shown; "Areas served" confirmed | Draft evidence | 2 January 2027: owner supplied one number for phone and WhatsApp, and chose Andhra Pradesh only. Email, address and who answers calls still open |
 | 5 | Domain selection and ownership | Owner | Chosen domain registered in the business's own account (not a personal or vendor account); registrar access, renewal owner and DNS ownership documented | Pending | |
 | 6 | Hosting and deployment architecture | Owner, with Web lead | Written choice of static host, account holder, how deployments are triggered (manual or from `main`), rollback method, TLS, security headers and cost owner | Pending | |
 | 7 | Privacy notice and legal review | Legal adviser, then Owner | Privacy notice covering any personal data the site collects (none today), cookies, hosting-provider logs and contact handling; legal review of all public claims, including the DPDP wording | Pending | |
@@ -73,4 +73,4 @@ Rollback: redeploy the previous commit, or restore `noindex` and `Disallow: /` a
 
 ## Deliberately absent today
 
-No forms, analytics, cookies, third-party requests, email or WhatsApp links, domain, hosting, canonical or social tags, and no price amounts or claims about service levels, licensing or unsupported features.
+No forms, analytics, cookies, third-party requests, email links, domain, hosting, canonical or social tags, and no price amounts or claims about service levels, licensing or unsupported features.

@@ -3,10 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/home/Icon.astro';
 import Photo from '../components/home/Photo.astro';
-import { phone } from '../data/site';
+import { phone, whatsapp } from '../data/site';
 import { meetingPhoto } from '../data/photos';
 
-// Enquiries are by phone. This page deliberately has no form and collects no
+// Enquiries are by phone or WhatsApp. This page deliberately has no form and collects no
 // personal details. Do not invent other numbers, addresses or domains.
 
 ---
@@ -19,7 +19,10 @@ import { meetingPhoto } from '../data/photos';
     title="Request a demo or discuss your requirements"
     lead="Choose the conversation that suits where your school is today. Both start with your priorities, not a sales script."
   >
-    <p class="mt-lg"><a class="btn btn-primary" href={phone.href}>Call {phone.label}</a></p>
+    <div class="btn-row mt-lg">
+      <a class="btn btn-primary" href={phone.href}>Call {phone.label}</a>
+      <a class="btn btn-secondary" href={whatsapp.href}>{whatsapp.label}</a>
+    </div>
     <nav aria-label="Enquiry options">
       <ul class="jump-links">
         <li><a href="#request-a-demo">Request a demo</a></li>
@@ -42,7 +45,7 @@ import { meetingPhoto } from '../data/photos';
           executive version or a longer, detailed session can be arranged, subject to scheduling and demo readiness.
         </p>
         <ol class="steps">
-          <li><h3>Get in touch</h3><p>Call <a href={phone.href}>{phone.label}</a> and ask for a demo.</p></li>
+          <li><h3>Get in touch</h3><p>Call or <a href={whatsapp.href}>WhatsApp</a> <a href={phone.href}>{phone.label}</a> and ask for a demo.</p></li>
           <li><h3>Agree a time and audience</h3><p>Management only, or with office staff and teachers.</p></li>
           <li><h3>See the product</h3><p>Admissions, attendance, assessments, publication and the guardian portal.</p></li>
           <li><h3>Decide next steps</h3><p>If it looks like a fit, move to a requirements discussion.</p></li>
@@ -75,14 +78,15 @@ import { meetingPhoto } from '../data/photos';
   <section class="section section-white" id="contact-details" aria-labelledby="contact-heading">
     <div class="wrap contact-details-layout">
       <div>
-        <h2 id="contact-heading">Call us to start</h2>
+        <h2 id="contact-heading">Call or WhatsApp us to start</h2>
         <p class="muted">
-          One call is enough to arrange a demo or ask about your school’s requirements. This website has no form and
+          One call or message is enough to arrange a demo or ask about your school’s requirements. This website has no form and
           does not collect any information.
         </p>
       </div>
       <ul class="contact-status-line" aria-label="Contact details">
         <li><span>Phone</span><strong><a href={phone.href}>{phone.label}</a></strong></li>
+        <li><span>WhatsApp</span><strong><a href={whatsapp.href}>{phone.label}</a></strong></li>
         <li><span>Area served</span><strong>Andhra Pradesh</strong></li>
       </ul>
     </div>

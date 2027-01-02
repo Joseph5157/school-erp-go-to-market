@@ -56,13 +56,14 @@ We did not see another vendor lead with controlled publication or with absent ve
 
 ### Owner answers, 2 January 2027
 
-- **Area:** the website is for Andhra Pradesh only. This differs from the November suggestion to start in Telangana; the other research and sales files have not been changed.
-- **Contact:** a phone number is now on the website. Email, WhatsApp and address are open.
+- **Area:** the website is for Andhra Pradesh only. This replaces the November suggestion to start in Telangana. Sales, social, deck and brand guidance now say Andhra Pradesh; the November research keeps its figures, with a note.
+- **Contact:** one number for phone and WhatsApp is now on the website. Email and address are open.
+- **Fees:** the owner asked for suggested wording. The home page now says fees are not included today, in the capability section and as the first question, without a date.
 - **Pricing:** the home page now explains how pricing works, without amounts.
 
 ### Owner decision list
 
 1. **Contact route (answered).** "Request a demo" led to a page with no phone, WhatsApp, email or form (readiness gates 4 and 8).
-2. **Fees.** Every compared vendor advertises fees. Ours are in development and not available. The home page says so only in its last question; decide whether to say it earlier, without a date.
+2. **Fees (wording suggested, awaiting approval).** Every compared vendor advertises fees. Ours are in development and not available. The home page said so only in its last question.
 3. **Trust.** A named company, a real pilot school with permission, and a short demo video would be honest substitutes for customer counts.
 4. **Pricing (answered).** Fedena, Campus 365 and ScholaBook publish prices. The question was whether to explain how ours works.

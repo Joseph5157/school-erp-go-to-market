@@ -2,7 +2,7 @@
 // How pricing works: the four parts of a quotation. No amounts are shown
 // because none are approved. Wording comes from src/data/home.ts.
 import SectionIntro from './SectionIntro.astro';
-import { phone } from '../../data/site';
+import { phone, whatsapp } from '../../data/site';
 import { pricingIntro, pricingNote, pricingParts } from '../../data/home';
 ---
 
@@ -20,7 +20,10 @@ import { pricingIntro, pricingNote, pricingParts } from '../../data/home';
     </ul>
     <div class="v2-pricing-foot">
       <p><strong>{pricingNote.title}</strong> {pricingNote.text}</p>
-      <a class="v2-btn v2-btn-primary" href={phone.href}>{pricingNote.callLabel}: {phone.label}</a>
+      <div class="v2-pricing-actions">
+        <a class="v2-btn v2-btn-primary" href={phone.href}>{pricingNote.callLabel}: {phone.label}</a>
+        <a class="v2-btn v2-btn-secondary" href={whatsapp.href}>{whatsapp.label}</a>
+      </div>
     </div>
   </div>
 </section>

@@ -2,7 +2,7 @@
 
 > **Draft — Internal review only.** GTM-OUTREACH-01, 2026-11-10. Nothing here has been sent, published or scheduled. Every message is a draft for a person to review, adapt and send by hand, one school at a time.
 
-This kit helps the team introduce the product to private schools in Telangana and Andhra Pradesh (around 300–2,000 students). It sits between first contact and the existing commercial package in [`../proposals/`](../proposals/).
+This kit helps the team introduce the product to private schools in Andhra Pradesh (around 300–2,000 students). It sits between first contact and the existing commercial package in [`../proposals/`](../proposals/).
 
 ## Read these first
 

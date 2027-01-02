@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Explain, in plain terms, what the product does for a private school, one workflow at a time. Leaders of private schools in Telangana and Andhra Pradesh are the audience. The aim is to start conversations that lead to a demonstration request, not to make claims.
+Explain, in plain terms, what the product does for a private school, one workflow at a time. Leaders of private schools in Andhra Pradesh are the audience. The aim is to start conversations that lead to a demonstration request, not to make claims.
 
 ## Posts
 

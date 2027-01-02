@@ -85,7 +85,7 @@ Remaining limitations:
 
 ## Scope and security
 
-- Audience: private-school owners, principals and administrators in Telangana and Andhra Pradesh.
+- Audience: private-school owners, principals and administrators in Andhra Pradesh.
 - Do not claim fees, online payments, bulk rollover, automatic WhatsApp API delivery, native apps, offline operation, transfer certificates, or multi-school SaaS as implemented.
 - No credentials, private school records, customer-specific quotations, contact data, or real student/guardian images belong in the repository.
 - Keep identity fields unfilled and do not publish the deck before the owner approves the brand and brochure style.

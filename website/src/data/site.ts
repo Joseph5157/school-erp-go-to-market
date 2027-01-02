@@ -9,9 +9,14 @@ export const site = {
   titleSuffix: 'Everclass ERP (draft)',
 };
 
-// Enquiry number supplied by the owner on 2 January 2027. scripts/check-site.mjs
-// allows this number only; change both together.
+// Enquiry number supplied by the owner on 2 January 2027, for calls and
+// WhatsApp. scripts/check-site.mjs allows these two links only; change both
+// files together.
 export const phone = { href: 'tel:+918885736702', label: '88857 36702' };
+export const whatsapp = {
+  href: 'https://wa.me/918885736702?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Everclass%20ERP.',
+  label: 'WhatsApp us',
+};
 
 export const nav = [
   { href: '/features/', label: 'Features' },

@@ -25,7 +25,7 @@ Dates use `YYYY-MM-DD`. Keep free-text fields short and factual.
 | `date_added` | Date the lead was added | `2026-11-10` |
 | `school_name` | School name | — |
 | `city_district` | City or district | — |
-| `state` | `Telangana` or `Andhra Pradesh` | `Telangana` |
+| `state` | `Andhra Pradesh` (the only area served) | `Andhra Pradesh` |
 | `segment` | `small` (300–500), `medium` (501–1,000), `larger` (1,001–2,000), `outside` | `medium` |
 | `approx_students` | Approximate number, as told by the school | — |
 | `board_affiliation` | Board or affiliation, if known | — |

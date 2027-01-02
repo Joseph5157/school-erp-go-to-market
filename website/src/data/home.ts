@@ -265,6 +265,13 @@ export const capabilitiesIntro: Intro = {
   link: { href: '/features/#not-included', label: 'See what is not in the current product' },
 };
 
+// Said here, before a school asks (GTM-RESEARCH-02). No date: fees are in
+// development and the owner has not approved one.
+export const feesNote = {
+  title: 'Fees are not included today.',
+  text: 'Keep your present fee register or software, and use Everclass for admissions, attendance, marks and report cards.',
+};
+
 // Dark call-to-action card that closes the capability grid.
 export const capabilitiesCta = {
   heading: 'See how it fits your school',
@@ -343,6 +350,10 @@ export const faqIntro: Intro = {
 
 export const homeFaqs: Faq[] = [
   {
+    q: 'Does it handle fees and online payments?',
+    a: 'Not today. Fee collection, receipts and online payments are not part of the product. Your school can keep its present fee register or software and use Everclass for admissions, attendance, marks and report cards.',
+  },
+  {
     q: 'Is it one shared service used by many schools?',
     a: 'No. Each school has its own installation, configured for that school.',
   },
@@ -357,10 +368,6 @@ export const homeFaqs: Faq[] = [
   {
     q: 'Is there a mobile app? Does it work offline?',
     a: 'There is no native Android or iOS app. It works in the phone’s browser and can be added to the home screen on supported devices. It needs an internet connection.',
-  },
-  {
-    q: 'Does it handle fees and online payments?',
-    a: 'No. Fees and online payment collection are not part of the current product.',
   },
 ];
 

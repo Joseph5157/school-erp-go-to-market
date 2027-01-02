@@ -1,5 +1,5 @@
 ---
-import { site, nav, demoHref, phone, pricingHref, requirementsHref } from '../data/site';
+import { site, nav, demoHref, phone, pricingHref, requirementsHref, whatsapp } from '../data/site';
 import LogoMark from './LogoMark.astro';
 ---
 
@@ -28,6 +28,7 @@ import LogoMark from './LogoMark.astro';
         <h2>Talk to us</h2>
         <ul>
           <li><a href={phone.href}>Call {phone.label}</a></li>
+          <li><a href={whatsapp.href}>{whatsapp.label}</a></li>
           <li><a href={demoHref}>Request a demo</a></li>
           <li><a href={requirementsHref}>Discuss your requirements</a></li>
         </ul>
