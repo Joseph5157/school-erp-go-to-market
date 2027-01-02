@@ -1,0 +1,65 @@
+---
+// Website and web app services. AP Teacher Desk is the owner's own site; see
+// src/data/websites.ts for how it may be described.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import IconCard from '../components/IconCard.astro';
+import ProductShot from '../components/home/ProductShot.astro';
+import { phone } from '../data/site';
+import { teacherDeskDesktop, teacherDeskHref, teacherDeskPhone, websiteWhatsapp } from '../data/websites';
+---
+
+<BaseLayout
+  title="School websites"
+  description="We design and build websites for schools in Andhra Pradesh, and custom web apps. See AP Teacher Desk, a site we own and run."
+>
+  <PageIntro
+    title="Websites for Andhra Pradesh schools"
+    lead="We design and build school websites and custom web apps. You can have one with or without Everclass ERP."
+  >
+    <div class="btn-row mt-lg">
+      <a class="btn btn-primary" href={phone.href}>Call {phone.label}</a>
+      <a class="btn btn-secondary" href={websiteWhatsapp.href}>{websiteWhatsapp.label}</a>
+    </div>
+    <div class="only-wide" slot="media"><ProductShot shot={teacherDeskDesktop} /></div>
+  </PageIntro>
+
+  <section class="section section-white" aria-labelledby="example-heading">
+    <div class="wrap">
+      <div class="feature-group-lead">
+        <div class="feature-group-copy">
+          <h2 id="example-heading">See our work: AP Teacher Desk</h2>
+          <p>
+            We built this site and run it ourselves. It helps Andhra Pradesh teachers find government orders, service
+            rules and useful tools.
+          </p>
+          <ul class="check-list mt-lg">
+            <li>English and Telugu on the same page</li>
+            <li>Orders and notices listed by date, with search</li>
+            <li>Calculators for income tax, DA arrears and pay fixation</li>
+            <li>A calendar of last dates, exams and school holidays</li>
+            <li>A phone layout with its own menu</li>
+          </ul>
+          <p class="mt-lg"><a class="task-link" href={teacherDeskHref}>Visit AP Teacher Desk</a></p>
+        </div>
+        <div class="feature-group-visual"><ProductShot shot={teacherDeskPhone} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-heading">What we can build for you</h2>
+        <p>We write down what you need and give you a quotation before work starts.</p>
+      </div>
+      <div class="grid grid-3">
+        <IconCard icon="notice" title="School website" summary="Pages for parents and new admissions, such as about the school, notices, photos and contact details. You choose what goes in." />
+        <IconCard icon="setup" title="Custom web app" summary="A tool for a job your present software does not do. Tell us the job, and we will say whether we can build it." />
+        <IconCard icon="report" title="Everclass ERP" summary="Our software for admissions, attendance, marks and report cards. It is quoted separately from a website.">
+          <a class="task-link" href="/features/">See the features</a>
+        </IconCard>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

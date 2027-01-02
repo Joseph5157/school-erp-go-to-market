@@ -1,6 +1,6 @@
 # Everclass ERP — School Requirements Capture Sheet
 
-**Status: Draft.** Client discovery worksheet for the initial Telangana / Andhra Pradesh private-school market (typically around 300–2,000 students). This is an **unfilled template**: completed customer forms and contact information must be stored securely **outside this Git repository**.
+**Status: Draft.** Client discovery worksheet for the initial Andhra Pradesh private-school market (typically around 300–2,000 students). This is an **unfilled template**: completed customer forms and contact information must be stored securely **outside this Git repository**.
 
 **Purpose:** identify present workflows, critical school needs, configuration, additional development, onboarding dependencies and commercial requirements **before** a quotation is issued.
 

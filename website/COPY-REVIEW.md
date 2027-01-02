@@ -47,7 +47,7 @@ These are wording decisions for the draft. They do not approve the copy (Gate 3 
 
 | Item | Where | Question |
 |---|---|---|
-| "Areas served: Telangana and Andhra Pradesh" | Contact | Confirm this is the public service area (Gate 4) |
+| Area served | Contact | Answered by the owner on 2 January 2027: Andhra Pradesh only |
 | "Our implementation team" responsibilities | Implementation | Confirm the team description and the training offer before publication |
 | Product name "Everclass ERP" | Everywhere | Provisional until Gate 1 |
 | Same-day absence alerts as a WhatsApp Assist example | Home, FAQ | Catalogue item M09 06; re-verify on the deployed build |

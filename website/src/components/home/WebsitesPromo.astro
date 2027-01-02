@@ -1,0 +1,19 @@
+---
+// Second service, kept to one section so Everclass ERP stays the main message.
+import ProductShot from './ProductShot.astro';
+import { teacherDeskDesktop, teacherDeskPhone, websitesPromo } from '../../data/websites';
+---
+
+<section class="v2-section v2-feature-section" aria-labelledby="v2-websites-heading">
+  <div class="wrap v2-feature-row">
+    <div class="v2-feature-copy">
+      <h2 id="v2-websites-heading">{websitesPromo.heading}</h2>
+      <p>{websitesPromo.text}</p>
+      <a class="v2-inline-link" href={websitesPromo.link.href}>{websitesPromo.link.label}</a>
+    </div>
+    <div class="v2-feature-visual">
+      <div class="only-wide"><ProductShot shot={teacherDeskDesktop} /></div>
+      <div class="only-phone"><ProductShot shot={teacherDeskPhone} /></div>
+    </div>
+  </div>
+</section>

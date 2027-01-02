@@ -2,6 +2,8 @@
 
 > **Draft — Internal review only.** GTM-RESEARCH-01, accessed 2026-11-10. Compares our documented product with the verified findings in [`competitors/`](competitors/competitor-landscape.md) and [`market/`](market/telangana-andhra-pradesh.md). Source IDs refer to the [source register](competitors/source-register.md). Our product is described from the [feature catalogue](../docs/product/feature-catalogue.md), which is a documented baseline and has not been independently verified on live staging. **Nothing here claims our product is superior.**
 
+> **Update, 2 January 2027 (GTM-RESEARCH-02):** ScholaBook's home page now also advertises a parent and staff mobile app, exams and report cards, and attendance, which were NPV here. Advertised mobile apps are therefore **7 of 7**, not 6 of 7 (app-store listings for ScholaBook not checked). Entab is now part of Nelnet. The tables below remain the 10 November 2026 snapshot. See the [website design review](competitors/website-design-review.md).
+
 ## 1. How competitors sell (publicly observable)
 
 Only what can be seen on public pages. We have no evidence of any vendor's internal sales strategy.

@@ -74,22 +74,33 @@ export const shots = {
     caption: shotCaption,
     frame: 'phone',
   },
+  // Phone hero: the same guardian screen, cropped by CSS to its top card.
+  guardianTop: {
+    src: '/images/product/guardian-home.webp',
+    width: 640,
+    height: 1385,
+    alt: 'Guardian portal on a phone: a demo child’s attendance of 97.4% and a link to the latest Term 1 report card.',
+    caption: shotCaption,
+    frame: 'phone',
+  },
 } satisfies Record<string, Shot>;
 
 
 // Page metadata --------------------------------------------------------------
 export const homeMeta = {
   description:
-    'School administration for private schools in Telangana and Andhra Pradesh: admissions, attendance, assessments, report cards and a guardian portal in one connected record.',
+    'School management software for private schools in Andhra Pradesh: admissions, attendance, assessments, report cards and a guardian portal in one connected record.',
 };
 
 // 01 Hero -------------------------------------------------------------------
 export const hero = {
-  eyebrow: 'Private schools in Telangana & Andhra Pradesh',
-  heading: 'A clearer way to run your school',
-  lead: 'From admission to published report cards, keep everyday school work connected.',
-  // Left out on phones, where the roles section says the same.
-  leadMore: 'Administrators, teachers and guardians see information according to their roles.',
+  // The first screen names the category and region in plain words: most
+  // competitors do (research/competitors/website-design-review.md).
+  eyebrow: 'For Andhra Pradesh',
+  heading: 'School management software for private schools',
+  lead: 'Marks stay private until your school publishes them. Absent students and registers not yet taken are shown separately.',
+  // Left out on phones to keep the first screen short.
+  leadMore: 'From admission to report cards, everyday school work stays connected.',
   primaryLabel: 'Request a demo',
   secondary: { href: '/features/', label: 'Explore the features' },
   note: 'A dedicated installation, configured for each school’s classes, terms and policies.',
@@ -254,6 +265,13 @@ export const capabilitiesIntro: Intro = {
   link: { href: '/features/#not-included', label: 'See what is not in the current product' },
 };
 
+// Said here, before a school asks (GTM-RESEARCH-02). No date: fees are in
+// development and the owner has not approved one.
+export const feesNote = {
+  title: 'Fees are not included today.',
+  text: 'Keep your present fee register or software, and use Everclass for admissions, attendance, marks and report cards.',
+};
+
 // Dark call-to-action card that closes the capability grid.
 export const capabilitiesCta = {
   heading: 'See how it fits your school',
@@ -301,6 +319,27 @@ export const onboardingNote = {
   text: 'Use it on office computers and phones; it needs an internet connection. WhatsApp Assist prepares messages for consenting guardians, and staff send each one.',
 };
 
+// Pricing ------------------------------------------------------------------
+// Explains the model only (sales/pricing/pricing-framework.md, C1-C6). No
+// amounts: the owner has not approved any.
+export const pricingIntro: Intro = {
+  heading: 'How pricing works',
+  lead: 'Contact us for pricing. You get a written quotation for your school, with each part shown separately.',
+};
+
+export const pricingParts = [
+  { when: 'One time', title: 'Setup', text: 'Setting up your school’s installation, importing your first records and training your staff.' },
+  { when: 'Every year', title: 'Support and maintenance', text: 'Help for your staff and updates to keep the system running. Starts after setup.' },
+  { when: 'Shown separately', title: 'Hosting', text: 'The cost of the server your installation runs on. Your proposal says what it costs and who pays for it.' },
+  { when: 'Only if you need it', title: 'Extra work', text: 'Anything new built for your school. It is written down and quoted before work starts.' },
+];
+
+export const pricingNote = {
+  title: 'What changes the amount?',
+  text: 'Mainly the number of students, the condition of your current records, the training you need and how you want it hosted.',
+  callLabel: 'Call for pricing',
+};
+
 // 08 FAQ --------------------------------------------------------------------
 export type Faq = { q: string; a: string };
 
@@ -310,6 +349,10 @@ export const faqIntro: Intro = {
 };
 
 export const homeFaqs: Faq[] = [
+  {
+    q: 'Does it handle fees and online payments?',
+    a: 'Not today. Fee collection, receipts and online payments are not part of the product. Your school can keep its present fee register or software and use Everclass for admissions, attendance, marks and report cards.',
+  },
   {
     q: 'Is it one shared service used by many schools?',
     a: 'No. Each school has its own installation, configured for that school.',
@@ -325,10 +368,6 @@ export const homeFaqs: Faq[] = [
   {
     q: 'Is there a mobile app? Does it work offline?',
     a: 'There is no native Android or iOS app. It works in the phone’s browser and can be added to the home screen on supported devices. It needs an internet connection.',
-  },
-  {
-    q: 'Does it handle fees and online payments?',
-    a: 'No. Fees and online payment collection are not part of the current product.',
   },
 ];
 

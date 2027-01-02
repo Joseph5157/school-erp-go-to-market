@@ -1,0 +1,29 @@
+---
+// How pricing works: the four parts of a quotation. No amounts are shown
+// because none are approved. Wording comes from src/data/home.ts.
+import SectionIntro from './SectionIntro.astro';
+import { phone, whatsapp } from '../../data/site';
+import { pricingIntro, pricingNote, pricingParts } from '../../data/home';
+---
+
+<section class="v2-section v2-pricing" id="pricing" aria-labelledby="v2-pricing-heading">
+  <div class="wrap">
+    <SectionIntro id="v2-pricing-heading" intro={pricingIntro} />
+    <ul class="v2-pricing-parts">
+      {pricingParts.map((p) => (
+        <li>
+          <span class="v2-pricing-when">{p.when}</span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="v2-pricing-foot">
+      <p><strong>{pricingNote.title}</strong> {pricingNote.text}</p>
+      <div class="v2-pricing-actions">
+        <a class="v2-btn v2-btn-primary" href={phone.href}>{pricingNote.callLabel}: {phone.label}</a>
+        <a class="v2-btn v2-btn-secondary" href={whatsapp.href}>{whatsapp.label}</a>
+      </div>
+    </div>
+  </div>
+</section>

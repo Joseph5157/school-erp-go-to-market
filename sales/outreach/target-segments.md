@@ -4,7 +4,7 @@
 
 ## Who we approach
 
-Private schools in Telangana and Andhra Pradesh, roughly 300–2,000 students, that run their own academic administration.
+Private schools in Andhra Pradesh, roughly 300–2,000 students, that run their own academic administration.
 
 We speak to **people who can decide or recommend**: the school owner or correspondent, management committee members, the principal, and administrators the school authorises to evaluate software. Teachers and parents are users, not buyers. Do not approach them to sell.
 

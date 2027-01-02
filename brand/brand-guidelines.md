@@ -128,7 +128,7 @@ The voice should be:
 - Dependable — state exactly what the system does
 - Practical — connect features to daily school work
 - Respectful — never blame staff, teachers, parents or students
-- Local — use Indian English and support Telangana and Andhra Pradesh context where relevant
+- Local — use Indian English and support Andhra Pradesh context where relevant
 
 Prefer:
 

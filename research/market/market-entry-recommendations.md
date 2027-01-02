@@ -2,6 +2,8 @@
 
 > **Draft — Internal review only.** GTM-RESEARCH-01, 2026-11-10. An internal recommendation for owner review, based on [market data](telangana-andhra-pradesh.md), [segmentation](school-segmentation.md), the [competitor landscape](../competitors/competitor-landscape.md) and [positioning](../positioning-and-feature-gaps.md). **It authorises no outreach, campaign, price or product commitment.** Any contact with schools follows the [outreach controls](../../sales/outreach/privacy-and-outreach-controls.md) and needs the owner's go-ahead.
 
+> **Owner decision, 2 January 2027:** sell in **Andhra Pradesh only**. This replaces the Telangana-first suggestion below. The Telangana figures stay as background.
+
 ## Summary of the recommendation
 
 | Question | Recommendation | Confidence |

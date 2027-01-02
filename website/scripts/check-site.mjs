@@ -12,7 +12,7 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
-const EXPECTED_PAGES = ['index.html', 'features/index.html', 'who-its-for/index.html', 'implementation/index.html', 'faq/index.html', 'contact/index.html', '404.html'];
+const EXPECTED_PAGES = ['index.html', 'features/index.html', 'who-its-for/index.html', 'implementation/index.html', 'faq/index.html', 'contact/index.html', 'school-websites/index.html', '404.html'];
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -57,6 +57,16 @@ const visibleText = (html) =>
     .replace(/&#39;|&rsquo;|’/g, "'")
     .replace(/\s+/g, ' ');
 
+// The one enquiry number the owner supplied (2 January 2027; src/data/site.ts).
+const APPROVED_TEL = 'tel:+918885736702';
+const APPROVED_WHATSAPP = 'https://wa.me/918885736702?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Everclass%20ERP.';
+const APPROVED_WEBSITE_WHATSAPP = 'https://wa.me/918885736702?text=Hello%2C%20I%20would%20like%20a%20website%20for%20my%20school.';
+// The owner's own website, shown as an example of our work.
+const APPROVED_EXAMPLE = 'https://www.aphighschools.in/';
+const APPROVED_LINKS = [APPROVED_TEL, APPROVED_WHATSAPP, APPROVED_WEBSITE_WHATSAPP, APPROVED_EXAMPLE];
+const withoutApprovedLinks = (html) => APPROVED_LINKS.reduce((h, link) => h.replaceAll(` href="${link}"`, ''), html);
+const APPROVED_PHONE = '88857 36702';
+
 // Positive claims of unsupported features that the site must never make.
 const FORBIDDEN_CLAIMS = [
   /\bpay (your |school )?fees online\b/i,
@@ -94,14 +104,14 @@ for (const [name, html] of pages) {
 
   // Enquiry rules: no forms, no data collection, no invented contact details
   if (/<form\b|<input\b|<textarea\b|<select\b/i.test(html)) fail(name, 'forms and input fields are not allowed in this draft');
-  if (/(mailto:|tel:|sms:|wa\.me|api\.whatsapp)/i.test(html)) fail(name, 'contact links are not allowed until details are approved');
+  if (/(mailto:|tel:|sms:|wa\.me|api\.whatsapp)/i.test(withoutApprovedLinks(html))) fail(name, 'contact link other than the approved phone and WhatsApp links');
   const text = visibleText(html);
   if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) fail(name, 'email address found');
-  if (/(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/.test(text)) fail(name, 'phone number found');
+  if (/(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/.test(text.replaceAll(APPROVED_PHONE, ''))) fail(name, 'phone number other than the approved one');
   if (/\bwww\.|\.(com|in|co\.in|org|net)\b/i.test(text)) fail(name, 'domain-like text found');
 
   // External resources and tracking
-  for (const m of html.matchAll(/\s(?:src|href)="(https?:)?\/\/[^"]*"/g)) fail(name, `external reference: ${m[0].trim()}`);
+  for (const m of withoutApprovedLinks(html).matchAll(/\s(?:src|href)="(https?:)?\/\/[^"]*"/g)) fail(name, `external reference: ${m[0].trim()}`);
   if (/googletagmanager|google-analytics|gtag\(|plausible|clarity\.ms|hotjar|facebook\.net|segment\.com/i.test(html)) fail(name, 'tracking code found');
 
   // Product boundary claims
@@ -113,7 +123,7 @@ for (const [name, html] of pages) {
   // Internal links and anchors
   for (const m of html.matchAll(/\shref="([^"]+)"/g)) {
     const href = m[1];
-    if (href.startsWith('data:')) continue;
+    if (href.startsWith('data:') || APPROVED_LINKS.includes(href)) continue;
     if (href.startsWith('#')) {
       if (href !== '#' && !idsByPage.get(name).has(href.slice(1))) fail(name, `broken in-page anchor ${href}`);
       continue;

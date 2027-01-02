@@ -61,7 +61,7 @@
 
 > Dear [Contact name / Principal],
 >
-> I am [Your name], [Your role] at [Company name]. We provide Everclass ERP to private schools in Telangana and Andhra Pradesh.
+> I am [Your name], [Your role] at [Company name]. We provide Everclass ERP to private schools in Andhra Pradesh.
 >
 > Everclass ERP brings a school's academic administration together: admissions and student records, class attendance, marks entry, report cards that the office reviews before guardians can see them, the timetable and a guardian portal. Existing student records can be imported from Excel after a validation check. Each school gets its own installation, set up with the school.
 >

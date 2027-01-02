@@ -12,6 +12,7 @@ Start with the [executive summary](executive-summary.md).
 | [`competitors/competitor-landscape.md`](competitors/competitor-landscape.md) | 15 vendors discovered; 7 school-ERP vendors compared plus Teachmint profiled as adjacent / unconfirmed; vendor profiles; feature comparison against M01–M12 and out-of-scope requirements |
 | [`competitors/competitor-comparison.csv`](competitors/competitor-comparison.csv) | Structured comparison, one row per vendor (codes explained below) |
 | [`competitors/pricing-and-business-models.md`](competitors/pricing-and-business-models.md) | Publicly verified prices and commercial models; our model side by side; no price of our own |
+| [`competitors/website-design-review.md`](competitors/website-design-review.md) | GTM-RESEARCH-02 (2 January 2027): how 11 competitor home pages are designed, what changed since November, and what it means for our website |
 | [`competitors/source-register.md`](competitors/source-register.md) | Every source with URL, publisher, dates, supported claim, evidence class and confidence |
 | [`market/telangana-andhra-pradesh.md`](market/telangana-andhra-pradesh.md) | UDISE+ figures for private schools, boards and regulation context, urban/rural considerations, purchasing influences, challenges |
 | [`market/school-segmentation.md`](market/school-segmentation.md) | What data can and cannot say about our size segments; schools under 500 |
