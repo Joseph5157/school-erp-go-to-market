@@ -324,7 +324,7 @@ export const onboardingNote = {
 // amounts: the owner has not approved any.
 export const pricingIntro: Intro = {
   heading: 'How pricing works',
-  lead: 'You get a written quotation for your school, with each part shown separately.',
+  lead: 'Contact us for pricing. You get a written quotation for your school, with each part shown separately.',
 };
 
 export const pricingParts = [
@@ -337,7 +337,7 @@ export const pricingParts = [
 export const pricingNote = {
   title: 'What changes the amount?',
   text: 'Mainly the number of students, the condition of your current records, the training you need and how you want it hosted.',
-  callLabel: 'Call for a quotation',
+  callLabel: 'Call for pricing',
 };
 
 // 08 FAQ --------------------------------------------------------------------
