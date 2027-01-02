@@ -37,11 +37,11 @@ If one of those documents changes, re-check this kit. Before any real conversati
 
 ## Placeholders
 
-The product name is decided: **Everclass ERP** (owner, 2026-11-15). Company name, logo, phone, email and website are **not approved**. Templates use these placeholders. Do not replace them with invented values:
+The product name is decided: **Everclass ERP** (owner, 2026-11-15). The company name is chosen (**Everclass Technologies**, 2027-01-02) but not yet checked. Logo, phone, email and website are **not approved** for these templates. Templates use these placeholders. Do not replace them with invented values:
 
 | Placeholder | Meaning |
 |---|---|
-| `[Company name]` | Our company, once approved |
+| `[Company name]` | Everclass Technologies (owner, 2027-01-02). Fill it in once the company-name and trademark checks are done |
 | `[Your name]`, `[Your role]` | The person sending the message |
 | `[Your phone]`, `[Your email]` | Approved business contact details |
 | `[School name]`, `[Contact name]`, `[Contact role]` | The school and person, filled in at the moment of sending, never in Git |
