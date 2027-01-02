@@ -9,6 +9,10 @@ export const site = {
   titleSuffix: 'Everclass ERP (draft)',
 };
 
+// Enquiry number supplied by the owner on 2 January 2027. scripts/check-site.mjs
+// allows this number only; change both together.
+export const phone = { href: 'tel:+918885736702', label: '88857 36702' };
+
 export const nav = [
   { href: '/features/', label: 'Features' },
   { href: '/who-its-for/', label: 'Who it’s for' },
@@ -16,6 +20,8 @@ export const nav = [
   { href: '/faq/', label: 'FAQ' },
   { href: '/contact/', label: 'Contact' },
 ];
+
+export const pricingHref = '/#pricing';
 
 export const demoHref = '/contact/#request-a-demo';
 export const requirementsHref = '/contact/#discuss-your-requirements';

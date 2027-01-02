@@ -3,22 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/home/Icon.astro';
 import Photo from '../components/home/Photo.astro';
+import { phone } from '../data/site';
 import { meetingPhoto } from '../data/photos';
 
-// Draft enquiry journey. This page deliberately has no form and collects no
-// personal details. Contact channels stay as pending placeholders until the
-// owner approves them; do not invent addresses, numbers or domains.
+// Enquiries are by phone. This page deliberately has no form and collects no
+// personal details. Do not invent other numbers, addresses or domains.
 
 ---
 
 <BaseLayout
   title="Contact"
-  description="Request a demonstration or discuss your school’s requirements. Contact details are pending approval in this draft."
+  description="Request a demonstration or discuss your school’s requirements. Call us about school management software for private schools in Andhra Pradesh."
 >
   <PageIntro
     title="Request a demo or discuss your requirements"
     lead="Choose the conversation that suits where your school is today. Both start with your priorities, not a sales script."
   >
+    <p class="mt-lg"><a class="btn btn-primary" href={phone.href}>Call {phone.label}</a></p>
     <nav aria-label="Enquiry options">
       <ul class="jump-links">
         <li><a href="#request-a-demo">Request a demo</a></li>
@@ -41,7 +42,7 @@ import { meetingPhoto } from '../data/photos';
           executive version or a longer, detailed session can be arranged, subject to scheduling and demo readiness.
         </p>
         <ol class="steps">
-          <li><h3>Get in touch</h3><p>Use the contact details below once they are published.</p></li>
+          <li><h3>Get in touch</h3><p>Call <a href={phone.href}>{phone.label}</a> and ask for a demo.</p></li>
           <li><h3>Agree a time and audience</h3><p>Management only, or with office staff and teachers.</p></li>
           <li><h3>See the product</h3><p>Admissions, attendance, assessments, publication and the guardian portal.</p></li>
           <li><h3>Decide next steps</h3><p>If it looks like a fit, move to a requirements discussion.</p></li>
@@ -74,17 +75,15 @@ import { meetingPhoto } from '../data/photos';
   <section class="section section-white" id="contact-details" aria-labelledby="contact-heading">
     <div class="wrap contact-details-layout">
       <div>
-        <h2 id="contact-heading">Contact channels are pending approval</h2>
+        <h2 id="contact-heading">Call us to start</h2>
         <p class="muted">
-          This is a draft website. The enquiry email, phone or WhatsApp number and office address will be added after
-          the owner approves them. This page has no form and does not collect or send any information.
+          One call is enough to arrange a demo or ask about your school’s requirements. This website has no form and
+          does not collect any information.
         </p>
       </div>
-      <ul class="contact-status-line" aria-label="Contact channels">
-        <li><span>Enquiry email</span><span class="tag tag-pending">Pending approval</span></li>
-        <li><span>Phone or WhatsApp</span><span class="tag tag-pending">Pending approval</span></li>
-        <li><span>Office address</span><span class="tag tag-pending">Pending approval</span></li>
-        <li><span>Areas served</span><strong>Telangana and Andhra Pradesh</strong></li>
+      <ul class="contact-status-line" aria-label="Contact details">
+        <li><span>Phone</span><strong><a href={phone.href}>{phone.label}</a></strong></li>
+        <li><span>Area served</span><strong>Andhra Pradesh</strong></li>
       </ul>
     </div>
   </section>

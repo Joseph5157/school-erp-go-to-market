@@ -2,8 +2,8 @@
 // GTM-WEBSITE-13: the photo-led V2 homepage, restored at the owner's request on
 // 30 December 2026 with current app screens.
 // Section order: hero → school-day strip → attendance → publication →
-// admissions → roles → capabilities → implementation → FAQ → demo CTA.
-// GTM-WEBSITE-17 moved attendance and publication ahead of admissions because
+// admissions → roles → capabilities → implementation → pricing → FAQ →
+// demo CTA. GTM-WEBSITE-17 moved attendance and publication ahead of admissions because
 // they are what the product does differently. All wording, including illustration text,
 // lives in src/data/home.ts; this file only composes sections.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -14,6 +14,7 @@ import PublicationFlow from '../components/home/PublicationFlow.astro';
 import RolePreview from '../components/home/RolePreview.astro';
 import CapabilityGrid from '../components/home/CapabilityGrid.astro';
 import ImplementationSteps from '../components/home/ImplementationSteps.astro';
+import Pricing from '../components/home/Pricing.astro';
 import FaqPreview from '../components/home/FaqPreview.astro';
 import DemoCta from '../components/home/DemoCta.astro';
 import { site } from '../data/site';
@@ -36,6 +37,7 @@ const [admissions, attendance] = features;
     <RolePreview />
     <CapabilityGrid />
     <ImplementationSteps />
+    <Pricing />
     <FaqPreview />
     <DemoCta />
     <script is:inline>

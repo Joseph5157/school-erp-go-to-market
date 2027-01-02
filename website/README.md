@@ -2,7 +2,7 @@
 
 Status: **Draft — local preview only.** Not published, not deployed, and blocked from search indexing.
 
-A static, responsive marketing website for Everclass ERP aimed at private-school owners, principals and office teams in Telangana and Andhra Pradesh. Built with [Astro](https://astro.build) 7.3.8 (exact version, committed `package-lock.json`). There is no backend, form, database, tracking or runtime dependency on the Everclass ERP application.
+A static, responsive marketing website for Everclass ERP aimed at private-school owners, principals and office teams in Andhra Pradesh. Built with [Astro](https://astro.build) 7.3.8 (exact version, committed `package-lock.json`). There is no backend, form, database, tracking or runtime dependency on the Everclass ERP application.
 
 ## Pages
 
@@ -13,7 +13,7 @@ A static, responsive marketing website for Everclass ERP aimed at private-school
 | `/who-its-for/` | `src/pages/who-its-for.astro` | Owners, principals, office, teachers, guardians; fit and "talk to us first" list |
 | `/implementation/` | `src/pages/implementation.astro` | Six-stage process, shared responsibilities, data import, commercial approach (no prices) |
 | `/faq/` | `src/pages/faq.astro` | Public-safe answers adapted from the sales FAQ |
-| `/contact/` | `src/pages/contact.astro` | "Request a demo" and "Discuss your requirements" journeys; contact channels pending |
+| `/contact/` | `src/pages/contact.astro` | "Request a demo" and "Discuss your requirements" journeys; phone enquiries only, no form |
 | `/404.html` | `src/pages/404.astro` | Not-found page |
 
 Shared parts: `src/layouts/BaseLayout.astro` (head, noindex, draft notice), `src/components/SiteHeader.astro` (desktop links and a `<details>` phone menu that works without JavaScript), `SiteFooter.astro`, `PageIntro.astro`, `CtaBand.astro`. Product wording lives in `src/data/site.ts` and is taken from `docs/product/feature-catalogue.md`.
@@ -69,7 +69,7 @@ The same check runs in CI (`.github/workflows/quality-checks.yml`, job "Marketin
 ## Pending decisions before publication
 
 - Company and product names, logo and wordmark
-- Contact email, phone/WhatsApp number and office address
+- Enquiry email, WhatsApp and office address (the phone number is in `src/data/site.ts`)
 - Domain, hosting, canonical URLs and social preview images
 - Owner review of all copy, then removal of `noindex`, the `robots.txt` block and the draft notice
 - Privacy notice, and whether any enquiry form or analytics will be used (both are deliberately absent now)

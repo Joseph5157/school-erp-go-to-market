@@ -89,14 +89,14 @@ export const shots = {
 // Page metadata --------------------------------------------------------------
 export const homeMeta = {
   description:
-    'School management software for private schools in Telangana and Andhra Pradesh: admissions, attendance, assessments, report cards and a guardian portal in one connected record.',
+    'School management software for private schools in Andhra Pradesh: admissions, attendance, assessments, report cards and a guardian portal in one connected record.',
 };
 
 // 01 Hero -------------------------------------------------------------------
 export const hero = {
   // The first screen names the category and region in plain words: most
   // competitors do (research/competitors/website-design-review.md).
-  eyebrow: 'For Telangana & Andhra Pradesh',
+  eyebrow: 'For Andhra Pradesh',
   heading: 'School management software for private schools',
   lead: 'Marks stay private until your school publishes them. Absent students and registers not yet taken are shown separately.',
   // Left out on phones to keep the first screen short.
@@ -310,6 +310,27 @@ export const onboarding: OnboardStep[] = [
 export const onboardingNote = {
   title: 'Works in the browser.',
   text: 'Use it on office computers and phones; it needs an internet connection. WhatsApp Assist prepares messages for consenting guardians, and staff send each one.',
+};
+
+// Pricing ------------------------------------------------------------------
+// Explains the model only (sales/pricing/pricing-framework.md, C1-C6). No
+// amounts: the owner has not approved any.
+export const pricingIntro: Intro = {
+  heading: 'How pricing works',
+  lead: 'You get a written quotation for your school, with each part shown separately.',
+};
+
+export const pricingParts = [
+  { when: 'One time', title: 'Setup', text: 'Setting up your school’s installation, importing your first records and training your staff.' },
+  { when: 'Every year', title: 'Support and maintenance', text: 'Help for your staff and updates to keep the system running. Starts after setup.' },
+  { when: 'Shown separately', title: 'Hosting', text: 'The cost of the server your installation runs on. Your proposal says what it costs and who pays for it.' },
+  { when: 'Only if you need it', title: 'Extra work', text: 'Anything new built for your school. It is written down and quoted before work starts.' },
+];
+
+export const pricingNote = {
+  title: 'What changes the amount?',
+  text: 'Mainly the number of students, the condition of your current records, the training you need and how you want it hosted.',
+  callLabel: 'Call for a quotation',
 };
 
 // 08 FAQ --------------------------------------------------------------------
