@@ -3,7 +3,7 @@
 // 30 December 2026 with current app screens.
 // Section order: hero → school-day strip → attendance → publication →
 // admissions → roles → capabilities → implementation → pricing → FAQ →
-// demo CTA. GTM-WEBSITE-17 moved attendance and publication ahead of admissions because
+// school websites → demo CTA. GTM-WEBSITE-17 moved attendance and publication ahead of admissions because
 // they are what the product does differently. All wording, including illustration text,
 // lives in src/data/home.ts; this file only composes sections.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -16,6 +16,7 @@ import CapabilityGrid from '../components/home/CapabilityGrid.astro';
 import ImplementationSteps from '../components/home/ImplementationSteps.astro';
 import Pricing from '../components/home/Pricing.astro';
 import FaqPreview from '../components/home/FaqPreview.astro';
+import WebsitesPromo from '../components/home/WebsitesPromo.astro';
 import DemoCta from '../components/home/DemoCta.astro';
 import { site } from '../data/site';
 import { features, homeMeta } from '../data/home';
@@ -39,6 +40,7 @@ const [admissions, attendance] = features;
     <ImplementationSteps />
     <Pricing />
     <FaqPreview />
+    <WebsitesPromo />
     <DemoCta />
     <script is:inline>
       // Phones: "What's included" lists start closed. Without JavaScript they stay open.

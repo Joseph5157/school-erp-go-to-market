@@ -12,7 +12,7 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
-const EXPECTED_PAGES = ['index.html', 'features/index.html', 'who-its-for/index.html', 'implementation/index.html', 'faq/index.html', 'contact/index.html', '404.html'];
+const EXPECTED_PAGES = ['index.html', 'features/index.html', 'who-its-for/index.html', 'implementation/index.html', 'faq/index.html', 'contact/index.html', 'school-websites/index.html', '404.html'];
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -60,7 +60,10 @@ const visibleText = (html) =>
 // The one enquiry number the owner supplied (2 January 2027; src/data/site.ts).
 const APPROVED_TEL = 'tel:+918885736702';
 const APPROVED_WHATSAPP = 'https://wa.me/918885736702?text=Hello%2C%20I%20would%20like%20a%20demo%20of%20Everclass%20ERP.';
-const APPROVED_LINKS = [APPROVED_TEL, APPROVED_WHATSAPP];
+const APPROVED_WEBSITE_WHATSAPP = 'https://wa.me/918885736702?text=Hello%2C%20I%20would%20like%20a%20website%20for%20my%20school.';
+// The owner's own website, shown as an example of our work.
+const APPROVED_EXAMPLE = 'https://www.aphighschools.in/';
+const APPROVED_LINKS = [APPROVED_TEL, APPROVED_WHATSAPP, APPROVED_WEBSITE_WHATSAPP, APPROVED_EXAMPLE];
 const withoutApprovedLinks = (html) => APPROVED_LINKS.reduce((h, link) => h.replaceAll(` href="${link}"`, ''), html);
 const APPROVED_PHONE = '88857 36702';
 

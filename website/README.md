@@ -14,6 +14,7 @@ A static, responsive marketing website for Everclass ERP aimed at private-school
 | `/implementation/` | `src/pages/implementation.astro` | Six-stage process, shared responsibilities, data import, commercial approach (no prices) |
 | `/faq/` | `src/pages/faq.astro` | Public-safe answers adapted from the sales FAQ |
 | `/contact/` | `src/pages/contact.astro` | "Request a demo" and "Discuss your requirements" journeys; phone and WhatsApp enquiries, no form |
+| `/school-websites/` | `src/pages/school-websites.astro` | Website and web app services, with AP Teacher Desk (the owner's own site) as the example; linked from Home and the footer |
 | `/404.html` | `src/pages/404.astro` | Not-found page |
 
 Shared parts: `src/layouts/BaseLayout.astro` (head, noindex, draft notice), `src/components/SiteHeader.astro` (desktop links and a `<details>` phone menu that works without JavaScript), `SiteFooter.astro`, `PageIntro.astro`, `CtaBand.astro`. Product wording lives in `src/data/site.ts` and is taken from `docs/product/feature-catalogue.md`.

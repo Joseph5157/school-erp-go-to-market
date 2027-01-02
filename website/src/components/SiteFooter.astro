@@ -1,5 +1,6 @@
 ---
 import { site, nav, demoHref, phone, pricingHref, requirementsHref, whatsapp } from '../data/site';
+import { websitesHref } from '../data/websites';
 import LogoMark from './LogoMark.astro';
 ---
 
@@ -22,6 +23,7 @@ import LogoMark from './LogoMark.astro';
           <li><a href="/">Home</a></li>
           {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
           <li><a href={pricingHref}>How pricing works</a></li>
+          <li><a href={websitesHref}>School websites</a></li>
         </ul>
       </div>
       <div>
