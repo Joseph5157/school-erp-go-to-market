@@ -1,9 +1,10 @@
 ---
 // GTM-WEBSITE-13: the photo-led V2 homepage, restored at the owner's request on
 // 30 December 2026 with current app screens.
-// Section order follows the approved blueprint: hero → school-day strip →
-// two image-led feature splits → publication → roles → capabilities →
-// implementation → FAQ → demo CTA. All wording, including illustration text,
+// Section order: hero → school-day strip → attendance → publication →
+// admissions → roles → capabilities → implementation → FAQ → demo CTA.
+// GTM-WEBSITE-17 moved attendance and publication ahead of admissions because
+// they are what the product does differently. All wording, including illustration text,
 // lives in src/data/home.ts; this file only composes sections.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroProduct from '../components/home/HeroProduct.astro';
@@ -18,6 +19,8 @@ import DemoCta from '../components/home/DemoCta.astro';
 import { site } from '../data/site';
 import { features, homeMeta } from '../data/home';
 import '../styles/home-v2.css';
+
+const [admissions, attendance] = features;
 ---
 
 <BaseLayout
@@ -27,8 +30,9 @@ import '../styles/home-v2.css';
   <div class="home-v2">
     <HeroProduct />
     <SchoolDayStrip />
-    {features.map((feature) => <FeatureShowcase feature={feature} />)}
+    <FeatureShowcase feature={attendance} />
     <PublicationFlow />
+    <FeatureShowcase feature={admissions} />
     <RolePreview />
     <CapabilityGrid />
     <ImplementationSteps />

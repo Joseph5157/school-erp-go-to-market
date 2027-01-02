@@ -74,22 +74,33 @@ export const shots = {
     caption: shotCaption,
     frame: 'phone',
   },
+  // Phone hero: the same guardian screen, cropped by CSS to its top card.
+  guardianTop: {
+    src: '/images/product/guardian-home.webp',
+    width: 640,
+    height: 1385,
+    alt: 'Guardian portal on a phone: a demo child’s attendance of 97.4% and a link to the latest Term 1 report card.',
+    caption: shotCaption,
+    frame: 'phone',
+  },
 } satisfies Record<string, Shot>;
 
 
 // Page metadata --------------------------------------------------------------
 export const homeMeta = {
   description:
-    'School administration for private schools in Telangana and Andhra Pradesh: admissions, attendance, assessments, report cards and a guardian portal in one connected record.',
+    'School management software for private schools in Telangana and Andhra Pradesh: admissions, attendance, assessments, report cards and a guardian portal in one connected record.',
 };
 
 // 01 Hero -------------------------------------------------------------------
 export const hero = {
-  eyebrow: 'Private schools in Telangana & Andhra Pradesh',
-  heading: 'A clearer way to run your school',
-  lead: 'From admission to published report cards, keep everyday school work connected.',
-  // Left out on phones, where the roles section says the same.
-  leadMore: 'Administrators, teachers and guardians see information according to their roles.',
+  // The first screen names the category and region in plain words: most
+  // competitors do (research/competitors/website-design-review.md).
+  eyebrow: 'For Telangana & Andhra Pradesh',
+  heading: 'School management software for private schools',
+  lead: 'Marks stay private until your school publishes them. Absent students and registers not yet taken are shown separately.',
+  // Left out on phones to keep the first screen short.
+  leadMore: 'From admission to report cards, everyday school work stays connected.',
   primaryLabel: 'Request a demo',
   secondary: { href: '/features/', label: 'Explore the features' },
   note: 'A dedicated installation, configured for each school’s classes, terms and policies.',

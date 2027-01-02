@@ -360,10 +360,16 @@
   .home-v2 .v2-wide-only { display: none; }
   .home-v2 .v2-after-link { margin-top: 16px; }
 
-  /* Hero: the school photo replaces the dashboard */
-  .home-v2 .v2-hero { padding-bottom: 28px; }
-  .home-v2 .v2-hero .v2-hero-stage { max-width: 560px; }
-  .home-v2 .v2-hero .v2-photo figcaption { color: #c3ccd4; }
+  /* Hero: the top of the guardian portal replaces the dashboard. The
+     installation note is left out here (the implementation section says it)
+     so the screen starts higher. */
+  .home-v2 .v2-hero { padding-top: 32px; }
+  .home-v2 .v2-hero-note { display: none; }
+  .home-v2 .v2-hero-actions { margin-top: 22px; }
+  .home-v2 .v2-hero-copy h1 { margin: 12px auto 14px; }
+  .home-v2 .v2-hero .v2-shot--phone.v2-shot--bleed .v2-shot-frame { border-bottom: 0; border-radius: 30px 30px 0 0; }
+  .home-v2 .v2-hero .v2-shot--phone img { aspect-ratio: 640 / 735; object-fit: cover; object-position: top; }
+  .home-v2 .v2-hero .v2-shot-caption { text-align: center; }
 
   /* Student record timeline */
   .home-v2 .v2-process-grid { gap: 0; }

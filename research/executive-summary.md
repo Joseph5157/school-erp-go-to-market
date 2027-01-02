@@ -2,6 +2,8 @@
 
 > **Draft — Internal review only.** GTM-RESEARCH-01, research date 2026-11-10. For management. Based on official UDISE+ statistics and official vendor websites; no schools or vendors were contacted. Details and sources are in [`research/`](README.md).
 
+> **Update, 2 January 2027 (GTM-RESEARCH-02):** ScholaBook's home page now also advertises a parent and staff mobile app, exams and report cards, and attendance, which were NPV here. Advertised mobile apps are therefore **7 of 7**, not 6 of 7 (app-store listings for ScholaBook not checked). Entab is now part of Nelnet. The tables below remain the 10 November 2026 snapshot. See the [website design review](competitors/website-design-review.md).
+
 ## The market (official data)
 
 - **Telangana has 13,245 and Andhra Pradesh 15,710 private unaided recognised schools** (UDISE+ 2025-26). Together they teach about 9.8 million pupils, which is **64.5% of enrolment in Telangana and 57.4% in Andhra Pradesh**.

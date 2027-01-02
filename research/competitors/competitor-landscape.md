@@ -2,6 +2,8 @@
 
 > **Draft — Internal review only.** GTM-RESEARCH-01, accessed 2026-11-10. Built from official vendor websites, with third-party listings used only as attributed, unverified reports. Source IDs refer to the [source register](source-register.md). Nothing here was confirmed with vendors or schools.
 
+> **Update, 2 January 2027 (GTM-RESEARCH-02):** ScholaBook's home page now also advertises a parent and staff mobile app, exams and report cards, and attendance, which were NPV here. Advertised mobile apps are therefore **7 of 7**, not 6 of 7 (app-store listings for ScholaBook not checked). Entab is now part of Nelnet. The tables below remain the 10 November 2026 snapshot. See the [website design review](website-design-review.md).
+
 ## Reading the evidence
 
 - **Verified advertised (VA):** the vendor's own website advertises the capability. It is not proof that the capability works, or works the way we would expect.

@@ -31,7 +31,10 @@ const isCurrent = (href: string) => path === href;
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-primary header-cta" href={demoHref}>Request a demo</a>
+      <a class="btn btn-primary header-cta" href={demoHref} aria-label="Request a demo">
+        <span class="header-cta-long">Request a demo</span>
+        <span class="header-cta-short">Demo</span>
+      </a>
 
       <details class="nav-mobile">
         <summary>

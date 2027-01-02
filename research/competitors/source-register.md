@@ -90,6 +90,19 @@ These appeared in search results for Telangana/Andhra Pradesh or Indian school E
 | S56 | Schoolites | https://schoolites.com/compare/schoolites-vs-campus365 | National vendor publishing rival comparisons |
 | S57 | IndiaMART school software listings, Krishna district | https://m.indiamart.com/krishna/school-software.html | Indicates local vendors around Vijayawada; directory, not assessed |
 
+## Added 2 January 2027 (GTM-RESEARCH-02)
+
+Home pages opened in a browser at 1440 px and 390 px wide. S03, S07, S10, S14, S15, S16, S17 and S21 were opened again on the same day. These additions are not part of the URL check below.
+
+| ID | Publisher | URL | What it supports |
+|---|---|---|---|
+| S58 | ScholaBook (home page) | https://scholabook.com/ | Mobile app, exam and attendance claims; fee-first positioning |
+| S59 | Schoolknot (Edufied Labs LLP, Hyderabad) | https://schoolknot.com/ | Hyderabad address; fees, admissions, school-branded apps |
+| S60 | Edunext Technologies | https://www.edunexttechnologies.com/ | Home page design; replaces S50 as the official source |
+| S61 | NextElement (Bengaluru) | https://www.nextelement.in/ | Home page design and positioning |
+| S62 | Entab (home page) | https://www.entab.in/ | States it has been part of Nelnet Business Services since 1 October 2026 |
+| S63 | Nelnet press release via Morningstar, 5 October 2026 | https://www.morningstar.com/news/pr-newswire/20261005la64069/nelnet-business-services-acquires-international-school-management-technology-provider-entab | Acquisition of Entab; seen in search results, not opened |
+
 ## URL check
 
 All 41 distinct URLs in this register were requested on 2026-11-10 with a plain HTTP client (see [`../README.md`](../README.md#verification)).
