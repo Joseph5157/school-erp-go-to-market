@@ -9,7 +9,7 @@ import ProductShot from '../components/home/ProductShot.astro';
 import Photo from '../components/home/Photo.astro';
 import { areaGroups, boundaries } from '../data/site';
 import { shots } from '../data/home';
-import { admissionPhoto, teacherPhoto } from '../data/photos';
+import { admissionPhoto } from '../data/photos';
 import type { IconName, Shot } from '../data/home';
 
 // Current app screens for three areas; admissions keeps its illustrative photo.
@@ -87,7 +87,6 @@ const whatsappSteps = [
       </ul>
     </nav>
     <Fragment slot="media">
-      <div class="only-phone"><Photo photo={teacherPhoto} /></div>
       <div class="only-wide"><ProductShot shot={todayShot} /></div>
     </Fragment>
   </PageIntro>
@@ -116,7 +115,7 @@ const whatsappSteps = [
               <h2 id={`${group.slug}-heading`}>{group.title}</h2>
               <p>{group.intro}</p>
             </div>
-            <div class="feature-group-visual">
+            <div class:list={['feature-group-visual', { 'wide-only-block': group.slug !== 'daily-work' }]}>
               {groupShots[group.slug] ? <ProductShot shot={groupShots[group.slug]} /> : <Photo photo={admissionPhoto} />}
             </div>
           </div>
@@ -155,7 +154,7 @@ const whatsappSteps = [
     })();
   </script>
 
-  <section class="section workflow-section" aria-labelledby="workflows-heading">
+  <section class="section workflow-section wide-only-block" aria-labelledby="workflows-heading">
     <div class="wrap">
       <div class="section-head">
         <h2 id="workflows-heading">Controlled publication and staff-assisted messages</h2>

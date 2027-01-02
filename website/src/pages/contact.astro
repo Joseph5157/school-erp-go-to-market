@@ -30,7 +30,7 @@ import { meetingPhoto } from '../data/photos';
         <li><a href="#contact-details">Contact details</a></li>
       </ul>
     </nav>
-    <Photo slot="media" photo={meetingPhoto} />
+    <div class="only-wide" slot="media"><Photo photo={meetingPhoto} /></div>
   </PageIntro>
 
   <section class="section" aria-label="Enquiry options">
@@ -92,7 +92,7 @@ import { meetingPhoto } from '../data/photos';
     </div>
   </section>
 
-  <section class="section" aria-labelledby="prepare-heading">
+  <section class="section wide-only-block" aria-labelledby="prepare-heading">
     <div class="wrap">
       <div class="section-head">
         <h2 id="prepare-heading">Questions worth thinking about</h2>
